@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repository Files</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; box-sizing: border-box; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.4rem 0; border-bottom: 1px solid #e5e7eb; }
+    a { text-decoration: none; color: #0969da; }
+    a:hover { text-decoration: underline; }
+    .meta { color: #6b7280; font-size: 0.85rem; margin-left: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Files</h1>
+  <input id="filter" type="search" placeholder="Filter files...">
+  <ul id="files"><li>Loading...</li></ul>
+
+  <script>
+    const OWNER = "YOUR_USERNAME";
+    const REPO = "YOUR_REPO";
+    const BRANCH = "main";
+    const ONLY_HTML = true; // Set to false to list every file in the repo
+
+    const list = document.getElementById("files");
+    const filter = document.getElementById("filter");
+    let entries = [];
+
+    function render() {
+      const q = filter.value.toLowerCase();
+      const shown = entries.filter(item => item.path.toLowerCase().includes(q));
+      list.innerHTML = shown.length
+        ? shown.map(item => {
+            const href = item.path.split("/").map(encodeURIComponent).join("/");
+            const kb = (item.size / 1024).toFixed(1);
+            return `<li><a href="./${href}">${item.path}</a><span class="meta">${kb} KB</span></li>`;
+          }).join("")
+        : "<li>No matching files.</li>";
+    }
+
+    fetch(`https://github.com{OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`)
+      .then(r => {
+        if (!r.ok) throw new Error(`GitHub API error (${r.status})`);
+        return r.json();
+      })
+      .then(data => {
+        entries = data.tree.filter(item =>
+          item.type === "blob" &&
+          item.path !== "index.html" &&
+          (!ONLY_HTML || /\.html?$/i.test(item.path))
+        );
+        render();
+      })
+      .catch(err => {
+        list.innerHTML = `<li>Could not load files: ${err.message}</li>`;
+      });
+
+    filter.addEventListener("input", render);
+  </script>
+</body>
+</html>

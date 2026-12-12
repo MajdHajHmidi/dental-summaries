@@ -1,66 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>dental-summaries / Files</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { border-bottom: 1px solid #ddd; padding-bottom: 10px; }
-    #search { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 1rem; margin-bottom: 16px; border: 1px solid #bbb; border-radius: 6px; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li { padding: 8px 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    li:hover { background: #f8f9fa; }
-    a { text-decoration: none; color: #0969da; font-weight: 500; direction: auto; unicode-bidi: plaintext; }
-    a:hover { text-decoration: underline; }
-    .meta { color: #666; font-size: 0.9em; white-space: nowrap; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #1f2328;
+    }
+    h1 {
+      border-bottom: 1px solid #d0d7de;
+      padding-bottom: 10px;
+      direction: ltr;
+      text-align: left;
+      font-size: 1.5rem;
+    }
+    #search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+    }
+    details {
+      margin: 4px 0;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary:hover {
+      background: #f3f4f6;
+    }
+    .folder-label::before {
+      content: '📁 ';
+    }
+    details[open] > summary .folder-label::before {
+      content: '📂 ';
+    }
+    .children {
+      margin-right: 18px;
+      padding-right: 12px;
+      border-right: 1px solid #d0d7de;
+    }
+    .file-row {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .file-row:hover {
+      background: #f8f9fa;
+    }
+    a {
+      text-decoration: none;
+      color: #0969da;
+      font-weight: 500;
+      unicode-bidi: plaintext;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .meta {
+      color: #656d76;
+      font-size: 0.85em;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .status {
+      padding: 12px;
+      color: #656d76;
+    }
   </style>
 </head>
 <body>
   <h1>dental-summaries / Files</h1>
-  <input id="search" type="search" placeholder="Filter files..." />
-  <ul id="file-list"><li>Loading files...</li></ul>
+  <input id="search" type="search" placeholder="ابحث عن ملف أو مجلد..." />
+  <div id="tree" class="status">Loading files...</div>
 
   <script>
     const owner = 'majdhajhmidi';
     const repo = 'dental-summaries';
-    const branch = 'main'; // Change to 'master' or 'gh-pages' if needed
+    const branch = 'main';
 
-    const list = document.getElementById('file-list');
+    const treeContainer = document.getElementById('tree');
     const search = document.getElementById('search');
+    const collator = new Intl.Collator('ar', { numeric: true, sensitivity: 'base' });
     let htmlFiles = [];
 
     function toSafeHref(path) {
       return './' + path.split('/').map(encodeURIComponent).join('/');
     }
 
-    function render(items) {
-      list.innerHTML = '';
-      if (items.length === 0) {
-        const empty = document.createElement('li');
-        empty.textContent = 'No HTML files found.';
-        list.appendChild(empty);
-        return;
-      }
+    function buildTree(items) {
+      const root = { folders: new Map(), files: [] };
 
       for (const file of items) {
-        const li = document.createElement('li');
+        const parts = file.path.split('/');
+        const name = parts.pop();
+        let current = root;
+
+        for (const folder of parts) {
+          if (!current.folders.has(folder)) {
+            current.folders.set(folder, { folders: new Map(), files: [] });
+          }
+          current = current.folders.get(folder);
+        }
+
+        current.files.push({ ...file, name });
+      }
+
+      return root;
+    }
+
+    function countFiles(node) {
+      let total = node.files.length;
+      for (const child of node.folders.values()) {
+        total += countFiles(child);
+      }
+      return total;
+    }
+
+    function renderNode(node, container, expandAll, depth) {
+      const sortedFolders = [...node.folders.entries()].sort((a, b) => collator.compare(a[0], b[0]));
+
+      for (const [folderName, childNode] of sortedFolders) {
+        const details = document.createElement('details');
+        if (expandAll || depth === 0) details.open = true;
+
+        const summary = document.createElement('summary');
+        const label = document.createElement('span');
+        label.className = 'folder-label';
+        label.textContent = folderName;
+
+        const count = document.createElement('span');
+        count.className = 'meta';
+        count.textContent = `${countFiles(childNode)}`;
+
+        summary.append(label, count);
+
+        const childrenWrap = document.createElement('div');
+        childrenWrap.className = 'children';
+        renderNode(childNode, childrenWrap, expandAll, depth + 1);
+
+        details.append(summary, childrenWrap);
+        container.appendChild(details);
+      }
+
+      const sortedFiles = [...node.files].sort((a, b) => collator.compare(a.name, b.name));
+
+      for (const file of sortedFiles) {
+        const row = document.createElement('div');
+        row.className = 'file-row';
+
         const link = document.createElement('a');
         link.href = toSafeHref(file.path);
-        link.textContent = `📄 ${file.path}`;
+        link.textContent = `📄 ${file.name}`;
 
         const size = document.createElement('span');
         size.className = 'meta';
         size.textContent = `${(file.size / 1024).toFixed(1)} KB`;
 
-        li.append(link, size);
-        list.appendChild(li);
+        row.append(link, size);
+        container.appendChild(row);
       }
+    }
+
+    function render(items, expandAll = false) {
+      treeContainer.innerHTML = '';
+      treeContainer.className = '';
+
+      if (items.length === 0) {
+        treeContainer.className = 'status';
+        treeContainer.textContent = 'No matching HTML files found.';
+        return;
+      }
+
+      const root = buildTree(items);
+      renderNode(root, treeContainer, expandAll, 0);
     }
 
     search.addEventListener('input', () => {
       const q = search.value.trim().toLowerCase();
-      render(htmlFiles.filter(f => f.path.toLowerCase().includes(q)));
+      if (!q) {
+        render(htmlFiles, false);
+        return;
+      }
+      render(htmlFiles.filter(f => f.path.toLowerCase().includes(q)), true);
     });
 
     async function loadFiles() {
@@ -78,12 +223,10 @@
           item.path !== 'index.html'
         );
 
-        render(htmlFiles);
+        render(htmlFiles, false);
       } catch (err) {
-        list.innerHTML = '';
-        const li = document.createElement('li');
-        li.textContent = `Error loading repository files (${err.message}).`;
-        list.appendChild(li);
+        treeContainer.className = 'status';
+        treeContainer.textContent = `Error loading repository files (${err.message}).`;
       }
     }
 

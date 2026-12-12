@@ -16,8 +16,6 @@
     h1 {
       border-bottom: 1px solid #d0d7de;
       padding-bottom: 10px;
-      direction: ltr;
-      text-align: left;
       font-size: 1.5rem;
     }
     #search {
@@ -94,8 +92,8 @@
 </head>
 <body>
   <h1>متصفح الملفات</h1>
-  <input id="search" type="search" placeholder="ابحث عن ملف أو مجلد..." />
-  <div id="tree" class="status">Loading files...</div>
+  <input id="search" type="search" placeholder="ابحث عن ملف أو مجلد..." autocomplete="off" />
+  <div id="tree" class="status">جاري تحميل الملفات...</div>
 
   <script>
     const owner = 'majdhajhmidi';
@@ -106,6 +104,19 @@
     const search = document.getElementById('search');
     const collator = new Intl.Collator('ar', { numeric: true, sensitivity: 'base' });
     let htmlFiles = [];
+
+    function normalizeText(text) {
+      return text
+        .normalize('NFC')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
 
     function toSafeHref(path) {
       return './' + path.split('/').map(encodeURIComponent).join('/');
@@ -191,7 +202,7 @@
 
       if (items.length === 0) {
         treeContainer.className = 'status';
-        treeContainer.textContent = 'No matching HTML files found.';
+        treeContainer.textContent = 'لا توجد ملفات مطابقة.';
         return;
       }
 
@@ -199,14 +210,20 @@
       renderNode(root, treeContainer, expandAll, 0);
     }
 
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
+    function applyFilter() {
+      const q = normalizeText(search.value);
       if (!q) {
         render(htmlFiles, false);
         return;
       }
-      render(htmlFiles.filter(f => f.path.toLowerCase().includes(q)), true);
-    });
+      const tokens = q.split(' ');
+      const matches = htmlFiles.filter(f => tokens.every(t => f.searchKey.includes(t)));
+      render(matches, true);
+    }
+
+    search.addEventListener('input', applyFilter);
+    search.addEventListener('search', applyFilter);
+    search.addEventListener('keyup', applyFilter);
 
     async function loadFiles() {
       const apiBase = ['https://', 'api.', 'github.com', '/repos/'].join('');
@@ -217,13 +234,18 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
-        htmlFiles = (data.tree || []).filter(item =>
-          item.type === 'blob' &&
-          item.path.toLowerCase().endsWith('.html') &&
-          item.path !== 'index.html'
-        );
+        htmlFiles = (data.tree || [])
+          .filter(item =>
+            item.type === 'blob' &&
+            item.path.toLowerCase().endsWith('.html') &&
+            item.path !== 'index.html'
+          )
+          .map(item => ({
+            ...item,
+            searchKey: normalizeText(item.path)
+          }));
 
-        render(htmlFiles, false);
+        applyFilter();
       } catch (err) {
         treeContainer.className = 'status';
         treeContainer.textContent = `Error loading repository files (${err.message}).`;

@@ -3,62 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Repository Files</title>
+  <title>Files</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
-    input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; box-sizing: border-box; }
-    ul { list-style: none; padding: 0; }
-    li { padding: 0.4rem 0; border-bottom: 1px solid #e5e7eb; }
-    a { text-decoration: none; color: #0969da; }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    h1 { margin-bottom: 16px; }
+    #search { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 1rem; margin-bottom: 16px; border: 1px solid #999; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 10px 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; gap: 12px; }
+    li:hover { background: #f8f9fa; }
+    a { text-decoration: none; color: #0969da; font-weight: 500; }
     a:hover { text-decoration: underline; }
-    .meta { color: #6b7280; font-size: 0.85rem; margin-left: 0.5rem; }
+    .meta { color: #666; font-size: 0.9em; white-space: nowrap; }
   </style>
 </head>
 <body>
   <h1>Files</h1>
-  <input id="filter" type="search" placeholder="Filter files...">
-  <ul id="files"><li>Loading...</li></ul>
+  <input id="search" type="search" placeholder="Filter files..." />
+  <ul id="file-list"><li>Loading files...</li></ul>
 
   <script>
-    const OWNER = "YOUR_USERNAME";
-    const REPO = "YOUR_REPO";
-    const BRANCH = "main";
-    const ONLY_HTML = true; // Set to false to list every file in the repo
+    const owner = 'YOUR_USERNAME';
+    const repo = 'YOUR_REPO';
+    const branch = 'main'; // Change to 'master' or 'gh-pages' if needed
 
-    const list = document.getElementById("files");
-    const filter = document.getElementById("filter");
-    let entries = [];
+    const list = document.getElementById('file-list');
+    const search = document.getElementById('search');
+    let htmlFiles = [];
 
-    function render() {
-      const q = filter.value.toLowerCase();
-      const shown = entries.filter(item => item.path.toLowerCase().includes(q));
-      list.innerHTML = shown.length
-        ? shown.map(item => {
-            const href = item.path.split("/").map(encodeURIComponent).join("/");
-            const kb = (item.size / 1024).toFixed(1);
-            return `<li><a href="./${href}">${item.path}</a><span class="meta">${kb} KB</span></li>`;
-          }).join("")
-        : "<li>No matching files.</li>";
+    function toSafeHref(path) {
+      return './' + path.split('/').map(encodeURIComponent).join('/');
     }
 
-    fetch(`https://github.com{OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`)
-      .then(r => {
-        if (!r.ok) throw new Error(`GitHub API error (${r.status})`);
-        return r.json();
-      })
-      .then(data => {
-        entries = data.tree.filter(item =>
-          item.type === "blob" &&
-          item.path !== "index.html" &&
-          (!ONLY_HTML || /\.html?$/i.test(item.path))
-        );
-        render();
-      })
-      .catch(err => {
-        list.innerHTML = `<li>Could not load files: ${err.message}</li>`;
-      });
+    function render(items) {
+      if (items.length === 0) {
+        list.innerHTML = '<li>No matching HTML files found.</li>';
+        return;
+      }
 
-    filter.addEventListener("input", render);
+      list.innerHTML = items.map(file => {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = toSafeHref(file.path);
+        link.textContent = file.path;
+
+        const size = document.createElement('span');
+        size.className = 'meta';
+        size.textContent = `${(file.size / 1024).toFixed(1)} KB`;
+
+        li.append(link, size);
+        return li.outerHTML;
+      }).join('');
+    }
+
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      render(htmlFiles.filter(f => f.path.toLowerCase().includes(q)));
+    });
+
+    async function loadFiles() {
+      try {
+        const url = `https://github.com{encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        htmlFiles = (data.tree || []).filter(item =>
+          item.type === 'blob' &&
+          item.path.toLowerCase().endsWith('.html') &&
+          item.path !== 'index.html'
+        );
+
+        render(htmlFiles);
+      } catch (err) {
+        list.textContent = `Could not load files: ${err.message}`;
+      }
+    }
+
+    loadFiles();
   </script>
 </body>
 </html>

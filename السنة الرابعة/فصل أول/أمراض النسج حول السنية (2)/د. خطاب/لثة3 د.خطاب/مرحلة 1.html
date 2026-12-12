@@ -1,1 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>أمراض النسج حول السنية (لثة 3 — د. خطاب) | المرحلة 1: الخريطة العامة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
 
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic & derived tints */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+      --ok-tint: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      --warning-tint: color-mix(in srgb, var(--data-3) 10%, var(--background));
+      --error-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+      --primary-tint-hover: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+
+      /* Fonts (Arabic-first RTL stack) */
+      --font-headline: 'Noto Sans Arabic', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans Arabic', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 1vw, 1.75rem);
+      --subhead-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+      border-top: var(--top-bar);
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero / Title Block */
+    .hero-block {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.4;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-tint);
+      color: var(--secondary);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="watch"] {
+      background: var(--warning-tint);
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: 1.06em;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Study Bar & Hierarchy Map */
+    .study-controls {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1 1 280px;
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      flex: 1 1 140px;
+      height: 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .controls-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      text-transform: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-tint-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn-ghost[data-done="true"] {
+      background: var(--ok-tint);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Macro Hierarchical Roadmap */
+    .roadmap-section {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .roadmap-tree {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .roadmap-node {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-node:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .roadmap-node[data-done="true"] {
+      background: var(--ok-tint);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .node-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .roadmap-node[data-done="true"] .node-num {
+      background: var(--tertiary);
+    }
+
+    /* Main Hierarchical Study Spine */
+    .hierarchy-spine {
+      position: relative;
+      display: grid;
+      gap: var(--space-lg);
+      padding-inline-start: var(--space-lg);
+      border-inline-start: 2px solid var(--outline-variant);
+    }
+
+    /* Status Card (Vitals Treatment 1 adapted for RTL border-inline-start) */
+    .study-card {
+      position: relative;
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .study-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .study-card[data-status="watch"] { border-inline-start-color: var(--data-3); }
+    .study-card[data-status="alert"] { border-inline-start-color: var(--error); }
+
+    .spine-marker {
+      position: absolute;
+      inset-inline-start: calc(-1 * var(--space-lg) - 15px);
+      top: var(--space-lg);
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      border: 2px solid var(--surface-container-low);
+    }
+    .study-card[data-done="true"] .spine-marker {
+      background: var(--tertiary);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .card-title-wrap {
+      flex: 1 1 300px;
+    }
+    .card-level-label {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .card-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .card-heading-en {
+      display: inline-block;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 0.78em;
+      color: var(--on-surface-variant);
+      margin-inline-start: var(--space-xs);
+    }
+
+    /* Core 2-line summary box */
+    .core-summary-wrap {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+    }
+    .core-summary-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .core-summary-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      max-width: 72ch;
+      transition: filter var(--dur-short) var(--ease-in-out), opacity var(--dur-short) var(--ease-in-out);
+    }
+    .recall-active .core-summary-text[data-revealed="false"] {
+      filter: blur(6px);
+      opacity: 0.45;
+      user-select: none;
+    }
+    .reveal-hint-btn {
+      display: none;
+      margin-top: var(--space-sm);
+    }
+    .recall-active .core-summary-wrap[data-has-revealed="false"] .reveal-hint-btn {
+      display: inline-flex;
+    }
+
+    /* Hierarchical sub-branches inside cards */
+    .sub-branches {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .branch-tile {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-inline-start: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .branch-tile[data-tone="ok"] { border-inline-start-color: var(--tertiary); }
+    .branch-tile[data-tone="watch"] { border-inline-start-color: var(--data-3); }
+    .branch-tile[data-tone="alert"] { border-inline-start-color: var(--error); }
+    .branch-tile-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .branch-tile-body {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Formula & Reference Band (Vitals Treatment 5) */
+    .formula-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .range-svg-wrap {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .range-caption {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Compact clinical table for drugs & Latin abbreviations */
+    .clinical-table-wrap {
+      margin-top: var(--space-md);
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--background);
+      font-size: 0.94rem;
+    }
+    table.clinical-table th,
+    table.clinical-table td {
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    table.clinical-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    table.clinical-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Self-Test Quiz Section */
+    .quiz-section {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 46px;
+      text-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn[data-state="correct"] {
+      background: var(--ok-tint);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-option-btn[data-state="wrong"] {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+    .quiz-feedback {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-inline-start: 4px solid var(--tertiary);
+      background: var(--background);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-feedback[data-visible="true"] {
+      display: block;
+    }
+    .quiz-feedback[data-outcome="wrong"] {
+      border-inline-start-color: var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      text-align: start;
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-block,
+      .roadmap-section,
+      .study-card,
+      .quiz-section {
+        padding: var(--space-md);
+      }
+      .hierarchy-spine {
+        padding-inline-start: 0;
+        border-inline-start: none;
+      }
+      .spine-marker {
+        position: static;
+        margin-bottom: var(--space-sm);
+      }
+      .core-summary-wrap {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid" id="app-root">
+    <!-- Hero Block -->
+    <header class="hero-block">
+      <div class="hero-meta-row">
+        <span class="chip" data-status="info">المرحلة 1 — الخريطة العامة والأفكار الأساسية</span>
+        <span class="chip">طب الأسنان — السنة الرابعة</span>
+        <span class="chip" data-status="watch">لثة 3 — د. خطاب</span>
+      </div>
+      <h1 class="title">أمراض النسج حول السنية</h1>
+      <p class="lede">
+        خريطة دراسية هرمية تجمع محاور المحاضرة السبعة بنفس تسلسلها العلمي، مع تعريف مركّز في سطرين تحت كل عنوان لترسيخ البنية الذهنية للموضوع قبل المذاكرة التفصيلية، وتُختتم باختبار ذاتي سريع من ٤ أسئلة.
+      </p>
+
+      <div class="study-controls">
+        <div class="progress-group" aria-live="polite">
+          <span class="progress-text" id="progress-label">إنجاز الخريطة: 0 / 7 محاور</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progress-bar-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="controls-actions">
+          <button type="button" class="btn btn-secondary" id="recall-toggle-btn" aria-pressed="false" onclick="toggleRecallMode()">
+            وضع التسميع السريع (إخفاء التعريفات)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Visual Hierarchical Map -->
+    <section class="roadmap-section" aria-labelledby="roadmap-title">
+      <p class="section-kicker">التسلسل الهرمي للمحاضرة</p>
+      <h2 class="section-heading" id="roadmap-title">الخريطة الذهنية السريعة — ٧ محاور مترابطة</h2>
+      <ol class="roadmap-tree" id="roadmap-list">
+        <li>
+          <a class="roadmap-node" href="#sec-1" data-node-id="sec-1">
+            <span class="node-num">1</span>
+            <span>التهاب النسج حول السنية</span>
+          </a>
+        </li>
+        <li>
+          <a class="roadmap-node" href="#sec-2" data-node-id="sec-2">
+            <span class="node-num">2</span>
+            <span>التصنيف: الامتداد والشدة</span>
+          </a>
+        </li>
+        <li>
+          <a class="roadmap-node" href="#sec-3" data-node-id="sec-3">
+            <span class="node-num">3</span>
+            <span>المراحل (Staging 2018)</span>
+          </a>
+        </li>
+        <li>
+          <a class="roadmap-node" href="#sec-4" data-node-id="sec-4">
+            <span class="node-num">4</span>
+            <span>الدرجات (Grading)</span>
+          </a>
+        </li>
+        <li>
+          <a class="roadmap-node" href="#sec-5" data-node-id="sec-5">
+            <span class="node-num">5</span>
+            <span>المظاهر السريرية والأعراض</span>
+          </a>
+        </li>
+        <li>
+          <a class="roadmap-node" href="#sec-6" data-node-id="sec-6">
+            <span class="node-num">6</span>
+            <span>خطة العلاج</span>
+          </a>
+        </li>
+        <li>
+          <a class="roadmap-node" href="#sec-7" data-node-id="sec-7">
+            <span class="node-num">7</span>
+            <span>الأدوية والمختصرات السريرية</span>
+          </a>
+        </li>
+        <li>
+          <a class="roadmap-node" href="#quiz-section">
+            <span class="node-num">؟</span>
+            <span>اختبار ذاتي (4 أسئلة)</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Hierarchical Core Content Spine -->
+    <section class="hierarchy-spine" aria-label="محاور المحاضرة الأساسية">
+
+      <!-- 1. Periodontitis -->
+      <article class="study-card" id="sec-1" data-section-id="sec-1" data-status="info" data-done="false">
+        <span class="spine-marker" aria-hidden="true">1</span>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-level-label">المحور الأول — المفهوم والوبائيات</span>
+            <h2 class="card-heading">
+              التهاب النسج حول السنية
+              <span class="card-heading-en"><bdi dir="ltr">Periodontitis</bdi></span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-done="false" onclick="toggleSectionDone('sec-1', this)">
+            تحديد كمُراجَع
+          </button>
+        </div>
+
+        <div class="core-summary-wrap" data-has-revealed="false">
+          <div class="core-summary-label">
+            <span>الفكرة الأساسية والتعريف (سطران)</span>
+            <span class="chip" data-status="info">تعريف محوري</span>
+          </div>
+          <p class="core-summary-text" data-revealed="false">
+            مرض التهابي تسببه جراثيم نوعية كتطور لالتهاب اللثة غير المعالج، يؤدي إلى هجرة الارتباط البشروي (<bdi dir="ltr">CAL</bdi>) وامتصاص العظم السنخي وتشكل جيوب حول سنية وحركة الأسنان وفقدانها أحياناً. وهو أكثر شيوعاً لدى البالغين ويمكن أن يتطور في كل الأعمار ويؤثر على الأسنان المؤقتة والدائمة، وعادةً ما يكون تقدمه بطيئاً إلى معتدل مع إمكانية ارتباطه أحياناً بفترات تقدم سريعة.
+          </p>
+          <button type="button" class="btn btn-secondary reveal-hint-btn" onclick="revealCardSummary(this)">
+            كشف التعريف للمراجعة
+          </button>
+        </div>
+
+        <div class="sub-branches">
+          <div class="branch-tile">
+            <h3 class="branch-tile-title">التسلسل الإمراضي</h3>
+            <p class="branch-tile-body">التهاب لثة غير معالج ← هجرة الارتباط البشروي (<bdi dir="ltr">CAL</bdi>) ← امتصاص العظم السنخي ← جيوب حول سنية وحركة وفقدان الأسنان.</p>
+          </div>
+          <div class="branch-tile">
+            <h3 class="branch-tile-title">الفئة العمرية والوتيرة</h3>
+            <p class="branch-tile-body">أكثر شيوعاً لدى البالغين ويصيب الأسنان المؤقتة والدائمة؛ يتقدم غالباً ببطء إلى اعتدال وقد يمر بفترات تقدم سريعة.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Classification: Extent & Severity -->
+      <article class="study-card" id="sec-2" data-section-id="sec-2" data-status="info" data-done="false">
+        <span class="spine-marker" aria-hidden="true">2</span>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-level-label">المحور الثاني — التوزع في الفم</span>
+            <h2 class="card-heading">
+              تصنيف المرض حسب الامتداد والشدة
+              <span class="card-heading-en"><bdi dir="ltr">Extent &amp; Severity</bdi></span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-done="false" onclick="toggleSectionDone('sec-2', this)">
+            تحديد كمُراجَع
+          </button>
+        </div>
+
+        <div class="core-summary-wrap" data-has-revealed="false">
+          <div class="core-summary-label">
+            <span>الفكرة الأساسية والتعريف (سطران)</span>
+            <span class="chip" data-status="info">قاعدة 30%</span>
+          </div>
+          <p class="core-summary-text" data-revealed="false">
+            يُصنّف المرض حول السني تبعاً لامتداده (عدد المواقع المتأثرة) وشدته لتحديد نطاق التوزع المرضي في القوس السنية. يكون المرض موضعاً (<bdi dir="ltr">Localized</bdi>) إذا شمل <bdi dir="ltr">30%</bdi> من مجموع الأسنان الموجودة أو أقل، ومعمماً (<bdi dir="ltr">Generalized</bdi>) إذا أصاب أكثر من <bdi dir="ltr">30%</bdi> من الأسنان الموجودة.
+          </p>
+          <button type="button" class="btn btn-secondary reveal-hint-btn" onclick="revealCardSummary(this)">
+            كشف التعريف للمراجعة
+          </button>
+        </div>
+
+        <div class="sub-branches">
+          <div class="branch-tile" data-tone="ok">
+            <h3 class="branch-tile-title">
+              <span>موضّع (<bdi dir="ltr">Localized</bdi>)</span>
+              <span class="chip"><bdi dir="ltr">≤ 30%</bdi></span>
+            </h3>
+            <p class="branch-tile-body">عدد الأسنان المصابة يساوي أو يقل عن <bdi dir="ltr">30%</bdi> من إجمالي الأسنان الموجودة.</p>
+          </div>
+          <div class="branch-tile" data-tone="watch">
+            <h3 class="branch-tile-title">
+              <span>معمّم (<bdi dir="ltr">Generalized</bdi>)</span>
+              <span class="chip" data-status="watch"><bdi dir="ltr">&gt; 30%</bdi></span>
+            </h3>
+            <p class="branch-tile-body">عدد الأسنان المصابة يتجاوز <bdi dir="ltr">30%</bdi> من إجمالي الأسنان الموجودة.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Staging (2018) -->
+      <article class="study-card" id="sec-3" data-section-id="sec-3" data-status="watch" data-done="false">
+        <span class="spine-marker" aria-hidden="true">3</span>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-level-label">المحور الثالث — تصنيف 2018 للشدة والتعقيد</span>
+            <h2 class="card-heading">
+              مراحل التهاب النسج حول السنية
+              <span class="card-heading-en"><bdi dir="ltr">Staging of Periodontitis (2018)</bdi></span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-done="false" onclick="toggleSectionDone('sec-3', this)">
+            تحديد كمُراجَع
+          </button>
+        </div>
+
+        <div class="core-summary-wrap" data-has-revealed="false">
+          <div class="core-summary-label">
+            <span>الفكرة الأساسية والتعريف (سطران)</span>
+            <span class="chip" data-status="watch">4 مراحل تصاعدية</span>
+          </div>
+          <p class="core-summary-text" data-revealed="false">
+            يقسم تصنيف <bdi dir="ltr">2018</bdi> المرض إلى أربع مراحل (<bdi dir="ltr">Stage I – IV</bdi>) تتدرج من البدئية إلى الشديدة مع إمكانية فقد كامل الأسنان، وتقيس شدة التخرب وتعقيد العلاج. يُحدد الانتقال بين المراحل وفق فقد الارتباط السريري (<bdi dir="ltr">CAL</bdi>)، ونسبة فقد العظم حول الجذر، وعمق السبر، ونمط الخسارة العظمية، وعدد الأسنان المفقودة.
+          </p>
+          <button type="button" class="btn btn-secondary reveal-hint-btn" onclick="revealCardSummary(this)">
+            كشف التعريف للمراجعة
+          </button>
+        </div>
+
+        <div class="formula-box">
+          <span>معادلة حساب نسبة الخسارة العظمية حول الجذر:</span>
+          <bdi dir="ltr">Bone loss % = (Bone Loss / Total root length) × 100</bdi>
+        </div>
+
+        <!-- Target / Reference-range Band SVG (Vitals Treatment 5) -->
+        <div class="range-svg-wrap">
+          <p class="range-caption">المؤشر المرجعي السريري لنسبة فقد العظم حول الجذر وفقد الارتباط السريري عبر المراحل الأربع:</p>
+          <svg viewBox="0 0 720 92" width="100%" height="92" role="img" aria-label="شريط مرجعي لمراحل فقد العظم حول الجذر">
+            <rect x="10" y="28" width="175" height="24" rx="4" fill="var(--tertiary)" fill-opacity="0.16" />
+            <rect x="188" y="28" width="175" height="24" rx="4" fill="var(--primary)" fill-opacity="0.18" />
+            <rect x="366" y="28" width="175" height="24" rx="4" fill="var(--data-3)" fill-opacity="0.22" />
+            <rect x="544" y="28" width="166" height="24" rx="4" fill="var(--error)" fill-opacity="0.22" />
+            <text x="97" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">Stage I (&lt; 15%)</text>
+            <text x="275" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">Stage II (15–33%)</text>
+            <text x="453" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">Stage III (&gt; 33%)</text>
+            <text x="627" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">Stage IV (فقد &lt;20 سن)</text>
+            <text x="97" y="45" text-anchor="middle" font-size="11" fill="var(--on-surface)">CAL 1–2 mm | ≤ 4 mm</text>
+            <text x="275" y="45" text-anchor="middle" font-size="11" fill="var(--on-surface)">CAL 3–4 mm | ≤ 5 mm</text>
+            <text x="453" y="45" text-anchor="middle" font-size="11" fill="var(--on-surface)">CAL ≥ 5 mm | ≥ 6 mm</text>
+            <text x="627" y="45" text-anchor="middle" font-size="11" fill="var(--on-surface)">إعادة تأهيل معقدة</text>
+            <line x1="10" y1="68" x2="710" y2="68" stroke="var(--outline-variant)" stroke-width="2" />
+            <text x="360" y="85" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">تدرج شدة التخرب وتعقيد الخطة العلاجية ←</text>
+          </svg>
+        </div>
+
+        <div class="sub-branches">
+          <div class="branch-tile" data-tone="ok">
+            <h3 class="branch-tile-title">المرحلة I (البدئية)</h3>
+            <p class="branch-tile-body">فقد ارتباط <bdi dir="ltr">1–2 mm</bdi>، فقد عظم <bdi dir="ltr">&lt; 15%</bdi> (أفقية غالباً)، عمق السبر <bdi dir="ltr">≤ 4 mm</bdi>، لا يوجد فقد أسنان.</p>
+          </div>
+          <div class="branch-tile">
+            <h3 class="branch-tile-title">المرحلة II (المتوسطة)</h3>
+            <p class="branch-tile-body">فقد ارتباط <bdi dir="ltr">3–4 mm</bdi>، فقد عظم <bdi dir="ltr">15–33%</bdi> (أفقية غالباً)، عمق السبر <bdi dir="ltr">≤ 5 mm</bdi>، ويوجد فقد سن بسبب مرض حول سني.</p>
+          </div>
+          <div class="branch-tile" data-tone="watch">
+            <h3 class="branch-tile-title">المرحلة III (شديدة — فقد سن إضافي)</h3>
+            <p class="branch-tile-body">فقد ارتباط <bdi dir="ltr">≥ 5 mm</bdi>، عظم <bdi dir="ltr">&gt; 33%</bdi>، فقد <bdi dir="ltr">≤ 4</bdi> أسنان، سبر <bdi dir="ltr">≥ 6 mm</bdi>، خسارة عمودية <bdi dir="ltr">≥ 3 mm</bdi>، ومفترق درجة II أو III وعيوب سرجية متوسطة.</p>
+          </div>
+          <div class="branch-tile" data-tone="alert">
+            <h3 class="branch-tile-title">المرحلة IV (شديدة — فقد كامل الأسنان)</h3>
+            <p class="branch-tile-body">أعراض المرحلة III مع متطلبات تأهيل معقدة: سوء المضغ، رض إطباقي ثانوي، عيوب سنخية شديدة، ضياع العضة، هجرة الأسنان، وبقاء <bdi dir="ltr">&lt; 20</bdi> سن.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Grading -->
+      <article class="study-card" id="sec-4" data-section-id="sec-4" data-status="info" data-done="false">
+        <span class="spine-marker" aria-hidden="true">4</span>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-level-label">المحور الرابع — سرعة التطور وعوامل الخطر</span>
+            <h2 class="card-heading">
+              درجات التهاب النسج حول السنية
+              <span class="card-heading-en"><bdi dir="ltr">Grading of Periodontitis</bdi></span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-done="false" onclick="toggleSectionDone('sec-4', this)">
+            تحديد كمُراجَع
+          </button>
+        </div>
+
+        <div class="core-summary-wrap" data-has-revealed="false">
+          <div class="core-summary-label">
+            <span>الفكرة الأساسية والتعريف (سطران)</span>
+            <span class="chip" data-status="info">معدل التقدم</span>
+          </div>
+          <p class="core-summary-text" data-revealed="false">
+            تُستخدم الدرجات (<bdi dir="ltr">A, B, C</bdi>) لتقييم معدل تقدم المرض والاستجابة المتوقعة للعلاج عبر ربط الخسارة العظمية الزمنية بعوامل الخطر كالتدخين والسكري. تشير الدرجة <bdi dir="ltr">A</bdi> إلى تقدم بطيء دون فقدان خلال <bdi dir="ltr">5</bdi> سنوات، والدرجة <bdi dir="ltr">B</bdi> إلى تقدم متوسط، والدرجة <bdi dir="ltr">C</bdi> إلى تقدم سريع.
+          </p>
+          <button type="button" class="btn btn-secondary reveal-hint-btn" onclick="revealCardSummary(this)">
+            كشف التعريف للمراجعة
+          </button>
+        </div>
+
+        <div class="sub-branches">
+          <div class="branch-tile" data-tone="ok">
+            <h3 class="branch-tile-title">الدرجة A (تقدم بطيء)</h3>
+            <p class="branch-tile-body">لا فقد عظم أو ارتباط خلال 5 سنوات، غير مدخن، غير مصاب بالسكري، وتراكم كثيف للويحة السنية دون حدوث تخرب.</p>
+          </div>
+          <div class="branch-tile" data-tone="watch">
+            <h3 class="branch-tile-title">الدرجة B (تقدم متوسط)</h3>
+            <p class="branch-tile-body">فقد عظم وخسارة ارتباط <bdi dir="ltr">&lt; 2 mm</bdi> خلال 5 سنوات، تدخين <bdi dir="ltr">≤ 1/2</bdi> علبة/يوم، سكر تراكمي <bdi dir="ltr">6.5–7%</bdi>، وتراكم لويحة متناسب مع التخرب.</p>
+          </div>
+          <div class="branch-tile" data-tone="alert">
+            <h3 class="branch-tile-title">الدرجة C (تقدم سريع)</h3>
+            <p class="branch-tile-body">تمثل فئة التقدم السريع (<bdi dir="ltr">Rapid progression</bdi>) في تقييم معدل تطور المرض والاستجابة للعلاج.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Clinical Features, Symptoms & Genetics -->
+      <article class="study-card" id="sec-5" data-section-id="sec-5" data-status="info" data-done="false">
+        <span class="spine-marker" aria-hidden="true">5</span>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-level-label">المحور الخامس — التظاهرات والوراثة</span>
+            <h2 class="card-heading">
+              المظاهر السريرية والأعراض والاستعداد الوراثي
+              <span class="card-heading-en"><bdi dir="ltr">Clinical Features &amp; Symptoms</bdi></span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-done="false" onclick="toggleSectionDone('sec-5', this)">
+            تحديد كمُراجَع
+          </button>
+        </div>
+
+        <div class="core-summary-wrap" data-has-revealed="false">
+          <div class="core-summary-label">
+            <span>الفكرة الأساسية والتعريف (سطران)</span>
+            <span class="chip" data-status="info">الفحص والشكوى</span>
+          </div>
+          <p class="core-summary-text" data-revealed="false">
+            يتظاهر المرض سريرياً بتشكل جيوب حول سنية (قد تحوي قيحاً)، وهجرة الارتباط البشروي، وامتصاص عظم سنخي أفقي أو شاقولي مع إصابة مفترق الجذور، وتراكم القلح وحركة الأسنان عند توسع الرباط (<bdi dir="ltr">PDL</bdi>). وتشمل أعراضه النزف والحكة اللثوية وانعدام الألم غالباً وتوسع الفراغات وانحصار الطعام ورائحة الفم الكريهة، مع وجود استعداد وراثي في جينات إنتاج السيتوكينات.
+          </p>
+          <button type="button" class="btn btn-secondary reveal-hint-btn" onclick="revealCardSummary(this)">
+            كشف التعريف للمراجعة
+          </button>
+        </div>
+
+        <div class="sub-branches">
+          <div class="branch-tile">
+            <h3 class="branch-tile-title">العلامات السريرية والمشعّة</h3>
+            <p class="branch-tile-body">جيب حول سني (مع احتمال قيح) • هجرة الارتباط البشروي • امتصاص عظم شاقولي أو أفقي وإصابة مفترق الجذور • حركة الأسنان وتوسع <bdi dir="ltr">PDL</bdi> • قلح فوق وتحت لثوي.</p>
+          </div>
+          <div class="branch-tile">
+            <h3 class="branch-tile-title">الأعراض والاستعداد الوراثي</h3>
+            <p class="branch-tile-body">نزف اللثة بالتفريش/الأكل، حكة، عادةً غير مؤلم (أو ألم خفيف موضعي)، توسع الفراغات، انحصار الطعام، أسنان متحركة وبخر فم؛ مع أدلة من دراسات التوائم على جينات السيتوكينات.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Treatment -->
+      <article class="study-card" id="sec-6" data-section-id="sec-6" data-status="ok" data-done="false">
+        <span class="spine-marker" aria-hidden="true">6</span>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-level-label">المحور السادس — التدبير السريري</span>
+            <h2 class="card-heading">
+              خطة العلاج: غير الجراحي والجراحي
+              <span class="card-heading-en"><bdi dir="ltr">Periodontal Therapy</bdi></span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-done="false" onclick="toggleSectionDone('sec-6', this)">
+            تحديد كمُراجَع
+          </button>
+        </div>
+
+        <div class="core-summary-wrap" data-has-revealed="false">
+          <div class="core-summary-label">
+            <span>الفكرة الأساسية والتعريف (سطران)</span>
+            <span class="chip">علاج سببي أولي</span>
+          </div>
+          <p class="core-summary-text" data-revealed="false">
+            ينقسم التدبير العلاجي لأمراض النسج حول السنية إلى شقين أساسيين: العلاج غير الجراحي والعلاج الجراحي حسب درجة الإصابة. ويرتكز العلاج غير الجراحي للحالات الخفيفة إلى المعتدلة على التحكم الميكانيكي اليومي باللويحة، وإزالة العوامل المساهمة الموضعية والجهازية، والتقليح فوق وتحت اللثوي.
+          </p>
+          <button type="button" class="btn btn-secondary reveal-hint-btn" onclick="revealCardSummary(this)">
+            كشف التعريف للمراجعة
+          </button>
+        </div>
+
+        <div class="sub-branches">
+          <div class="branch-tile" data-tone="ok">
+            <h3 class="branch-tile-title">1. التحكم باللويحة والتقليح</h3>
+            <p class="branch-tile-body">التحكم الميكانيكي الشخصي باللويحة الجرثومية يومياً، مع تقليح الأسنان فوق وتحت اللثوي لإزالة اللويحة والقلح.</p>
+          </div>
+          <div class="branch-tile" data-tone="ok">
+            <h3 class="branch-tile-title">2. إزالة العوامل المساهمة</h3>
+            <p class="branch-tile-body">تعديل/إزالة الزيادات الترميمية والتيجان مفرطة التشكيل، تصحيح الأجهزة الاصطناعية، إغلاق مسافات انحشار الطعام، علاج الإطباق الراض، وضبط العوامل الجهازية.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Medications & Abbreviations -->
+      <article class="study-card" id="sec-7" data-section-id="sec-7" data-status="info" data-done="false">
+        <span class="spine-marker" aria-hidden="true">7</span>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-level-label">المحور السابع — الوصفة الدوائية</span>
+            <h2 class="card-heading">
+              الأدوية والمضادات الحيوية والمختصرات السريرية
+              <span class="card-heading-en"><bdi dir="ltr">Medications &amp; Dosing</bdi></span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-done="false" onclick="toggleSectionDone('sec-7', this)">
+            تحديد كمُراجَع
+          </button>
+        </div>
+
+        <div class="core-summary-wrap" data-has-revealed="false">
+          <div class="core-summary-label">
+            <span>الفكرة الأساسية والتعريف (سطران)</span>
+            <span class="chip" data-status="info">موضعي أو جهازي</span>
+          </div>
+          <p class="core-summary-text" data-revealed="false">
+            تُستعمل الأدوية موضعياً أو جهازياً لدعم العلاج اللثوي، ومن أبرزها المضادات الحيوية الجهازية: أموكسيسيلين (<bdi dir="ltr">500 mg</bdi>) وميترونيدازول (<bdi dir="ltr">250 mg</bdi>) ثلاث مرات يومياً لمدة <bdi dir="ltr">7–10</bdi> أيام. وتُختصر تعليمات التكرار اليومي في الوصفات الطبية برموز لاتينية قياسية تحدد عدد الجرعات يومياً (<bdi dir="ltr">q.d. , b.i.d. , t.i.d. , q.i.d.</bdi>).
+          </p>
+          <button type="button" class="btn btn-secondary reveal-hint-btn" onclick="revealCardSummary(this)">
+            كشف التعريف للمراجعة
+          </button>
+        </div>
+
+        <div class="clinical-table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>المضاد الحيوي الجهازي / المختصر</th>
+                <th>الجرعة أو المعنى اللاتيني</th>
+                <th>التكرار والمدة السريرية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Amoxicillin</strong> (أموكسيسيلين)</td>
+                <td><bdi dir="ltr">500 mg</bdi></td>
+                <td>3 مرات يومياً (<bdi dir="ltr">t.i.d.</bdi>) لمدة 7–10 أيام</td>
+              </tr>
+              <tr>
+                <td><strong>Metronidazole</strong> (ميترونيدازول)</td>
+                <td><bdi dir="ltr">250 mg</bdi></td>
+                <td>3 مرات يومياً (<bdi dir="ltr">t.i.d.</bdi>) لمدة 7–10 أيام</td>
+              </tr>
+              <tr>
+                <td><bdi dir="ltr"><strong>q.d.</strong> (<span style="font-weight:400">quaque die</span>)</bdi></td>
+                <td>مرة واحدة يومياً</td>
+                <td>جرعة كل 24 ساعة (أو <bdi dir="ltr">od</bdi> في النظام البريطاني)</td>
+              </tr>
+              <tr>
+                <td><bdi dir="ltr"><strong>b.i.d.</strong> (<span style="font-weight:400">bis in die</span>)</bdi></td>
+                <td>مرتان يومياً</td>
+                <td>جرعة كل 12 ساعة</td>
+              </tr>
+              <tr>
+                <td><bdi dir="ltr"><strong>t.i.d.</strong> (<span style="font-weight:400">ter in die</span>)</bdi></td>
+                <td>ثلاث مرات يومياً</td>
+                <td>جرعة كل 8 ساعات</td>
+              </tr>
+              <tr>
+                <td><bdi dir="ltr"><strong>q.i.d.</strong> (<span style="font-weight:400">quater in die</span>)</bdi></td>
+                <td>أربع مرات يومياً</td>
+                <td>جرعة كل 6 ساعات</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4 Quick Self-Test Questions -->
+    <section class="quiz-section" id="quiz-section" aria-labelledby="quiz-heading">
+      <div class="quiz-header">
+        <div>
+          <p class="section-kicker">التثبيت والتقويم الذاتي</p>
+          <h2 class="section-heading" id="quiz-heading" style="margin-bottom: 0;">اختبار ذاتي سريع (4 أسئلة)</h2>
+        </div>
+        <div class="quiz-score-bar">
+          <span class="chip" id="quiz-score-chip" data-status="info">النتيجة: 0 / 4</span>
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetQuiz(this)">
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+      <div class="quiz-list" id="quiz-container"></div>
+    </section>
+
+    <footer class="source-footer">
+      المصدر العلمي: محاضرة أمراض النسج حول السنية (لثة 3 — د. خطاب)، وتصنيف 2018 لأمراض النسج حول السنية.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SECTION_IDS = ['sec-1', 'sec-2', 'sec-3', 'sec-4', 'sec-5', 'sec-6', 'sec-7'];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        topic: `الامتداد (Extent)`,
+        question: `متى يُصنّف التهاب النسج حول السنية على أنه معمّم (Generalized) وفق معيار عدد المواقع المتأثرة؟`,
+        options: [
+          `عند إصابة 30% أو أقل من مجموع الأسنان الموجودة`,
+          `عند إصابة أكثر من 30% من مجموع الأسنان الموجودة`,
+          `عند وجود فقد عظم أفقي في سن واحد فقط`,
+          `عند وصول عمق السبر إلى 4 مم في الأرحاء`
+        ],
+        correctIndex: 1,
+        explanation: `يُصنّف المرض كمعمّم (Generalized) إذا شملت الإصابة أكثر من 30% من مجموع الأسنان الموجودة، وموضعاً (Localized) إذا كانت 30% أو أقل.`
+      },
+      {
+        id: `q2`,
+        topic: `المراحل (Staging 2018)`,
+        question: `مريض لديه فقد ارتباط سريري 5 مم أو أكثر، وفقد عظم حول الجذر أكثر من 33%، وعمق سبر 6 مم مع خسارة عمودية 3 مم، وفقد سنين بسبب المرض؛ ما مرحلته؟`,
+        options: [
+          `المرحلة الأولى (Stage I)`,
+          `المرحلة الثانية (Stage II)`,
+          `المرحلة الثالثة (Stage III)`,
+          `المرحلة الرابعة (Stage IV)`
+        ],
+        correctIndex: 2,
+        explanation: `المرحلة الثالثة (Stage III) تتميز بفقد ارتباط سريري ≥ 5 مم، وفقد عظم > 33%، وفقد 4 أسنان أو أقل، وعمق سبر ≥ 6 مم، وخسارة عظمية عمودية ≥ 3 مم.`
+      },
+      {
+        id: `q3`,
+        topic: `الدرجات (Grading)`,
+        question: `أيّ من المعطيات الآتية يطابق الدرجة B (تقدم متوسط — Moderate progression) في تقييم معدل تقدم المرض؟`,
+        options: [
+          `لا يوجد فقد عظم خلال 5 سنوات مع تراكم كثيف للويحة دون تخرب`,
+          `فقد عظم وارتباط أقل من 2 مم خلال 5 سنوات، وتدخين ≤ نصف علبة يومياً، وسكر تراكمي 6.5–7%`,
+          `بقاء أقل من 20 سن مع ضياع العضة الإطباقية`,
+          `تقدم سريع (Rapid progression) دون علاقة بعوامل الخطر`
+        ],
+        correctIndex: 1,
+        explanation: `الدرجة B تدل على التقدم المتوسط وتتميز بفقد < 2 مم خلال 5 سنوات، وتدخين نصف علبة أو أقل يومياً، وسكر تراكمي بين 6.5% و7%، وتراكم لويحة متناسب مع التخرب.`
+      },
+      {
+        id: `q4`,
+        topic: `الأدوية والمختصرات`,
+        question: `وُصف لمريض التهاب نسج حول سنية دواء Metronidazole 250 mg بتعليمات (t.i.d.) لمدة 7–10 أيام؛ ماذا يعني المختصر t.i.d.؟`,
+        options: [
+          `مرة واحدة يومياً (quaque die)`,
+          `مرتان يومياً (bis in die)`,
+          `ثلاث مرات يومياً (ter in die)`,
+          `أربع مرات يومياً (quater in die)`
+        ],
+        correctIndex: 2,
+        explanation: `المختصر اللاتيني t.i.d. (ter in die) يعني ثلاث مرات يومياً، وهي الجرعة المعتمدة في المحاضرة لكل من Amoxicillin 500 mg وMetronidazole 250 mg لمدة 7–10 أيام.`
+      }
+    ];
+
+    let appState = {
+      doneSections: [],
+      recallMode: false,
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host storage error
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const total = SECTION_IDS.length;
+      const doneCount = appState.doneSections.length;
+      const labelEl = document.getElementById('progress-label');
+      const fillEl = document.getElementById('progress-fill');
+      const trackEl = document.getElementById('progress-bar-track');
+
+      if (labelEl) {
+        labelEl.textContent = `إنجاز الخريطة: ${doneCount} / ${total} محاور`;
+      }
+      if (fillEl) {
+        const pct = Math.round((doneCount / total) * 100);
+        fillEl.style.width = `${pct}%`;
+      }
+      if (trackEl) {
+        trackEl.setAttribute('aria-valuenow', String(doneCount));
+      }
+
+      SECTION_IDS.forEach(function (id) {
+        const isDone = appState.doneSections.indexOf(id) !== -1;
+        const card = document.getElementById(id);
+        if (card) {
+          card.setAttribute('data-done', isDone ? 'true' : 'false');
+          const btn = card.querySelector('.btn-ghost');
+          if (btn) {
+            btn.setAttribute('data-done', isDone ? 'true' : 'false');
+            btn.textContent = isDone ? 'تمت المراجعة ✓' : 'تحديد كمُراجَع';
+          }
+        }
+        const node = document.querySelector(`.roadmap-node[data-node-id="${id}"]`);
+        if (node) {
+          node.setAttribute('data-done', isDone ? 'true' : 'false');
+        }
+      });
+    }
+
+    function toggleSectionDone(sectionId, btnEl) {
+      const idx = appState.doneSections.indexOf(sectionId);
+      if (idx === -1) {
+        appState.doneSections.push(sectionId);
+      } else {
+        appState.doneSections.splice(idx, 1);
+      }
+      if (btnEl) {
+        btnEl.blur();
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function applyRecallModeUI() {
+      const root = document.getElementById('app-root');
+      const btn = document.getElementById('recall-toggle-btn');
+      if (!root || !btn) return;
+
+      if (appState.recallMode) {
+        root.classList.add('recall-active');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = `إظهار جميع التعريفات`;
+      } else {
+        root.classList.remove('recall-active');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = `وضع التسميع السريع (إخفاء التعريفات)`;
+        const wraps = document.querySelectorAll('.core-summary-wrap');
+        wraps.forEach(function (wrap) {
+          wrap.setAttribute('data-has-revealed', 'false');
+          const txt = wrap.querySelector('.core-summary-text');
+          if (txt) txt.setAttribute('data-revealed', 'false');
+        });
+      }
+    }
+
+    function toggleRecallMode() {
+      appState.recallMode = !appState.recallMode;
+      applyRecallModeUI();
+      persistState();
+    }
+
+    function revealCardSummary(btnEl) {
+      const wrap = btnEl ? btnEl.closest('.core-summary-wrap') : null;
+      if (!wrap) return;
+      wrap.setAttribute('data-has-revealed', 'true');
+      const txt = wrap.querySelector('.core-summary-text');
+      if (txt) txt.setAttribute('data-revealed', 'true');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = ``;
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      QUIZ_DATA.forEach(function (q, qIndex) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === 'number';
+        if (hasAnswered) {
+          answeredCount += 1;
+          if (chosen === q.correctIndex) correctCount += 1;
+        }
+
+        let badgeHtml = `<span class="chip" data-status="info">${q.topic}</span>`;
+        if (hasAnswered) {
+          badgeHtml = chosen === q.correctIndex
+            ? `<span class="chip">إجابة صحيحة</span>`
+            : `<span class="chip" data-status="alert">تحتاج مراجعة</span>`;
+        }
+
+        let optionsHtml = ``;
+        q.options.forEach(function (optText, optIdx) {
+          let stateAttr = ``;
+          if (hasAnswered) {
+            if (optIdx === q.correctIndex) {
+              stateAttr = `data-state="correct"`;
+            } else if (optIdx === chosen) {
+              stateAttr = `data-state="wrong"`;
+            }
+          }
+          const disabledAttr = hasAnswered ? `disabled` : ``;
+          const letter = ['أ', 'ب', 'ج', 'د'][optIdx] || String(optIdx + 1);
+          optionsHtml += `
+            <button type="button" class="quiz-option-btn" ${stateAttr} ${disabledAttr} onclick="selectQuizOption('${q.id}', ${optIdx})">
+              <span><strong>${letter})</strong> ${optText}</span>
+            </button>
+          `;
+        });
+
+        const outcomeAttr = hasAnswered && chosen === q.correctIndex ? `ok` : `wrong`;
+        const visibleAttr = hasAnswered ? `true` : `false`;
+        const fbPrefix = hasAnswered && chosen === q.correctIndex ? `أحسنت — ` : `التصحيح العلمي — `;
+
+        html += `
+          <div class="quiz-card">
+            <div class="quiz-q-meta">
+              <span class="section-kicker" style="margin:0;">السؤال ${qIndex + 1} من ${QUIZ_DATA.length}</span>
+              ${badgeHtml}
+            </div>
+            <h3 class="quiz-q-title">${q.question}</h3>
+            <div class="quiz-options">
+              ${optionsHtml}
+            </div>
+            <div class="quiz-feedback" data-visible="${visibleAttr}" data-outcome="${outcomeAttr}">
+              <strong>${fbPrefix}</strong>${q.explanation}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      const scoreChip = document.getElementById('quiz-score-chip');
+      if (scoreChip) {
+        scoreChip.textContent = `النتيجة: ${correctCount} / ${QUIZ_DATA.length}`;
+        if (answeredCount === QUIZ_DATA.length && correctCount === QUIZ_DATA.length) {
+          scoreChip.setAttribute('data-status', 'ok');
+        } else if (answeredCount > 0 && correctCount < answeredCount) {
+          scoreChip.setAttribute('data-status', 'watch');
+        } else {
+          scoreChip.setAttribute('data-status', 'info');
+        }
+      }
+    }
+
+    function selectQuizOption(questionId, optionIndex) {
+      if (typeof appState.quizAnswers[questionId] === 'number') return;
+      appState.quizAnswers[questionId] = optionIndex;
+
+      const resetBtn = document.getElementById('reset-quiz-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = `إعادة الاختبار`;
+      }
+
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (Object.keys(appState.quizAnswers).length === 0) {
+        btn.textContent = `الاختبار جاهز للبدء`;
+        setTimeout(function () {
+          btn.textContent = `إعادة الاختبار`;
+        }, 1400);
+        return;
+      }
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `اضغط مرة أخرى لتأكيد الإعادة`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `إعادة الاختبار`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.doneSections)) {
+              appState.doneSections = saved.doneSections.filter(function (id) {
+                return SECTION_IDS.indexOf(id) !== -1;
+              });
+            }
+            if (typeof saved.recallMode === 'boolean') {
+              appState.recallMode = saved.recallMode;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Fallback to default state
+        }
+      }
+
+      updateProgressUI();
+      applyRecallModeUI();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

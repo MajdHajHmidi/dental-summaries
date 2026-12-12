@@ -1,1 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لثة 4 - المرحلة 2: التفاصيل والتصنيفات السريرية</title>
+    <style>
+        :root {
+            --primary-color: #0284c7;
+            --primary-dark: #0369a1;
+            --secondary-color: #0d9488;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --exam-bg: #fffbeb;
+            --exam-border: #f59e0b;
+            --stage1-bg: #f1f5f9;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, #0284c7, #0f766e);
+            color: white;
+            padding: 30px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px -5px rgba(2, 132, 199, 0.3);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.85rem;
+            font-weight: 800;
+        }
+        header p {
+            margin: 0;
+            opacity: 0.95;
+            font-size: 1.05rem;
+        }
+        .stage-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.25);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            font-weight: 700;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        .section-title {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #e0f2fe;
+            padding-bottom: 10px;
+        }
+        .section-number {
+            background-color: #e0f2fe;
+            color: var(--primary-dark);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .en-term {
+            color: #0284c7;
+            font-weight: 600;
+            font-size: 0.9em;
+            direction: ltr;
+            display: inline-block;
+        }
+        /* Previous Stage Info Hierarchy Styling */
+        .stage1-summary {
+            background-color: var(--stage1-bg);
+            border-right: 3px solid #94a3b8;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .stage1-summary strong {
+            color: #475569;
+            font-style: normal;
+        }
+        /* Stage 2 Detailed Styling */
+        .detail-block {
+            margin-bottom: 16px;
+        }
+        .detail-block h4 {
+            margin: 12px 0 6px 0;
+            color: #0f766e;
+            font-size: 1.05rem;
+        }
+        .detail-list {
+            margin: 6px 0;
+            padding-right: 20px;
+        }
+        .detail-list li {
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+        /* Exam & Focus Callout Boxes */
+        .exam-note {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-right: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 0.95rem;
+            color: #92400e;
+        }
+        .exam-note strong {
+            color: #b45309;
+        }
+        .important-tag {
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+        .exam-tag {
+            background-color: #f59e0b;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+        table.comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.92rem;
+        }
+        table.comp-table th, table.comp-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: right;
+        }
+        table.comp-table th {
+            background-color: #f0f9ff;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .questions-section {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 30px;
+        }
+        .questions-title {
+            color: #0369a1;
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .question-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            border: 1px solid #e0f2fe;
+        }
+        .question-text {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.96rem;
+        }
+        .quiz-toggle {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .quiz-toggle:hover {
+            background-color: #0369a1;
+        }
+        .answer-text {
+            display: none;
+            color: #0369a1;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e1;
+            background-color: #f8fafc;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 30px;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>أمراض النسج حول السنية 2 - المحاضرة 4</h1>
+        <p>المعالجة الميكانيكية حول السنية والتقليح وتسوية الجذور (د. قباني)</p>
+        <div class="stage-badge">المرحلة 2: التفاصيل السريرية، الأرقام، والتصنيفات (تركيز امتحاني)</div>
+    </header>
 
+    <!-- 1 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">1</span>
+            المعالجة الميكانيكية حول السنية (<span class="en-term">Periodontal Mechanical Therapy</span>)
+        </h2>
+        
+        <!-- Stage 1 Hierarchy (Muted) -->
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1 (فكرة سريعة):</strong> التنضير تنظيف هادئ للسطح، بينما SRP إزالة ميكانيكية للقلح والملاط الملوث بالذيفانات.
+        </div>
+
+        <!-- Stage 2 Details -->
+        <div class="detail-block">
+            <h4>1. التنضير حول السني (<span class="en-term">Periodontal Debridement</span>):</h4>
+            <ul class="detail-list">
+                <li><strong>الآلية والحقيقة العلمية الحديثة <span class="exam-tag">💡 هامة للامتحان</span>:</strong> أثبتت الدراسات أن الذيفانات الجرثومية الداخلية (<span class="en-term">Endotoxins</span>) لا تتدخل عميقاً ضمن الملاط بل تتوضّع على سطحه الخارجي فقط. لذلك، لا داعي لإزالة جزء كبير من طبقة الملاط أو المبالغة في كشطه، بل الكفاية بتنظيف السطح وتنعيمه لتهدئة التهاب النسج.</li>
+                <li><strong>القوة المطبقة:</strong> تُطبق الأدوات اليدوية بـ <strong>قوة طفيفة</strong> حرصاً على المحافظة على الملاط الخالي من الذيفانات.</li>
+                <li><strong>الأدوات المستخدمة:</strong> مشاركة بين الأدوات اليدوية والأجهزة الآلية الصوتية وفوق الصوتية (<span class="en-term">Ultrasonic & Sonic Scalers</span>).</li>
+            </ul>
+
+            <h4>2. التقليح وتسوية الجذور (<span class="en-term">Scaling & Root Planing - SRP</span>):</h4>
+            <ul class="detail-list">
+                <li><strong>الهدف والآلية:</strong> الإزالة الميكانيكية للقلح تحت اللثوي ولطبقة الملاط المندخل فيها الذيفانات الجرثومية، وتنعيم سطح الجذر لأن <em>السطح الناعم أقل تجميعاً للويحة من السطح الخشن</em>.</li>
+                <li><strong>القوة المطبقة:</strong> قوة أكبر مقارنة بالتنضير لإزالة الملاط الملوث.</li>
+                <li><strong>الأدوات:</strong> تُنجز تسوية الجذور حصراً بـ <strong>الأدوات اليدوية (المجارف Curettes)</strong>.</li>
+            </ul>
+
+            <div class="exam-note">
+                <strong>⭐ جدول مقارنة امتحاني (التنضير VS تسوية الجذر):</strong>
+                <table class="comp-table">
+                    <tr>
+                        <th>وجه المقارنة</th>
+                        <th>التنضير حول السني (<span class="en-term">Debridement</span>)</th>
+                        <th>تقليح وتسوية الجذر (<span class="en-term">SRP</span>)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>معاملة الملاط</strong></td>
+                        <td>المحافظة عليه وعدم المبالغة في إزالته</td>
+                        <td>إزالة طبقة الملاط الملوثة بالذيفانات</td>
+                    </tr>
+                    <tr>
+                        <td><strong>القوة المطبقة</strong></td>
+                        <td>قوة طفيفة لحماية الملاط</td>
+                        <td>قوة أكبر لكشط الملاط والقلح الصلب</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الأدوات</strong></td>
+                        <td>يدوية + أجهزة فوق صوتية</td>
+                        <td>أدوات يدوية حصراً (المجارف)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">2</span>
+            التجريف حول السني (<span class="en-term">Periodontal Curettage</span>)
+        </h2>
+
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1:</strong> التجريف هو كشط بطانة الجيب، ويقسم إلى تجريف مغلق وتجريف مفتوح.
+        </div>
+
+        <div class="detail-block">
+            <ul class="detail-list">
+                <li><strong>التجريف المغلق (<span class="en-term">Closed Curettage</span>):</strong> يطبق بدون رفع شريحة لثوية، وتستخدم فيه المجارف حصراً.</li>
+                <li><strong>التجريف المفتوح (<span class="en-term">Open Curettage</span>) <span class="important-tag">⭐ سؤال امتحاني شائـع</span>:</strong>
+                    <ul>
+                        <li><strong>الاستطباق الرقمي:</strong> يُستطب في الجيوب حول السنية العميقة بعمق <strong>7 ملم</strong> فما فوق.</li>
+                        <li><strong>التقنية:</strong> برفع شريحة لثوية (<span class="en-term">Periodontal Flap</span>) لتأمين رؤية مباشرة وتجريف ممتاز.</li>
+                        <li><strong>تسلسل الأدوات:</strong> نبدأ بـ <em>أدوات التقليح</em> وننتهي بـ <em>أدوات التجريف</em>.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">3</span>
+            أدوات التقليح وتسوية الجذور (<span class="en-term">Scaling & Root Planing Instruments</span>)
+        </h2>
+
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1:</strong> المجارف هي الخيار الأساسي لرأسها الكليل ونصف الدائري، وتقسم إلى عامة (90°) وخاصة بغريسي (70°).
+        </div>
+
+        <div class="detail-block">
+            <h4>تصنيف وميزات المجارف (<span class="en-term">Curettes</span>):</h4>
+            <ul class="detail-list">
+                <li><strong>علل: اختيار المجارف لتسوية الجذر والتجريف بدلاً من المناجل؟ <span class="exam-tag">💡 تعليل امتحاني</span>:</strong> لأن رأسها كليل مدور (<span class="en-term">Rounded Toe</span>) ومقطعها العرضي نصف دائري (ظهر محدب <span class="en-term">Convex Back</span>)، مما يضمن عدم جرح أو إيذاء النسج الرخوة لجدار الجيب أثناء العمل تحت اللثة. (بعكس المناجل التي تكون حادة ومقطعها مثلثي وتستخدم فوق اللثة).</li>
+            </ul>
+
+            <div class="exam-note">
+                <strong>⭐ مقارنة هامة جداً بين المجارف العامة ومجارف غريسي الخاصة:</strong>
+                <table class="comp-table">
+                    <tr>
+                        <th>الميزة / الخاصية</th>
+                        <th>المجارف العامة (<span class="en-term">Universal Curettes</span>)</th>
+                        <th>مجارف غريسي الخاصة (<span class="en-term">Gracey / Area-Specific</span>)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>زاوية وجه الشفرة مع العنق</strong></td>
+                        <td><strong>90 درجة</strong> (عمودية)</td>
+                        <td><strong>70 درجة</strong> (مائلة / Offset)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الحواف القاطعة العاملة</strong></td>
+                        <td><strong>حدان قاطعان عاملان</strong> لكل شفرة</td>
+                        <td><strong>حد قاطع عامل واحد</strong> فقط (الحافة السفلية)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الانحناء التكيفي</strong></td>
+                        <td>مستقيمة مع قوس الشفرة، تتكيف مع كل السطوح</td>
+                        <td>انحناء جانبي مخصص لمناطق وسطور محددة</td>
+                    </tr>
+                    <tr>
+                        <td><strong>المحدودية التشريحية</strong></td>
+                        <td>قدرة محدودة في الجيوب العميقة ومفترق الجذور</td>
+                        <td>ممتازة للوصول للجيوب العميقة والتشريح المعقد</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h4>توزيع أرقام مجموعة مجارف غريسي النظامية (<span class="en-term">Standard Gracey Set - 7 instruments</span>) <span class="important-tag">⭐ حفظ بصم للامتحان</span>:</h4>
+            <ul class="detail-list">
+                <li><strong>Gracey 1-2 & 3-4:</strong> مخصصة للأسنان الأمامية (<span class="en-term">Anterior teeth</span>).</li>
+                <li><strong>Gracey 5-6:</strong> للأسنان الأمامية والضواحك (<span class="en-term">Anteriors & Premolars</span>).</li>
+                <li><strong>Gracey 7-8 & 9-10:</strong> للأسنان الخلفية - السطوح الدهليزية واللسانية العريضة (<span class="en-term">Posterior Facial & Lingual</span>).</li>
+                <li><strong>Gracey 11-12:</strong> للأسنان الخلفية - السطوح الأنسية (<span class="en-term">Posterior Mesial surfaces</span>).</li>
+                <li><strong>Gracey 13-14:</strong> للأسنان الخلفية - السطوح الوحشية (<span class="en-term">Posterior Distal surfaces</span>).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">4</span>
+            التعديلات الحديثة على مجارف غريسي (<span class="en-term">Modified Gracey Curettes</span>)
+        </h2>
+
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1:</strong> تشمل After Five (طويلة العنق)، Mini Five (قصيرة الشفرة)، ومجارف لانغر.
+        </div>
+
+        <div class="detail-block">
+            <p><strong>التعديلات السريرية الستة المُدخلة على المجارف الخاصة:</strong> (1. تطويل العنق النهائي، 2. تقصير الشفرة، 3. عنق غريسي مع شفرة عامة، 4. تعليم الحافة القاطعة، 5. ترقيق الشفرة، 6. وضع علامات ميليمترية على العنق).</p>
+
+            <h4>1. المجارف طويلة العنق (<span class="en-term">After Five Curettes</span>):</h4>
+            <ul class="detail-list">
+                <li><strong>التعديل الرئيسي:</strong> زيادة طول العنق النهائي (<span class="en-term">Terminal Shank</span>) بمقدار <strong>3 ملم</strong> مقارنة بالمجارف النظامية.</li>
+                <li><strong>الاستطباق:</strong> لتسهيل الوصول والدخول إلى الجيوب حول السنية العميقة (<strong>أعمق من 5 ملم</strong>).</li>
+                <li><strong>المواصفات:</strong> الشفرة أرق (<span class="en-term">Thinned blade</span>) لدخول أسهل، والعنق أسمك بقليل لمنح متانة أكبر.</li>
+            </ul>
+
+            <h4>2. المجارف قصيرة الشفرة (<span class="en-term">Mini Five Curettes</span>):</h4>
+            <ul class="detail-list">
+                <li><strong>المواصفات:</strong> العنق أطول بـ 3 ملم (تعديل لـ After Five)، لكن الشفرة أقصر بنصف الطول وأدق.</li>
+                <li><strong>الاستطباق:</strong> الجيوب العميقة الضيقة، مناطق مفترق الجذور (<span class="en-term">Furcations</span>)، الزوايا الخطية (<span class="en-term">Line angles</span>)، والتقعرات الجذرية.</li>
+                <li><strong>التقنية:</strong> تُستخدم أكثر بالضربات العمودية (<span class="en-term">Vertical strokes</span>)، وهي أدوات مكملة.</li>
+            </ul>
+
+            <h4>3. المجارف قصيرة الشفرة الدقيقة (<span class="en-term">Micro Mini Five Gracey Curettes</span>) <span class="exam-tag">💡 هام جداً</span>:</h4>
+            <ul class="detail-list">
+                <li>شفرتها أرق وأصغر بنسبة <strong>20%</strong> مقارنة بـ Mini Five.</li>
+                <li>تعتبر <strong>أصغر أنواع المجارف على الإطلاق</strong>، وتوفر الوصول للجيوب شديدة الضيق والعمق.</li>
+            </ul>
+
+            <h4>4. مجارف لانغر (<span class="en-term">Langer Curettes</span>):</h4>
+            <ul class="detail-list">
+                <li><strong>التصميم المدمج:</strong> دمج تصميم ساق وعنق غريسي المائل مع الشفرة العامة (<span class="en-term">Universal blade</span>) ذات الحدين القاطعين بزاوية 90°.</li>
+                <li><strong>الأطقم:</strong> تتوفر بأرقام [1-2 / 3-4 / 5-6].</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">5</span>
+            الأدوات المخصصة والاستثنائية (<span class="en-term">Specialized Instruments</span>)
+        </h2>
+
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1:</strong> مسترجعات شوارتز الممغنطة للأدوات المكسورة، وأدوات بلاستيكية/كربونية للزرعات.
+        </div>
+
+        <div class="detail-block">
+            <ul class="detail-list">
+                <li><strong>مسترجعات شوارتز (<span class="en-term">Schwartz Periotrievers</span>):</strong> أدوات ذات <strong>نهاية ممغنطة (Magnetic tip)</strong> مخصصة لالتقاط واستخراج أطراف الأدوات المعدنية المكسورة داخل الجيوب العميقة أو منطقة مفترق الجذور.</li>
+                <li><strong>أدوات صيانة وتنظيف الزرعات السنية (<span class="en-term">Implant Maintenance Instruments</span>):</strong>
+                    <ul>
+                        <li><strong>المادة المصنعة:</strong> تُصنع من <strong>البلاستيك</strong> أو من <strong>ألياف الكربون</strong> (التي تمتاز بإمكانية شحذها وتعقيمها وإعادة استخدامها).</li>
+                        <li><strong>السبب والتعليل <span class="important-tag">⭐ علل امتحاني</span>:</strong> <strong>يُمنع منعاً باتاً استخدام الأدوات المعدنية التقليدية</strong> لتجنب خدش وتخريش معدن التيتانيوم المصنع منه جسم الزرعة، لأن الخدوش تزيد تراكم الجراثيم وتؤدي لفشل الزرعة.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">6</span>
+            المبادئ السريرية والتقنية لاستخدام المجارف (<span class="en-term">Clinical Technique & Principles</span>)
+        </h2>
+
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1:</strong> مسكة القلم المعدلة، ارتكاز مدمج، دخول بزاوية صفر والعمل بـ 70°-80° بضربات متراكبة.
+        </div>
+
+        <div class="detail-block">
+            <h4>1. المسكة ونقاط الاستناد:</h4>
+            <ul class="detail-list">
+                <li><strong>المسكة الأساسية:</strong> مسكة القلم المعدلة (<span class="en-term">Modified Pen Grasp</span>).</li>
+                <li><strong>الارتكاز الداخلي:</strong> يجب أن تكون الإصبع الرابعة (البنصر) والإصبع الأوسط معاً في <em>نقطة ارتكاز مدمجة</em> لضمان التحكم الكامل وحركة المعصم.</li>
+                <li><strong>الارتكاز الخارجي:</strong> يُستخدم عند العمل على الأسنان الخلفية العلوية للحصول على زاوية عمل مثالية.</li>
+            </ul>
+
+            <h4>2. تحديد الطرف العامل وتكيف الشفرة:</h4>
+            <ul class="detail-list">
+                <li>أن تكون الساق السفلية (العنق النهائي) <strong>موازية للسطح المراد تجريفه</strong>.</li>
+                <li><strong>مثال بصري لمجرفة غريسي 7-8:</strong> عند اختيار الطرف العامل الصحيح يُرى الجزء الخلفي من الشفرة فقط، بينما يُرى الوجه اللامع للشفرة عند اختيار الطرف الخاطئ.</li>
+                <li>التركيز على تنشيط <strong>الثلث السفلي</strong> من الحافة القاطعة (الطرف العامل <span class="en-term">Lower 1/3 of blade</span>).</li>
+            </ul>
+
+            <h4>3. زوايا وخطوات العمل السريري المتسلسلة <span class="exam-tag">💡 هامة للامتحان</span>:</h4>
+            <ol class="detail-list">
+                <li><strong>خطوة الدخول:</strong> الدخول بالجيب بزاوية تقارب <strong>Zero Angle (0°)</strong> بين وجه الشفرة وسطح السن.</li>
+                <li><strong>تحديد القعر والفتل:</strong> تحديد قعر الجيب بظهر الشفرة الكليل، ثم فتل المقبض بين الإبهام والأصابع للعمل بزاوية حافة قاطعة بين <strong>45° - 90°</strong> (الزاوية المثالية السريرية هي <strong>70° - 80°</strong>).</li>
+                <li><strong>التنشيط:</strong> تنشيط سلسلة مستمرة من الضربات المتراكبة والمتداخلة (<span class="en-term">Overlapping Strokes</span>) بمسافة حوالي <strong>1 ملم</strong> لمنع ترك أي بؤرة غير منظفة.</li>
+            </ol>
+
+            <h4>4. ضربة تسوية الجذر (<span class="en-term">Root Planing Stroke</span>):</h4>
+            <ul class="detail-list">
+                <li>ضربات سحب متوسطة إلى خفيفة، تكون <strong>أقل قوة وأكثر طولاً</strong> من ضربات التقليح الكاسرة للقلح.</li>
+                <li>يشكل المعصم والذراع مركز القوة، ويُقلل الضغط الجانبي تدريجياً أثناء الانتقال للتنعيم.</li>
+            </ul>
+
+            <div class="exam-note">
+                <strong>⏱️ الزمن المطلوب تسلسلياً لتسوية الجذور لكل سن (أرقام امتحانية):</strong>
+                <ul>
+                    <li><strong>الأسنان الأمامية:</strong> تحتاج <strong>8 - 10 دقائق</strong> لكل سن.</li>
+                    <li><strong>الأسنان الخلفية:</strong> تحتاج <strong>12 - 15 دقيقة</strong> لكل سن (بسبب التعقيد التشريحي والسطوح الملاصقة).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">7</span>
+            الإجراءات التكميلية والعناية التالية للعلاج (<span class="en-term">Supplementary Procedures & Post-Care</span>)
+        </h2>
+
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1:</strong> الصقل التاجي إجراء تجميلي، وتدبير الحساسية بالفلور ونترات الفضة، مع ضرورة الالتزام بوسائل الوقاية.
+        </div>
+
+        <div class="detail-block">
+            <h4>1. الصقل التاجي (<span class="en-term">Coronal Polishing</span>):</h4>
+            <ul class="detail-list">
+                <li>إجراء تجميلي لإزالة التصبغات الخارجية وتنعيم الميناء، <em>بدون فائدة علاجية مباشرة للنسج حول السنية</em>.</li>
+                <li>يُستخدم قمع مطاطي (<span class="en-term">Rubber cup</span>) مع مواد ساحلة ناعمة أو متوسطة الخشونة (تجنب الخشنة لمنع اهتراء السن) وسرعة بطيئة وبضغط متقطع لمنع الحرارة.</li>
+            </ul>
+
+            <h4>2. التغيرات النسيجية وتراجع عمق الجيب بعد المعالجة الميكانيكية <span class="exam-tag">💡 هامة جداً</span>:</h4>
+            <ul class="detail-list">
+                <li>في الجيوب متوسطة العمق (4 - 5 ملم)، يحدث تراجع في عمق السبر بسبب:
+                    <ol>
+                        <li>حدوث كسب في الارتباط الضامي الجديد (<span class="en-term">New connective tissue attachment</span>).</li>
+                        <li>الانحسار اللثوي (<span class="en-term">Gingival recession</span>).</li>
+                    </ol>
+                </li>
+                <li><strong>في الجيوب العميقة:</strong> يُتوقع حدوث كسب في الارتباط يبلغ تقريباً <strong>نصف التراجع في عمق السبر</strong>.</li>
+            </ul>
+
+            <h4>3. تدبير حساسية الأعناق التالية للتجريف (<span class="en-term">Root Sensitivity</span>):</h4>
+            <ul class="detail-list">
+                <li>تُنبه الحساسية نتيجة انكشاف العاج؛ وتُدبر موضعياً بـ <strong>الفلور (Fluoride)</strong>، <strong>نترات الفضة (Silver Nitrate)</strong>، أو بيكربونات الصوديوم 3%.</li>
+                <li>في حال عدم الاستجابة: اللجوء للمعالجة الترميمية أو المعالجة اللبية.</li>
+            </ul>
+
+            <h4>4. إمراضية القلح والجراثيم <span class="important-tag">⭐ علل امتحاني</span>:</h4>
+            <ul class="detail-list">
+                <li>القلح بحد ذاته ليس إمراضياً بيولوجياً، وإنما الإمراضية تأتي من <strong>الجراثيم سلبية الغرام (<span class="en-term">Gram-negative bacteria</span>)</strong> شديدة الإمراضية المرتبطة بسطحه والمسؤولة عن التهاب الميزاب اللثوي.</li>
+            </ul>
+
+            <h4>5. وسائل حماية الطبيب من الإنتان (<span class="en-term">Infection Control</span>) <span class="important-tag">⭐ حفظ امتحاني</span>:</h4>
+            <ul class="detail-list">
+                <li><strong>النظارات الواقية:</strong> تحمي العين، وأهم مرض يمكن انتقاله هو <strong>التهاب الكبد الإنتاني B (<span class="en-term">Hepatitis B</span>)</strong>.</li>
+                <li><strong>المضامض الفموية:</strong> مضمضة المريض بـ <strong>الكلورهيكسيدين 0.12% (<span class="en-term">Chlorhexidine 0.12%</span>)</strong> لمدة دقيقة قبل العمل لتقليل التلوث الجرثومي بالرذاذ.</li>
+                <li><strong>أجهزة الشفط العالي:</strong> لمنع انتشار الرذاذ الجرثومي أثناء التقليح بفوق الصوتية.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="section-card">
+        <h2 class="section-title">
+            <span class="section-number">8</span>
+            أسباب فشل المعالجة الميكانيكية (<span class="en-term">Factors in Treatment Failure</span>)
+        </h2>
+
+        <div class="stage1-summary">
+            <strong>💡 من المرحلة 1:</strong> تشمل سوء العناية، التنظيف غير الكافي، التدخين، أمراض جهازية، جيوب عميقة، مفترق جذور، وراثة.
+        </div>
+
+        <div class="detail-block">
+            <h4>العوامل السبعة الأساسية لفشل العلاج والتشفاء <span class="important-tag">⭐ قائمة امتحانية</span>:</h4>
+            <ol class="detail-list">
+                <li><strong>سوء العناية الفموية من المريض (<span class="en-term">Poor oral hygiene</span>):</strong> العامل الأهم في إعادة تجمع اللويحة.</li>
+                <li><strong>تنظيف غير كافٍ لسطح الجذر من الطبيب (<span class="en-term">Incomplete root debridement</span>).</strong></li>
+                <li><strong>وجود جيوب حول سنية عميقة جداً (7 ملم فأكثر).</strong></li>
+                <li><strong>إصابة منطقة مفترق الجذور (<span class="en-term">Furcation involvement</span>).</strong></li>
+                <li><strong>التدخين (<span class="en-term">Smoking</span>):</strong> يؤثر سلباً على التروية الدموية والشفاء.</li>
+                <li><strong>الأمراض الجهازية (<span class="en-term">Systemic diseases</span>):</strong> مثل داء السكري غير المضبوط.</li>
+                <li><strong>الاستعداد الوراثي والجيني للمريض (<span class="en-term">Genetic predisposition</span>).</strong></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Self Test -->
+    <div class="questions-section">
+        <h3 class="questions-title">اختبر نفسك (أسئلة سريعة للمرحلة 2)</h3>
+        
+        <div class="question-card">
+            <div class="question-text">1. علل: عدم الضرورة البيولوجية للمبالغة في كشط وإزالة طبقة الملاط أثناء التنضير حول السني؟</div>
+            <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+            <div class="answer-text">لأن الدراسات أثبتت أن الذيفانات الجرثومية الداخلية (Endotoxins) تتوضّع على السطح الخارجي للملاط فقط ولا تتدخل عميقاً ضمنه، فيكفي تنظيف السطح وتنعيمه لإزالة مظاهر التهاب النسج.</div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">2. قارن بين مجرفة Gracey 11-12 ومجرفة Gracey 13-14 من حيث السطوح المستهدفة؟</div>
+            <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+            <div class="answer-text">مجرفة Gracey 11-12 مخصصة للسطوح الأنسية (Mesial) للأسنان الخلفية، بينما مجرفة Gracey 13-14 مخصصة للسطوح الوحشية (Distal) للأسنان الخلفية.</div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">3. ما التعديل في مجارف After Five مقارنة بالمجارف النظامية، وما الاستطباق الرقمي لها؟</div>
+            <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+            <div class="answer-text">التعديل هو زيادة طول العنق النهائي (Terminal Shank) بمقدار 3 ملم؛ واستطباقها هو الدخول والوصول للجيوب العميقة التي يزيد عمقها عن 5 ملم.</div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">4. أذكر الوسيلتين الوقائيتين لحماية عين الطبيب وتقليل تلوث العيادة بالرذاذ مع تحديد النسبة المئوية للمضمضة الموصى بها؟</div>
+            <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+            <div class="answer-text">1. النظارات الواقية لحماية العين (خاصة من الفيروس B). 2. استعمال مضمضة الكلورهيكسيدين بتركيز 0.12% لمدة دقيقة قبل العمل، بالإضافة لجهاز الشفط العالي.</div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">5. ما الزاوية السريرية المثالية لتأدية ضربات التقليح وتسوية الجذور، وما زاوية الدخول بالجيب؟</div>
+            <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+            <div class="answer-text">زاوية الدخول بالجيب تكون مقاربة للصفر (0°)، بينما الزاوية السريرية المثالية للعمل والتنشيط هي بين 70° - 80° (وبين 45° - 90° بشكل عام).</div>
+        </div>
+    </div>
+
+    <footer>
+        تم إعداد هذا الملف تلقائياً كملخص دراسي - المرحلة 2 (التفاصيل والتصنيفات المركزة للامتحان)
+    </footer>
+</div>
+
+<script>
+    function toggleAnswer(btn) {
+        const answer = btn.nextElementSibling;
+        if (answer.style.display === "block") {
+            answer.style.display = "none";
+            btn.textContent = "إظهار الإجابة";
+        } else {
+            answer.style.display = "block";
+            btn.textContent = "إخفاء الإجابة";
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لثة 4 - المرحلة 1: الخريطة المفهومية للمحاضرة</title>
+    <style>
+        :root {
+            --primary-color: #0d9488;
+            --primary-dark: #0f766e;
+            --secondary-color: #0284c7;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 28px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.92;
+            font-size: 0.98rem;
+        }
+
+        .stage-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.22);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .section-title {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .section-number {
+            background-color: #ccfbf1;
+            color: var(--primary-dark);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .concept-item p {
+            margin: 4px 0;
+            color: var(--text-color);
+            font-size: 0.96rem;
+        }
+
+        .en-term {
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .questions-section {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 28px;
+        }
+
+        .questions-title {
+            color: #0369a1;
+            font-size: 1.15rem;
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .question-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border: 1px solid #e0f2fe;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.94rem;
+        }
+
+        .quiz-toggle {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .answer-text {
+            display: none;
+            color: #0369a1;
+            font-size: 0.88rem;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-top: 25px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>أمراض النسج حول السنية 2 - المحاضرة 4</h1>
+            <p>المعالجة الميكانيكية حول السنية والتقليح وتسوية الجذور</p>
+            <div class="stage-badge">المرحلة 1: الخريطة المفهومية والخطوط العريضة</div>
+        </header>
+
+        <!-- 1 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">1</span>
+                المعالجة الميكانيكية حول السنية (<span class="en-term">Periodontal Mechanical Therapy</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>التنضير حول السني (<span class="en-term">Periodontal Debridement</span>):</strong> تنظيف هادئ لسطح الجذر يدوي الآلية لإزالة القلح واللويحة والذيفانات دون المبالغة في كشط الملاط بهدف إزالة التهاب النسج.</p>
+                <p><strong>التقليح وتسوية الجذور (<span class="en-term">Scaling & Root Planing - SRP</span>):</strong> الإزالة الميكانيكية للقلح تحت اللثوي ولطبقة الملاط الملوثة بالذيفانات الجرثومية للحصول على سطح جذر أملس غير محفز للجرثوم.</p>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">2</span>
+                التجريف حول السني (<span class="en-term">Periodontal Curettage</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>تعريف التجريف:</strong> كشط وتنظيف بطانة الجيب حول السني والنسج الرخوة الجدارية المتهدمة التهابياً.</p>
+                <p><strong>التجريف المغلق مقابل المفتوح:</strong> يُطبق التجريف المغلق (<span class="en-term">Closed Curettage</span>) بدون رفع شريحة لثوية بالمجارف، بينما يُطبق التجريف المفتوح (<span class="en-term">Open Curettage</span>) برفع شريحة لثوية في الجيوب العميقة (7 ملم).</p>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">3</span>
+                أدوات التقليح وتسوية الجذور (<span class="en-term">Scaling & Root Planing Instruments</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>المجارف (<span class="en-term">Curettes</span>):</strong> الأدوات الخيار الأساسي للتسوية والتجريف بفضل نهايتها الكليلة المدوّرة ومقطعها النصف دائري الآمن للنسج.</p>
+                <p><strong>المجارف العامة (<span class="en-term">Universal Curette</span>):</strong> زاوية الشفرة 90° مع العنق النهائي، ذات حدين قاطعين، وتناسب جميع السطوح بفعالية محدودة في الجيوب العميقة.</p>
+                <p><strong>المجارف الخاصة / غريسي (<span class="en-term">Area-Specific / Gracey Curette</span>):</strong> زاوية الشفرة 70° (مائلة)، ذات حد قاطع عامل واحد، وتصميم مخصص لسطوح ومناطق سنية محددة.</p>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">4</span>
+                التعديلات الحديثة على مجارف غريسي (<span class="en-term">Modified Gracey Curettes</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>المجارف طويلة العنق (<span class="en-term">After Five</span>):</strong> زيادات العنق النهائي 3 ملم مع شفرة أرق للوصول للجيوب العميقة (أعمق من 5 ملم).</p>
+                <p><strong>المجارف قصيرة الشفرة (<span class="en-term">Mini Five & Micro Mini Five</span>):</strong> شفرة أقصر وأدق بـ 20% لتأمين دخول سهل وانطباق ممتاز في الجيوب الضيقة ومفترق الجذور والتقعرات.</p>
+                <p><strong>مجارف لانغر (<span class="en-term">Langer Curette</span>):</strong> دمج بين تصميم ساق غريسي مع شفرة المجرفة العامة المزدوجة.</p>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">5</span>
+                الأدوات المخصصة والاستثنائية (<span class="en-term">Specialized Instruments</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>مسترجعات شوارتز (<span class="en-term">Schwartz Periotrievers</span>):</strong> أدوات ذات نهايات ممغنطة مخصصة لاستخراج كسر رأس الأدوات داخل الجيوب العميقة أو مفترق الجذور.</p>
+                <p><strong>أدوات تنظيف الزرعات (<span class="en-term">Implant Maintenance Instruments</span>):</strong> أدوات مصنعة من البلاستيك أو ألياف الكربون لتنظيف الزرعة دون خدش معدن التيتانيوم.</p>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">6</span>
+                المبادئ السريرية والتقنية لاستخدام المجارف (<span class="en-term">Clinical Technique & Principles</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>المسكة والاستناد:</strong> اعتماد مسكة القلم المعدلة (<span class="en-term">Modified Pen Grasp</span>) ونقطة ارتكاز مدمجة بالأصابع داخل الفم لضمان الثبات والتحكم.</p>
+                <p><strong>الزوايا والحركات السريرية:</strong> الدخول بزاوية صفر، والعمل بزاوية حافة قاطعة بين 45°-90° (المثالية 70°-80°)، واستخدام حركات متداخلة متراكبة (<span class="en-term">Overlapping Strokes</span>) بالثلث السفلي للشفرة.</p>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">7</span>
+                الإجراءات التكميلية والعناية التالية للعلاج (<span class="en-term">Supplementary Procedures & Post-Care</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>الصقل التاجي (<span class="en-term">Coronal Polishing</span>):</strong> إجراء تجميلي لإزالة التصبغات الخارجية وتنعيم الميناء بقمع مطاطي وسرعة بطيئة ومادة ساحلة خفيفة دون فائدة علاجية مباشرة للنسج حول السنية.</p>
+                <p><strong>حساسية الأعناق وحماية الطبيب:</strong> تدبير الحساسية التالية بالتطبيق الموضعي للفلور أو نترات الفضة، مع ضرورة الالتزام بوسائل الحماية (النظارات الواقية لمنع التهاب الكبد B، والمضامض بالكلورهيكسيدين 0.12% قبل العمل، والشفط العالي).</p>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <span class="section-number">8</span>
+                أسباب فشل المعالجة الميكانيكية (<span class="en-term">Factors in Treatment Failure</span>)
+            </h2>
+            <div class="concept-item">
+                <p><strong>العوامل المؤثرة على التشفاء:</strong> تشمل سوء العناية الفموية، التنظيف غير الكافي للجذر، التدخين، الأمراض الجهازية، الجيوب شديدة العمق (7 ملم فأكثر)، إصابات مفترق الجذور، والاستعداد الوراثي.</p>
+            </div>
+        </div>
+
+        <!-- Self Test -->
+        <div class="questions-section">
+            <h3 class="questions-title">اختبر نفسك (أسئلة سريعة للمرحلة 1)</h3>
+            
+            <div class="question-card">
+                <div class="question-text">1. ما الفرق الجوهري في زاوية الشفرة مع العنق النهائي بين المجارف العامة ومجارف غريسي الخاصة؟</div>
+                <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                <div class="answer-text">المجارف العامة تكون زاوية شفرتها 90° (عمودية)، بينما مجارف غريسي الخاصة تكون زاوية شفرتها 70° (مائلة).</div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-text">2. متى يستطب إجراء التجريف المفتوح (Open Curettage) بدلاً من التجريف المغلق؟</div>
+                <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                <div class="answer-text">يستطب التجريف المفتوح في الجيوب حول السنية العميقة (7 ملم) حيث يتطلب الأمر رفع شريحة لثوية لرؤية وتجريف النسج.</div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-text">3. ما الأداة المخصصة لاستخراج أطراف الأدوات المكسورة داخل الجيوب العميقة؟</div>
+                <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                <div class="answer-text">أداة مسترجعات شوارتز (Schwartz Periotrievers) ذات النهاية الممغنطة.</div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-text">4. لماذا تُمنع الأدوات المعدنية أثناء صيانة وتنظيف الزرعات السنية؟</div>
+                <button class="quiz-toggle" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                <div class="answer-text">لتجنب إحداث خدوش في سطح معدن التيتانيوم، ولذلك تُستخدم أدوات بلاستيكية أو من ألياف الكربون.</div>
+            </div>
+        </div>
+
+        <footer>
+            تم إعداد هذا الملف تلقائياً كملخص دراسي - المرحلة 1 (الخريطة المفهومية)
+        </footer>
+    </div>
+
+    <script>
+        function toggleAnswer(btn) {
+            const answer = btn.nextElementSibling;
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+                btn.textContent = "إظهار الإجابة";
+            } else {
+                answer.style.display = "block";
+                btn.textContent = "إخفاء الإجابة";
+            }
+        }
+    </script>
+</body>
+</html>

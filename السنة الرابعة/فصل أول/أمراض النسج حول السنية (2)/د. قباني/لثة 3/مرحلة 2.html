@@ -1,1 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لثة 3 - المرحلة 2</title>
+<style>
+  :root {
+    --primary: #1a5276;
+    --secondary: #2980b9;
+    --accent: #e74c3c;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #e2e8f0;
+  }
 
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.8;
+    color: var(--text);
+    background-color: var(--bg);
+    margin: 0;
+    padding: 25px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+  }
+
+  .header {
+    text-align: center;
+    border-bottom: 3px solid var(--secondary);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+
+  h1 {
+    color: var(--primary);
+    margin: 0 0 10px 0;
+    font-size: 26px;
+  }
+
+  .subtitle {
+    color: var(--secondary);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .section {
+    margin-bottom: 30px;
+    padding: 22px;
+    border-right: 6px solid var(--secondary);
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-right-width: 6px;
+    border-right-color: var(--secondary);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Phase 1 Summary Styling - Lower Visual Hierarchy */
+  .phase1-summary {
+    background-color: #f8f9fa;
+    border-right: 4px solid #bdc3c7;
+    color: #626567;
+    font-size: 13.5px;
+    font-style: italic;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    line-height: 1.6;
+  }
+
+  .phase1-summary strong {
+    color: #515a5a;
+  }
+
+  /* Phase 2 Detailed Content Styling - High Visual Hierarchy */
+  .detail-block {
+    margin-top: 15px;
+  }
+
+  .detail-title {
+    font-weight: bold;
+    color: #1b4f72;
+    font-size: 16px;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p {
+    margin: 8px 0;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  ul, ol {
+    margin: 6px 0 12px 0;
+    padding-right: 24px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    font-size: 14.5px;
+  }
+
+  /* Badges & Callouts */
+  .exam-badge {
+    background-color: #e74c3c;
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .important-box {
+    background-color: #fef9e7;
+    border-right: 4px solid #f1c40f;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 12px 0;
+    color: #7d6608;
+    font-size: 14.5px;
+  }
+
+  .danger-box {
+    background-color: #fadbd8;
+    border-right: 4px solid #e74c3c;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 12px 0;
+    color: #78281f;
+    font-size: 14.5px;
+  }
+
+  .mechanism-box {
+    background-color: #eaf2f8;
+    border-right: 4px solid #3498db;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 12px 0;
+    color: #1b4f72;
+    font-size: 14.5px;
+  }
+
+  /* Data Table Styling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+  }
+
+  th, td {
+    border: 1px solid #d6dbdf;
+    padding: 10px 12px;
+    text-align: right;
+  }
+
+  th {
+    background-color: #ebf5fb;
+    color: #1b4f72;
+    font-weight: bold;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fcfcfc;
+  }
+
+  /* Self-Test Quiz */
+  .quiz-box {
+    margin-top: 40px;
+    padding: 25px;
+    background-color: #ebf5fb;
+    border: 2px solid #3498db;
+    border-radius: 10px;
+  }
+
+  .quiz-title {
+    font-weight: bold;
+    color: #1b4f72;
+    margin-bottom: 16px;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .question-item {
+    background: #ffffff;
+    border: 1px solid #aed6f1;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 6px;
+  }
+
+  .answer-text {
+    color: #27ae60;
+    font-size: 14px;
+    margin-top: 4px;
+    display: block;
+    background-color: #f2f9f4;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border-right: 3px solid #27ae60;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>تفاصيل المحاضرة: التهابات اللثة الخاصة والعوامل المعدلة (لثة 3)</h1>
+    <div class="subtitle">المرحلة 2: التفاصيل الأكاديمية والتركيز الامتحاني الشامل</div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <h2>1. العوامل المعدلة لالتهاب اللثة المحرض باللويحة (Modifying Factors) <span class="exam-badge">⭐ هامة جداً</span></h2>
+    
+    <!-- Phase 1 Muted Summary -->
+    <div class="phase1-summary">
+      <strong>ملخص المرحلة 1 (للاسترشاد):</strong> التدخين يسبب تضيق أوعية وتليف لثة فيقلل النزف عند السبر (BOP) ويخفي علامات الالتهاب. الهرمونات الجنسية (البلوغ، الحمل، مانعات الحمل) تفاقم الاستجابة الالتهابية للويحة وتزيد النفوذية الوعائية، وقد يتشكل الورم الحملي.
+    </div>
+
+    <!-- Phase 2 Detailed Content -->
+    <div class="detail-block">
+      <p><strong>مفهوم العوامل المعدلة (Modifying Factors):</strong> يختلف المريض في تظاهراته السريرية لالتهاب اللثة حتى مع تماثل كمية اللويحة؛ بسبب فروق وراثية/جينية محتملة، ودور العوامل الجهازية في تعديل الاستجابة الخلوية والحيوية للمضيف، دون إغفال أن اللويحة الجرثومية هي المسبب الأساسي والرئيسي.</p>
+
+      <div class="mechanism-box">
+        <strong>⚡ القاعدة الامتحانية الذهبية للهرمونات:</strong> الهرمونات الستيروئيدية <u>لا تُحدث</u> التهاب اللثة بنفسها إطلاقاً، بل <strong>تُعدّل وتُفاقم (Exacerbate)</strong> الاستجابة الالتهابية اللثوية تجاه اللويحة الجرثومية المترسبة مسبقاً.
+      </div>
+
+      <div class="detail-title">أ. التدخين (Smoking):</div>
+      <ul>
+        <li><strong>الآليات الإمراضية:</strong> تؤثر المكونات الكيميائية (كالنيكولين) على الاستجابة المناعية الجهازية، وتؤدي إلى:
+          <ol>
+            <li>تضيق الأوعية الدموية اللثوية (Vascular Constriction).</li>
+            <li>تليف اللثة (Gingival Fibrosis).</li>
+            <li>تغيرات نوعية في بكتيريا اللويحة واضطراب التوازن البيئي الفموي.</li>
+          </ol>
+        </li>
+        <li><strong>التأثير التشخيصي السريري (سؤال امتحان شائعة):</strong> تضيق الأوعية يؤدي إلى <strong>تقليل النزف عند السبر (Bleeding on Probing - BOP)</strong>، مما يخفي العلامات السريرية الحقيقية للالتهاب ويخدع الفاحص.</li>
+      </ul>
+
+      <div class="detail-title">ب. تصنيف التفاصيل الهرمونية (Sex Steroid Hormones):</div>
+      
+      <p><strong>1. التهاب اللثة المرافق للبلوغ (Puberty-Associated Gingivitis):</strong></p>
+      <ul>
+        <li><strong>المراحل والأعمار:</strong> يصيب الفتيان والفتيات بالتساوي في سن التغيرات الهرمونية بين <strong>(9 - 18 سنة)</strong>.</li>
+        <li><strong>المظاهر السريرية:</strong> كميات قليلة جداً من اللويحة تكون كافية لإحداث التهاب سريري شديد. تظهر اللثة بلون أحمر إلى أحمر مزرق، ضخامة في اللثة الحليمية والحفافية (خصوصاً السطوح الدهليزية). النزف نتحي مصلي (Serous Exudative).</li>
+        <li><strong>العوامل المساعدة:</strong> ازدحام وبزوغ الأسنان، نخر الأسنان، والتنفس الفموي.</li>
+        <li><strong>التراجع والعلاج:</strong> يتراجع تلقائياً بعمر 17-18 سنة، ولكن وجود اللويحة يمنع شفاءه نهائياً. العلاج يشمل التقليح وتسوية الجذور (مع إمكانية استخدام ماء أكسجيني H2O2 بتركيز 1% لقطع النزف أثناء العمل)، وصادات عند الالتهاب الحاد فقط.</li>
+      </ul>
+
+      <div class="danger-box">
+        <strong>⚠️ تحذير جراحي هام:</strong> لا يستطب إجراء القطع الجراحي للثة (Gingivectomy) أثناء التهاب اللثة الحاد لدى البالغين؛ لأن الجراحة بوجود الالتهاب الحاد تسبب خسارة في اللثة الملتصقة (Attached Gingiva) وانحساراً لثوياً شديداً.
+      </div>
+
+      <p><strong>2. التهاب اللثة المرافق للحمل (Pregnancy-Associated Gingivitis):</strong></p>
+      <ul>
+        <li><strong>التغيرات الهرمونية والجرثومية:</strong> ينجم عن ارتفاع البروجسترون والإستروجين. تتغير الزمرة الجرثومية للويحة بارتفاع بكتيريا <strong>بريفوتيلا إنترميديا (Prevotella intermedia)</strong> <span class="exam-badge">⭐ بكتيريا امتحانية</span> التي تتغذى على الهرمونات الجنسية.</li>
+        <li><strong>الآلية:</strong> انخفاض pH اللعاب، تراجع المناعة الموضعية، وتوسع الأوعية والركودة الدموية بفرط البروجسترون. زيادة الأعراض نظيرة الودية (غثيان وإقياء) تضعف العناية الفموية.</li>
+        <li><strong>المظاهر السريرية والنسيجية:</strong> يبدأ في الشهر الثالث ويبلغ ذروته في الثلث الثالث. لثة حمراء داكنة/مزرقة، حليمات كليلة متضخمة، رخوة إسفنجية ولامعة، ونزف عفوي. نسيجياً: ارتشاح خلايا التهابية، وذمة، انحلال نسيج ضام، وفرط تصنع البشرة بامتيدات شبكية.</li>
+        <li><strong>الورم الحملي (Pregnancy Tumor / Pyogenic Granuloma):</strong> آفة التهابية سريعة النمو (ليست ورم حقيقي) تظهر بعد الشهر الثالث ككتلة بصلية حمراء أرجوانية ذات سطح أملس، تبرز من اللثة بين السنية (خاصة دهليزي الفك العلوي الأمامي).</li>
+        <li><strong>العلاقة بالولادة المبكرة:</strong> الجراثيم سلبية الغرام تطلق سموماً داخلية (Endotoxins) تحرض السيتوكينات والبروستاغلاندينات، وتنتقل عبر الدم للمشيمة محفزةً انقباضات الرحم و<strong>الولادة المبكرة وانخفاض وزن المولود</strong>.</li>
+        <li><strong>بروتوكول التدبير السريري للحامل:</strong>
+          <ul>
+            <li>تقصير الجلسة العلاجية لتكون بين <strong>(15 - 20 دقيقة)</strong> فقط.</li>
+            <li>تأجيل استئصال الورم الحملي إلى ما بعد الولادة بأسبوعين (تتراجع التغيرات تلقائياً)، إلا إذا كان يعيق الإطباق والتغذية فيستأصل فوراً.</li>
+            <li>المضامض: ماء أكسجيني 1%، بوفيدون، أو كلورهيكسيدين. الصادات: البنسلينات بعد استشارة طبيب النسائية، والباراسيتامول لتسكين الألم.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p><strong>3. التغيرات اللثوية أثناء الطمث (Menstruation):</strong> نزف خفيف، وذمة واحمرار طفيفان، فرط حساسية للمس. يرافقه ازدياد تدفق السائل اللثوي (GCF) بأكثر من 20% فترة الإباضة لدى 75% من النساء.</p>
+
+      <p><strong>4. التغيرات اللثوية عند انقطاع الطمث (Menopause):</strong> انخفاض الإستروجين والبروجسترون يسبب: جفاف الفم (Xerostomia)، الفم الحارق (Burning Mouth)، اضطراب التذوق (Dysgeusia - للمالح والحار والحامض)، حساسية ورقة اللثة، وهشاشة العظام وفقدان العظم الداعم. تعالج بالمعالجة الهرمونية البديلة (HRT) للإستروجين لحماية النسج حول السنية.</p>
+
+      <p><strong>5. مانعات الحمل الفموية (Oral Contraceptives):</strong> الجرعات العالية قديماً أحدثت ضخامات لثوية؛ الجرعات الحديثة المنخفضة تسبب تغيرات التهابية خفيفة عكوسة عند الانتظام أو الانقطاع.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <h2>2. التهاب اللثة بفرط سكر الدم (Hyperglycemia-Associated Gingivitis) <span class="exam-badge">⭐ تركيز امتحاني</span></h2>
+    
+    <!-- Phase 1 Muted Summary -->
+    <div class="phase1-summary">
+      <strong>ملخص المرحلة 1 (للاسترشاد):</strong> يتفاقم الالتهاب وتحدث الضخامة وتأخر الشفاء بسبب اضطراب الأوعية الدقيقة وضعف المناعة، مع شدة التهابية لا تتناسب مع كمية اللويحة القليلة.
+    </div>
+
+    <div class="detail-block">
+      <p><strong>التصنيف الحديث (2017):</strong> اعتمد مصطلح "فرط سكر الدم" شمولياً؛ لأن 95% من الحالات سببها الداء السكري (Diabetes Mellitus)، و5% لها أسباب أخرى (هرمونية، دوائية). "كل مريض سكري لديه فرط سكر دم، وليس كل مريض بفرط سكر مريض سكري".</p>
+
+      <div class="mechanism-box">
+        <strong>آلية التأثير النسيجي لفرط السكر:</strong> اعتلال الأوعية الدموية الدقيقة (Microangiopathy)، انخفاض كفاءة الكريات البيضاء العدلة (PMNs)، تراكم نواتج التجلز المتقدمة (AGEs) التي تؤدي لتحلل الكولاجين وتأخر التجدد النسيجي والشفاء.
+      </div>
+
+      <div class="detail-title">الصفات السريرية المميزة:</div>
+      <ul>
+        <li><strong>اللون والشكل:</strong> لون أحمر داكن أو مزرق (احتقان وعائي وتباطؤ دمان)، ضخامات لثوية التهابية في الحفاف والحليمات بسبب الوذمة.</li>
+        <li><strong>النزف والشدة:</strong> نزف شديد وسهل باللمس الخفيف، شدة التهابية عالية جداً لا تتناسب مع كمية اللويحة القليلة نسبياً.</li>
+        <li><strong>اختلاطات شائعة:</strong> انحسار لثوي، رائحة فم كريهة، و<strong>تكرار الخراجات اللثوية وحول السنية (Recurrent Abscesses)</strong>.</li>
+      </ul>
+
+      <div class="important-box">
+        <strong>💡 التشخيص التفريقي الشائع في الامتحان (التفرقة حسب العمر):</strong>
+        <ul>
+          <li>إذا كان عمر المريض (20 - 30 سنة) ولوحظت ضخامات: نرجح أنها ضخامات التهابية تقليدية بسبب اللويحة فقط.</li>
+          <li>إذا كان عمر المريض (40 - 50 سنة) ولوحظت ضخامات دون سبب دوائي أو هرموني: نرجح ارتباطها المباشر بفرط سكر الدم والسكري غير المضبوط.</li>
+        </ul>
+      </div>
+
+      <div class="detail-title">بروتوكول العلاج والتغطية الدوائية:</div>
+      <ol>
+        <li>ضبط السكري الجهازي بالتعاون مع الطبيب الباطني.</li>
+        <li>تقليح وتسوية جذور مع مضامض الكلورهيكسيدين.</li>
+        <li><strong>التغطية الدوائية الجهازية بالصادات الحيوية (ضرورية جداً لمرضى السكري أثناء العلاج):</strong>
+          <ul>
+            <li><strong>أزيثروميسين (Azithromycin):</strong> 500 ملغ، حبة واحدة يومياً لمدة 7 أيام.</li>
+            <li><strong>أو خطة مشاركة:</strong> ميترونيدازول (Metronidazole) 250 ملغ 3 مرات/يوم + أموكسيسيلين (Amoxicillin) 1000 ملغ كل 12 ساعة لمدة أسبوع.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <h2>3. التهاب اللثة المرافق لابيضاض الدم (Leukemia-Associated Gingivitis) <span class="exam-badge">⭐ هام للامتحان</span></h2>
+    
+    <!-- Phase 1 Muted Summary -->
+    <div class="phase1-summary">
+      <strong>ملخص المرحلة 1 (للاسترشاد):</strong> اضطراب ورمي خبيث يسبب ضخامات لثوية شبيهة بالأورام، لوناً أزرق بنفسجياً، ونزفاً عفواً بتقرحات شديدة وانخفاض المقاومة للإنتان.
+    </div>
+
+    <div class="detail-block">
+      <p><strong>النمط الأكثر إحداثاً للتظاهرات الفموية:</strong> ابيضاض الدم النقوي الحاد <strong>(Acute Myelogenous Leukemia - AML)</strong> <span class="exam-badge">⭐ نمط امتحاني</span>، وتظهر المظاهر الفموية في حوالي <strong>90%</strong> من حالاته. يتجاوز عدد البيضاء 50,000 كرية غير ناضجة/ملم³.</p>
+
+      <div class="detail-title">المظاهر السريرية النسيجية:</div>
+      <ul>
+        <li><strong>الضخامة اللثوية:</strong> ضخامة شديدة شبيهة بالأورام تغطي تيجان الأسنان نتيجة ارتشاح الخلايا اللوكيمية الخبيثة في الأنسجة اللثوية.</li>
+        <li><strong>اللون والنزف:</strong> تلون <strong>أزرق بنفسجي (Blue-Purple)</strong> نتيجة الركودة الوعائية، مع <strong>نزف عفوي (Spontaneous Bleeding)</strong> مستمر بسبب نقص الصفيحات (Thrombocytopenia).</li>
+        <li><strong>التقرحات:</strong> تقرحات نخرية مؤلمة جداً مع انعدام المقاومة للإنتانات ورائحة كريهة.</li>
+      </ul>
+
+      <div class="danger-box">
+        <strong>❌ مضاد استطباب حاسم (Contraindication):</strong> <u>يُحظر تماماً إجراء قطع اللثة الجراحي (Gingivectomy)</u> لدى مريض ابيضاض الدم؛ لتجنب النزف الصاعق غير المسيطر عليه والإنتانات المهددة للحياة.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <h2>4. التهاب اللثة المرافق للتنفس الفموي (Mouth Breathing Gingivitis)</h2>
+    
+    <!-- Phase 1 Muted Summary -->
+    <div class="phase1-summary">
+      <strong>ملخص المرحلة 1 (للاسترشاد):</strong> ينتج عن جفاف المخاطية خاصة في المنطقة الدهليزية للفك العلوي، مما يزيد التصاق اللويحة وتماسكها ويسبب التهاباً سريرياً بلثة حمراء متوذمة ولامعة.
+    </div>
+
+    <div class="detail-block">
+      <div class="detail-title">الموقع الميز والآلية الإمراضية:</div>
+      <ul>
+        <li><strong>الموقع النموذجي:</strong> يتركز التهاب اللثة بشكل خاص في <strong>المنطقة الدهليزية للفك العلوي (Maxillary Anterior Region)</strong>، بينما تكون المنطقة الحنكية سليمة.</li>
+        <li><strong>الآلية:</strong> الجريان الهوائي يسبب <strong>جفاف السطح المخاطي (Desiccation)</strong>، مما يعطل الغسيل اللعابي الميكانيكي ويزيد تماسك وقوة التصاق اللويحة بالحواف اللثوية، فيصعب تنظيفها وتسبب تهيجاً التهابياً دائم.</li>
+        <li><strong>الأسباب:</strong> انسداد أنفي (ناميات/قرينات/انحراف حاجز)، شفة علوية قصيرة، أو عادات فموية.</li>
+        <li><strong>البروتوكول العلاجي:</strong> تطبيق الفازلين/هلام مرطب قبل النوم لمنع الجفاف، تصنيع صفيحة فموية حامية (Oral Screen)، التقليح والعناية، وإحالة المريض لطبيب الأذن والأنف والحنجرة (ENT).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <h2>5. التهاب اللثة التوسفي / التقشري (Desquamative Gingivitis) <span class="exam-badge">⭐ تصنيف امتحاني</span></h2>
+    
+    <!-- Phase 1 Muted Summary -->
+    <div class="phase1-summary">
+      <strong>ملخص المرحلة 1 (للاسترشاد):</strong> تظاهر سريري مزمن لأمراض جلدية مخاطية مناعية (الحزاز والفقاع)، يتميز بتقشر البشرة وانكشاف النسيج الضام النازف وإيجابية علامة نيكولسكي.
+    </div>
+
+    <div class="detail-block">
+      <p><strong>طبيعة المرض والشيوع:</strong> تظاهر سريري مزمن لأمراض مناعية ذاتية (كالحزاز المستوي Lichen Planus، أشباه الفقاع Pemphigoid، والفقاع الشائع Pemphigus Vulgaris). <strong>يصيب الإناث أكثر من الذكور.</strong></p>
+
+      <div class="detail-title">الأشكال السريرية الثلاثة (مقارنة امتحانية):</div>
+      <table>
+        <thead>
+          <tr>
+            <th>الشكل السريري</th>
+            <th>المظاهر والخصائص السريرية</th>
+            <th>علامة نيكولسكي والألم</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. البسيط (Mild)</strong></td>
+            <td>لثة حمراء، بقع قليلة نسيج طبيعي، يصيب اللثة الدهليزية (مكان تراكم اللويحة)، واللثة الحنكية مستثناة وسليمة. تقرحات خفيفة يليها خمود عفوي.</td>
+            <td>سلبية عادةً، <strong>غير مؤلم</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>2. المتوسط (Moderate)</strong></td>
+            <td>لثة حفافية وملتصقة بلون <strong>أحمر براق (Bright Red)</strong> وسح أملس لامع. حس حرقة مع الأطعمة المخرشة (توابل، حوامض، غازيات).</td>
+            <td><strong>إيجابية علامة نيكولسكي (Nikolsky Positive):</strong> إمكانية تقشير البشرة بفرك خفيف كاشفةً سطحاً نازفاً. مؤلم.</td>
+          </tr>
+          <tr>
+            <td><strong>3. الشديد (Severe)</strong></td>
+            <td>مناطق شاذة واسعة معراة تماماً بلون أحمر براق، اللثة المجاورة زرقاء رمادية. اندفاعات حويصلية تتمزق بسرعة. قد تمتد للمخاطية السنخية والخد والحنك.</td>
+            <td>إيجابية شديدة، <strong>مؤلم بدرجة كبيرة جداً</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="detail-title">البروتوكول العلاجي الخاص:</div>
+      <ul>
+        <li><strong>مضمضة بيكربونات الصوديوم (Sodium Bicarbonate):</strong> (ملعقة صغيرة في كأس ماء دافئ 3 مرات/يوم لمدة 3 دقائق)؛ لتركيبها القلوي غير المخرش الذي يحل البشرة المتسلخة ويخفف توتر الغشاء المخاطي والالتهاب.</li>
+        <li><strong>الستيروئيدات الموضعية:</strong> تطبيق مرهم **تريامسينولون أسيتونيد (Triamcinolone Acetonide)** مع سواغ **أورابيز (Orabase)** دهناً بلطف (3-4 مرات/يوم)؛ حيث يعمل الأورابيز كغطاء واقٍ ومثبت للمادة الدوائية ومخفف للتهيج.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section">
+    <h2>6. التهاب اللثة التحسسي (Allergic Gingivitis)</h2>
+    
+    <!-- Phase 1 Muted Summary -->
+    <div class="phase1-summary">
+      <strong>ملخص المرحلة 1 (للاسترشاد):</strong> ارتكاس فرط حساسية موضعية أو جهازية تجاه معاجين الأسنان، المضامض، أو المواد التعويضية (كالنيكول والأكريل)، يتظاهر باحمرار وتوذم وتقرح يزول تماماً بزوال العامل المسبب.
+    </div>
+
+    <div class="detail-block">
+      <div class="detail-title">المسببات والمظاهر السريرية:</div>
+      <ul>
+        <li><strong>المسببات الجهازية:</strong> أطعمة أو أدوية محددة.</li>
+        <li><strong>المسببات الموضعية:</strong> معاجين الأسنان، المضامض الفموية، أو المواد التعويضية مثل: <strong>النيكل (Nickel)، الزئبق (Mercury)، والراتنج الأكريلي (Acrylic Resin)</strong>.</li>
+        <li><strong>المظاهر والآلية:</strong> ارتكاس فرط حساسية يتظاهر باحمرار، توذم، ألم، تشكل حويصلات وتقرحات.</li>
+        <li><strong>الحقيقة العلاجية الأساسية:</strong> تستمر الأعراض ما دام المسبب موجوداً، و<strong>تشفى وتزول الحالة تماماً وبشكل حاسم بمجرد إزالة العامل المسبب واستبعاده</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section">
+    <h2>7. العوامل الفموية الموضعية المسرعة لتراكم اللويحة (Local Factors)</h2>
+    
+    <!-- Phase 1 Muted Summary -->
+    <div class="phase1-summary">
+      <strong>ملخص المرحلة 1 (للاسترشاد):</strong> تشمل حواف التعويضات تحت اللثوية ونقص إفراز اللعاب/جفاف الفم، حيث تزيدان من احتباس اللويحة وتسرعان التخريش والالتهاب اللثوي.
+    </div>
+
+    <div class="detail-block">
+      <div class="detail-title">التفاصيل الموضعية والإمراضية:</div>
+      <ul>
+        <li><strong>حواف التعويضات والترميمات تحت اللثوية (Subgingival Margins):</strong> تسبب احتباساً ميكانيكياً للويحة السنية، وتغير بيئة الميزاب اللثوي لصالح الجراثيم سلبية الغرام اللاهوائية.</li>
+        <li><strong>جفاف الفم ونقص اللعاب (Xerostomia):</strong> يؤدي لفقدان التأثير التنظيفي الميكانيكي والمناعي للعاب، مما يسبب زيادة تماسك اللويحة وتراكمها السريع جداً.</li>
+        <li><strong>عوامل أخرى من المحاضرة:</strong> النخر السني غير المعالج، سوء الإطباق وازدحام الأسنان (Crowding)، والحواف الزائدة للترميمات (Overhangs).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SELF-TEST QUIZ -->
+  <div class="quiz-box">
+    <div class="quiz-title">📝 أسئلة اختبار الذات الامتحانية (اختبر نفسك - المرحلة 2):</div>
+    
+    <div class="question-item">
+      <div class="question-text">1. ما اسم البكتيريا الخاصة التي تزداد نسبة انتشارها في اللويحة أثناء التهاب اللثة الحملي، وما الذي تستفيده من الهرمونات؟</div>
+      <span class="answer-text"><strong>الإجابة:</strong> بكتيريا بريفوتيلا إنترميديا (Prevotella intermedia)، وتستفيد من الهرمونات الجنسية (الإستروجين والبروجسترون) كمصدر لنموها وتكاثرها.</span>
+    </div>
+
+    <div class="question-item">
+      <div class="question-text">2. كيف نفرق سريرياً حسب عمر المريض بين الضخامة اللثوية التقليدية والضخامة اللثوية المرتبطة بفرط سكر الدم؟</div>
+      <span class="answer-text"><strong>الإجابة:</strong> إذا كان عمر المريض (20-30 سنة) فالضخامة غالباً التهابية تقليدية بسبب اللويحة؛ أما إذا كان العمر (40-50 سنة) ولم يوجد سبب دوائي أو هرموني فيرجح ارتباطها بفرط سكر الدم والسكري.</span>
+    </div>
+
+    <div class="question-item">
+      <div class="question-text">3. لماذا يُحظر إجراء قطع اللثة الجراحي (Gingivectomy) لدى مريض ابيضاض الدم (Leukemia)؟</div>
+      <span class="answer-text"><strong>الإجابة:</strong> لتجنب النزف الصاعق غير المسيطر عليه بسبب نقص الصفيحات، والوقاية من الإنتانات الدموية المهددة للحياة بسبب انخفاض المناعة.</span>
+    </div>
+
+    <div class="question-item">
+      <div class="question-text">4. ما هو التركيب الدوائي والسواغ المفضل لتطبيق الستيروئيدات الموضعية في التهاب اللثة التقشري المتوسط، ولماذا؟</div>
+      <span class="answer-text"><strong>الإجابة:</strong> تريامسينولون أسيتونيد (Triamcinolone Acetonide) مع سواغ أورابيز (Orabase)؛ لأن الأورابيز يعمل كغطاء واقٍ لمكان الإصابة ويضمن ثبات المادة الفعالة وتخفيف الألم.</span>
+    </div>
+
+    <div class="question-item">
+      <div class="question-text">5. ما الجرعة وطريقة الإعطاء للصاد الحيوي (Azithromycin) الموصوف لمرضى فرط سكر الدم أثناء المعالجة اللثوية؟</div>
+      <span class="answer-text"><strong>الإجابة:</strong> أزيثروميسين (Azithromycin) بجرعة 500 ملغ، حبة واحدة يومياً لمدة 7 أيام.</span>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

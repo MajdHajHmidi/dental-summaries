@@ -1,1 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لثة3 د.خطاب - المرحلة 3: الشامل والكامل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --primary-light: #e0f2fe;
+  --secondary: #0d9488;
+  --accent: #f59e0b;
+  --danger: #ef4444;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-phase1: #94a3b8;
+  --border: #e2e8f0;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+}
 
+* { box-sizing: border-box; }
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  line-height: 1.8;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+header {
+  background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+  color: white;
+  padding: 2.5rem 2rem;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem 0;
+}
+
+header p {
+  font-size: 1.1rem;
+  opacity: 0.92;
+  margin: 0 0 1.25rem 0;
+}
+
+.badge-wrap {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card-title {
+  color: var(--primary-dark);
+  font-size: 1.5rem;
+  font-weight: 800;
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 0.75rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card-title span.num {
+  background: var(--primary);
+  color: white;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* Hierarchy Styles */
+.phase-1-box {
+  background: #f1f5f9;
+  border-right: 4px solid var(--text-phase1);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.phase-2-box {
+  background: #f0fdf4;
+  border-right: 4px solid #22c55e;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  color: #166534;
+}
+
+.phase-3-box {
+  background: #f0f9ff;
+  border-right: 5px solid var(--primary);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.phase-3-box h4 {
+  margin-top: 0;
+  color: var(--primary-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.highlight-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-right: 5px solid var(--accent);
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.highlight-box strong {
+  color: #b45309;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  background: white;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+th, td {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+tr:hover {
+  background-color: #f8fafc;
+}
+
+ul, ol {
+  padding-right: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+.quiz-container {
+  background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+  border: 2px solid #99f6e4;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+.quiz-container h3 {
+  color: #0f766e;
+  font-size: 1.6rem;
+  margin-top: 0;
+  text-align: center;
+}
+
+.quiz-item {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.quiz-q {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+.quiz-ans {
+  background: #f8fafc;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.92rem;
+  color: #1e293b;
+  border-right: 3px solid var(--secondary);
+}
+
+.en-term {
+  direction: ltr;
+  display: inline-block;
+  font-weight: 600;
+  color: #475569;
+  font-family: sans-serif;
+  font-size: 0.9em;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>أمراض النسج حول السنية (Periodontitis)</h1>
+    <p>محاضرة د. خطاب — ملخص المرحلة 3: الشامل والكامل مع الاستثناءات ودليل الامتحان</p>
+    <div class="badge-wrap">
+      <span class="badge">طالب طب أسنان — السنة الرابعة</span>
+      <span class="badge">المرحلة 3: الشامل والكامل</span>
+      <span class="badge">تنسيق مخصص للدراسة</span>
+    </div>
+  </header>
+
+  <!-- المحور 1 -->
+  <div class="card">
+    <h2 class="card-title"><span class="num">1</span> التهاب النسج حول السنية <span class="en-term">(Periodontitis)</span></h2>
+    
+    <!-- Phase 1 Level (Low Emphasis) -->
+    <div class="phase-1-box">
+      <strong>المرحلة 1 (الفكرة الأساسية):</strong> مرض التهابي تسببه جراثيم نوعية كتطور لالتهاب اللثة غير المعالج، يؤدي إلى هجرة الارتباط البشروي (CAL) وامتصاص العظم السنخي وتشكل جيوب حركة أسنان وفقدانها.
+    </div>
+
+    <!-- Phase 2 Level (Medium Emphasis) -->
+    <div class="phase-2-box">
+      <strong>المرحلة 2 (التفاصيل والوبائيات):</strong> تصيب البالغين بالدرجة الأولى، وتؤثر على الأسنان المؤقتة والدائمة، وتطورها بطيء إلى معتدل عادةً.
+    </div>
+
+    <!-- Phase 3 Level (Full Comprehensive Details & Exceptions) -->
+    <div class="phase-3-box">
+      <h4>التفاصيل الكاملة والآلية الإمراضية التفصيلية <span class="en-term">(Pathogenesis Mechanism)</span>:</h4>
+      <ul>
+        <li><strong>العامل الأساسي والبدء:</strong> تراكم اللويحة الجرثومية <span class="en-term">(Bacterial Plaque)</span> على سطح الأسنان واللثة هو المسبب والمحرض الرئيسي الأول للالتهاب.</li>
+        <li><strong>آليات الدفاع في اللثة السليمة:</strong> في الحالة الصحية، تكون آليات الدفاع كافية لمقاومة جراثيم اللويحة؛ حيث تهاجر الخلايا الدفاعية والمناعية عبر الظهارة والسائل الميزابي اللثوي <span class="en-term">(Gingival Crevicular Fluid - GCF)</span>.</li>
+        <li><strong>انتشار الالتهاب عند الإهمال:</strong> في حال ترك التهاب اللثة دون علاج، يمتد الالتهاب عميقاً ليصيب النسيج الضام اللثوي والارتباط البشروي <span class="en-term">(Junctional Epithelium)</span>.</li>
+        <li><strong>التخرب الخلوي وهجرة الارتباط:</strong> تفرز البكتيريا سموماً تدمر الروابط بين الخلايا الظهارية في جدار الجيب والارتباط البشروي، مما يسبب هجرة معاوضة (ذروية) للارتباط البشروي وتخرب ألياف اللثة وغزو الجراثيم للنسيج الضام.</li>
+        <li><strong>ترقق الظهارة وتقرحها:</strong> يزيد ترقق الظهارة وتقرحها من فرصة الاختراق السريع للجراثيم وتدمير الأنسجة.</li>
+        <li><strong>التغيرات العظمية التفصيلية:</strong> عند وصول الالتهاب للمسافات النقوية للعظم السنخي، يزداد عدد الكريات البيض والمفرزات السائلة مع تكاثر وعائي زائد وارتشاح صانعات الليف <span class="en-term">(Fibroblasts)</span>، ويزداد عدد كاسرات العظم <span class="en-term">(Osteoclasts)</span>، وتترقق الصفائح العظمية، ومع التفاقم يتخرب العظم تدريجياً ويزداد تليف النسيج النقوي.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <strong>آلية تشكل الجيب اللثوي وحول السني <span class="en-term">(Pocket Formation Mechanism)</span>:</strong>
+        <ol>
+          <li>التبدؤ بالتهاب حافة اللثة بسبب اللويحة الجرثومية.</li>
+          <li>حدوث توذم وتضخم لحافة اللثة مما يعمق الميزاب اللثوي تشكلاً لـ <em>"الجيب اللثوي الكاذب"</em>.</li>
+          <li>تكاثر الجراثيم اللاهوائية الممرضة في الجيب مشكلة لويحة تحت لثوية.</li>
+          <li>توافد الكريات البيض والبالعات إلى النسيج الضام والارتباط البشروي كاستجابة مناعية.</li>
+          <li>تخرب الجزء التاجي للارتباط البشروي وهجرته ذروياً معلناً تشكل <em>"الجيب الحقيقي"</em>.</li>
+        </ol>
+      </div>
+
+      <h4>تصنيف جدار الجيب اللثوي نسيجياً وسريرياً <span class="en-term">(Histological Wall Types)</span>:</h4>
+      <ul>
+        <li><strong>1. الجدار الوذمي <span class="en-term">(Edematous wall)</span>:</strong> يحتوي على المزيد من الإفرازات الخلوية والارتشاح الالتهابي؛ ويظهر سريرياً بلون أحمر مزرق، ناعم، هش، وسطحه أملس لامع.</li>
+        <li><strong>2. الجدار الليفي <span class="en-term">(Fibrotic wall)</span>:</strong> يحتوي على قدر زائد من ألياف النسيج الضام؛ ويظهر سريرياً بلون وردي ومتماسك.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- المحور 2 -->
+  <div class="card">
+    <h2 class="card-title"><span class="num">2</span> تصنيف المرض حسب الامتداد والشدة <span class="en-term">(Extent & Severity)</span></h2>
+    
+    <div class="phase-1-box">
+      <strong>المرحلة 1:</strong> يحدد تصنيف المرض حسب امتداده وشدته لقياس نطاق الإصابة.
+    </div>
+
+    <div class="phase-2-box">
+      <strong>المرحلة 2:</strong> الامتداد: موضع (≤ 30%) ومعمم (> 30%). الشدة: خفيف (1-2mm CAL)، متوسط (3-4mm CAL)، شديد (≥ 5mm CAL).
+    </div>
+
+    <div class="phase-3-box">
+      <h4>التفاصيل الكاملة والمعايير الدقيقة:</h4>
+      <ul>
+        <li><strong>الامتداد <span class="en-term">(Extent)</span>:</strong> يُعبر عن عدد المواقع المتأثرة بالنسبة لمجموع الأسنان الموجودة:
+          <ul>
+            <li><strong>موضع <span class="en-term">(Localized)</span>:</strong> يصيب ≤ 30% من الأسنان أو المواقع الموجودة.</li>
+            <li><strong>معمم <span class="en-term">(Generalized)</span>:</strong> يصيب > 30% من الأسنان أو المواقع الموجودة.</li>
+          </ul>
+        </li>
+        <li><strong>الشدة <span class="en-term">(Severity - تصنيف 1999)</span>:</strong> تعتمد دقيقاً على مقدار فقد الارتباط السريري <span class="en-term">(Clinical Attachment Loss - CAL)</span>:
+          <ul>
+            <li><strong>خفيف <span class="en-term">(Mild Periodontitis)</span>:</strong> فقد ارتباط 1 to 2 mm CAL.</li>
+            <li><strong>متوسط <span class="en-term">(Moderate Periodontitis)</span>:</strong> فقد ارتباط 3 to 4 mm CAL.</li>
+            <li><strong>شديد <span class="en-term">(Severe Periodontitis)</span>:</strong> فقد ارتباط ≥ 5 mm CAL.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- المحور 3 -->
+  <div class="card">
+    <h2 class="card-title"><span class="num">3</span> مراحل التهاب النسج حول السنية <span class="en-term">(Staging - 2018)</span></h2>
+    
+    <div class="phase-1-box">
+      <strong>المرحلة 1:</strong> 4 مراحل تصاعدية تعكس شدة التخرب وتعقيد العلاج وفقد الأسنان (Stage I - IV).
+    </div>
+
+    <div class="phase-2-box">
+      <strong>المرحلة 2:</strong> المقارنة بالأرقام بين فقد الارتباط، فقد العظم، وعمق السبر.
+    </div>
+
+    <div class="phase-3-box">
+      <h4>الجدول الشامل الكامل لمراحل التهاب النسج حول السنية (تحديث 2018):</h4>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>المرحلة <span class="en-term">(Stage)</span></th>
+              <th>فقد الارتباط السريري <span class="en-term">(CAL)</span></th>
+              <th>فقد العظم الشعاعي</th>
+              <th>فقد الأسنان المسبب</th>
+              <th>عمق السبر ونمط التخرب العظمي</th>
+              <th>المعايير المعقدة والحالات الخاصة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stage I (البدئية)</strong></td>
+              <td>1 – 2 mm</td>
+              <td>أقل من 15% حول الجذر</td>
+              <td>لا يوجد فقد أسنان</td>
+              <td>عمق سبر ≤ 4 mm<br>خسارة أفقية غالباً</td>
+              <td>تخرب بدئي في الحجب السنخي والرباط.</td>
+            </tr>
+            <tr>
+              <td><strong>Stage II (المتوسطة)</strong></td>
+              <td>3 – 4 mm</td>
+              <td>15% إلى 33%</td>
+              <td>فقد سن واحد فقط (أو لا يوجد)</td>
+              <td>عمق سبر ≤ 5 mm<br>خسارة أفقية غالباً</td>
+              <td>جيوب متوسطة التخرب.</td>
+            </tr>
+            <tr>
+              <td><strong>Stage III (الشديدة - فقد إضافي)</strong></td>
+              <td>≥ 5 mm</td>
+              <td>أكثر من 33% (ثلث الجذر)</td>
+              <td>فقدان ≤ 4 أسنان</td>
+              <td>عمق سبر ≥ 6 mm<br>خسارة عمودية ≥ 3 mm</td>
+              <td>إصابة مفترق الجذور درجة II أو III، وعيوب متوسطة في الحافة السرجية للسنخ.</td>
+            </tr>
+            <tr>
+              <td><strong>Stage IV (الشديدة - فقد كامل)</strong></td>
+              <td>≥ 5 mm</td>
+              <td>أكثر من 33%</td>
+              <td>فقدان ≥ 5 أسنان (وبقاء &lt; 20 سناً)</td>
+              <td>عمق سبر ≥ 6 mm ومعقد سريرياً</td>
+              <td>سوء وظيفة المضغ، رض إطباقي ثانوي، عيوب شديدة في الحافة السنخية، ضياع العضة الإطباقية، وهجرة مرضية للأسنان. الحاجة لإعادة تأهيل معقدة.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        <strong>معادلة حساب نسبة الخسارة العظمية شعاعياً:</strong><br>
+        <code style="font-size:1.1rem; color:#0369a1;">Bone Loss % = (Bone Loss / Total root length) × 100</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- المحور 4 -->
+  <div class="card">
+    <h2 class="card-title"><span class="num">4</span> درجات التهاب النسج حول السنية <span class="en-term">(Grading of Periodontitis)</span></h2>
+    
+    <div class="phase-1-box">
+      <strong>المرحلة 1:</strong> تقييم معدل تقدم المرض المتبقي والاستجابة للعلاج وعلاقتها بالتدخين والسكري (A, B, C).
+    </div>
+
+    <div class="phase-2-box">
+      <strong>المرحلة 2:</strong> A (بطيء)، B (متوسط - تدخين ≤ 10 سجائر، HbA1c 6.5-7%)، C (سريع - تدخين > 10، HbA1c ≥ 7%).
+    </div>
+
+    <div class="phase-3-box">
+      <h4>المعايير الشاملة التفصيلية وعوامل الخطر العامة:</h4>
+      <ul>
+        <li><strong>الدرجة A (تقدم بطيء - Slow progression):</strong> لا يوجد فقد عظم أو خسارة ارتباط خلال 5 سنوات، المريض غير مدخن وغير مصاب بالسكري، وتراكم كثيف للويحة السنية دون حدوث تخرب متناسب (استجابة مضيف قوية).</li>
+        <li><strong>الدرجة B (تقدم متوسط - Moderate progression):</strong> فقد عظم وخسارة ارتباط &lt; 2 mm خلال 5 سنوات، تراكم لويحة متناسب مع شدة التخرب، التدخين: يدخن نصف علبة أو أقل يومياً (≤ 10 سجائر)، والسكري: السكر التراكمي HbA1c بين 6.5% و 7%.</li>
+        <li><strong>الدرجة C (تقدم سريع - Rapid progression):</strong> فقد عظم وخسارة ارتباط ≥ 2 mm خلال 5 سنوات، التخرب يتجاوز المتوقع بالنسبة لكمية اللويحة الجرثومية، التدخين: يدخن أكثر من نصف علبة يومياً (> 10 سجائر)، والسكري: السكر التراكمي غير مضبوط HbA1c ≥ 7%.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <strong>عوامل الخطر العامة الشاملة <span class="en-term">(Risk Factors)</span>:</strong>
+        <ol>
+          <li><strong>تاريخ سابق لالتهاب النسج حول السنية <span class="en-term">(Prior History of Periodontitis)</span>:</strong> يزيد من خطر تجدد الإصابة وترقي المرض، خاصة إذا لم يعالج سابقاً بنجاح.</li>
+          <li><strong>عوامل موضعية <span class="en-term">(Local Factors)</span>:</strong> العوامل المساعدة على تجمع وتثبيت اللويحة السنية كالقلح والزيادات الترميمية.</li>
+          <li><strong>عوامل جهازية <span class="en-term">(Systemic Factors)</span>:</strong> تؤثر على استجابة المضيف فتزيد شدة وسرعة ترقي المرض (كالسكري).</li>
+          <li><strong>العمر <span class="en-term">(Age)</span>:</strong> تزداد نسبة الانتشار مع التقدم في العمر، ليس بسبب العمر ذاته بل لزيادة الأمراض الجهازية، تناوُل الأدوية، وانخفاض المناعة.</li>
+          <li><strong>التدخين <span class="en-term">(Smoking)</span>.</strong></li>
+          <li><strong>الضغط النفسي <span class="en-term">(Stress)</span>.</strong></li>
+          <li><strong>الاستعداد الوراثي <span class="en-term">(Genetics)</span>:</strong> وجود أدلة من دراسات التوائم تؤكد وجود استعداد وراثي مرتبطة بالجينات المسؤولة عن إنتاج السيتوكينات <span class="en-term">(Cytokine production genes)</span>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- المحور 5 -->
+  <div class="card">
+    <h2 class="card-title"><span class="num">5</span> المظاهر السريرية والأعراض والاستعداد الوراثي</h2>
+    
+    <div class="phase-1-box">
+      <strong>المرحلة 1:</strong> جيوب، هجرة ارتباط، امتصاص عظم، حركة أسنان، نزف عند التفريش، غياب الألم في الغالب.
+    </div>
+
+    <div class="phase-2-box">
+      <strong>المرحلة 2:</strong> الأعراض والعلامات التفصيلية الخراج حول السني وأرقامه الوبائية.
+    </div>
+
+    <div class="phase-3-box">
+      <h4>المظاهر السريرية الشاملة وطوارئ الخراج حول السني:</h4>
+      <ul>
+        <li><strong>العلامات السريرية والشعاعية <span class="en-term">(Signs)</span>:</strong> تشكل جيب حول سني حقيقي (قد ينز قيحاً عند الضغط)، هجرة الارتباط البشروي ذروياً، امتصاص العظم السنخي (أفقي وشاقولي)، إصابة المفارق، تراكم القلح، وحركة الأسنان نتيجة توسع الرباط حول السني <span class="en-term">(PDL widening)</span>.</li>
+        <li><strong>شكاية المريض والأعراض <span class="en-term">(Symptoms)</span>:</strong> نزف اللثة عند التفريش أو الأكل الصلب، شعور بحكة لثوية ومضايقة موضعية، غياب الألم عامةً (إلا عند تشكل خراج حاد)، توسع المسافات وانحشار الطعام، وبخر الفم / رائحة فم كريهة <span class="en-term">(Halitosis)</span>.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <strong>الخراج حول السني تفصيلياً <span class="en-term">(Periodontal Abscess)</span>:</strong>
+        <p>إصابة بكتيرية حادة موضعية في النسج حول السنية. يعتبر <strong>ثالث أكثر حالات الطوارئ السنية شيوعاً</strong> (يمثل <strong>6% إلى 14%</strong> من مجموع حالات الطوارئ السنية).</p>
+
+        <ul>
+          <li><strong>1. الخراج الحاد <span class="en-term">(Acute Abscess)</span>:</strong>
+            <ul>
+              <li>يتطور في فترة زمنية قصيرة ويستمر لبضعة أيام أو أسبوع.</li>
+              <li>غالباً يظهر كألم مفاجئ عند العض أو ألم نابض عميق.</li>
+              <li>اللثة حمراء ومتورمة وممضة.</li>
+              <li>في المراحل المبكرة: لا يوجد تموج أو إفراز صديد، ومع تقدم المرض يصبح الصديد واضحاً وينز من الجيب.</li>
+              <li>قد يترافق مع تضخم في العقد اللمفاوية المرتبطة.</li>
+            </ul>
+          </li>
+          <li><strong>2. الخراج المزمن <span class="en-term">(Chronic Abscess)</span>:</strong> يستمر لفترة طويلة ويتطور ببطء وغالباً ينز عبر ناصور دون ألم حاد.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- المحور 6 -->
+  <div class="card">
+    <h2 class="card-title"><span class="num">6</span> خطة العلاج: غير الجراحي والجراحي <span class="en-term">(Periodontal Therapy)</span></h2>
+    
+    <div class="phase-1-box">
+      <strong>المرحلة 1:</strong> علاج غير جراحي (سببي وتحكم باللويحة وتقليح) وعلاج جراحي عند الفشل.
+    </div>
+
+    <div class="phase-2-box">
+      <strong>المرحلة 2:</strong> خطوات العلاج غير الجراحي وأهداف الجراحة الثلاثة.
+    </div>
+
+    <div class="phase-3-box">
+      <h4>البروتوكول العلاجي الشامل تفصيلياً:</h4>
+      <ul>
+        <li><strong>1. العلاج غير الجراحي <span class="en-term">(Non-Surgical Therapy)</span>:</strong>
+          <ul>
+            <li>يُطبق للحالات الخفيفة إلى المعتدلة.</li>
+            <li>التحكم الميكانيكي الشخصي باللويحة الجرثومية يومياً.</li>
+            <li>إزالة العوامل المساهمة والمساعدة:
+              <ul>
+                <li>إزالة أو إعادة تشكيل الزيادات الترميمية والتاجات مفرطة التشكيل <span class="en-term">(Overhanging restorations)</span>.</li>
+                <li>تصحيح الأجهزة الاصطناعية السيئة.</li>
+                <li>إغلاق المسافات بين الأسنان التي تسبب انحشار الطعام.</li>
+                <li>علاج الإطباق الراض <span class="en-term">(Occlusal trauma treatment)</span>.</li>
+                <li>السيطرة على العوامل الجهازية (كالسكري).</li>
+              </ul>
+            </li>
+            <li>تقليح الأسنان فوق وتحت اللثوي وتجريف الجذور <span class="en-term">(Scaling and Root Planing - SRP)</span>.</li>
+          </ul>
+        </li>
+        <li><strong>2. العلاج الجراحي <span class="en-term">(Surgical Periodontal Therapy)</span>:</strong>
+          <ul>
+            <li>يُستطب عند فشل العلاج غير الجراحي في السيطرة على تقدم المرض أو لتصحيح العيوب التشريحية.</li>
+            <li><strong>أهداف الجراحة الثلاثة الرئيسية:</strong>
+              <ol>
+                <li>الحصول على وصول جيد ومباشر إلى الجيوب العميقة (التجريف المفتوح <span class="en-term">Open Flap Debridement</span>).</li>
+                <li>تجديد أو إعادة بناء الأنسجة حول السنية المفقودة: عبر الطعوم العظمية، التجديد النسيجي الموجه <span class="en-term">(Guided Tissue Regeneration - GTR)</span>، وتقنيات التجدد المشتركة.</li>
+                <li>قطع اللثة <span class="en-term">(Gingivectomy)</span>.</li>
+              </ol>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- المحور 7 -->
+  <div class="card">
+    <h2 class="card-title"><span class="num">7</span> الأدوية والمضادات الحيوية والمختصرات السريرية</h2>
+    
+    <div class="phase-1-box">
+      <strong>المرحلة 1:</strong> صادات جهازية وموضعية ومختصرات لاتينية للوصفات والنباتات.
+    </div>
+
+    <div class="phase-2-box">
+      <strong>المرحلة 2:</strong> جرعات الأموكسيسيلين، الميترونيدازول، التتراسيكلين، الدوكسيسيكلين، والمختصرات.
+    </div>
+
+    <div class="phase-3-box">
+      <h4>المعلومات الصيدلانية الشاملة والكاملة (جدول الصادات + النباتات + الاستثناءات):</h4>
+      
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>المضاد الحيوي <span class="en-term">(Antibiotic)</span></th>
+              <th>الجرعة والتكرار السريري</th>
+              <th>التفاصيل والميزات والتحذيرات الشاملة (المرحلة 3)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Amoxicillin</strong></td>
+              <td>500 mg t.i.d. (7–10 أيام)</td>
+              <td>صاد جهازي واسع الطيف، يشرك غالباً مع الميترونيدازول.</td>
+            </tr>
+            <tr>
+              <td><strong>Metronidazole</strong></td>
+              <td>250 mg t.i.d. (7–10 أيام)</td>
+              <td>نوعي جداً للجراثيم اللاهوائية سلبية الجرام.</td>
+            </tr>
+            <tr>
+              <td><strong>Erythromycin</strong></td>
+              <td>250 mg q.i.d. (7–10 أيام)</td>
+              <td><strong>بديل للبنسلين</strong> للمرضى المصابين بالحساسية تجاه البنسلين.</td>
+            </tr>
+            <tr>
+              <td><strong>Azithromycin</strong></td>
+              <td>500 mg q.d. (3 أيام)<br>أو 500mg ثم 250mg (4 أيام)</td>
+              <td>يتكاشف بتركيز عالٍ في معظم الأنسجة لمدة 7–10 أيام بعد إيقافه.</td>
+            </tr>
+            <tr>
+              <td><strong>Spiramycin</strong></td>
+              <td>1.5 M.I.U. (250mg) b.i.d. (6 أيام) + Metronidazole 250mg t.i.d.</td>
+              <td>مشاركة دوائية ذات تأثير مضاعف ومؤازر.</td>
+            </tr>
+            <tr>
+              <td><strong>Tetracycline</strong></td>
+              <td>250 mg q.i.d. (2–3 أسابيع)</td>
+              <td>يثبط نمو بكتيريا <em>A.a</em> في التهاب النسج الاجتياحي، مضاد للكولاجيناز، تركيزه في GCF أعلى بـ <strong>5–10 مرات</strong>. <em>تداخلات:</em> يزداد نشاط الوارفارين، ومعه مع الأنسولين يزداد انخفاض سكر الدم. ممنوع للأطفال.</td>
+            </tr>
+            <tr>
+              <td><strong>Doxycycline</strong></td>
+              <td>100 mg b.i.d. يوم أول ثم 100 mg q.d. (أسبوعين)</td>
+              <td>تركيزه في GCF أعلى بـ <strong>7–20 مرة</strong>. لتقليل الاضطراب الهضمي: 50mg b.i.d. <strong>الجرعة المخفضة لتثبيط الكولاجيناز:</strong> 20 mg b.i.d. لمدة 3 أشهر.</td>
+            </tr>
+            <tr>
+              <td><strong>Minocycline</strong></td>
+              <td>200 mg q.d. (10 أيام)</td>
+              <td>مشتق تتراسيكلين يتميز بامتصاص نسيجي ممتازي.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        <strong>عوامل اختيار المضاد الحيوي المناسب (6 عوامل):</strong>
+        <ol>
+          <li>عمر المريض.</li>
+          <li>وظائف الكبد والكلى.</li>
+          <li>التحسس الدوائي للمريض.</li>
+          <li>الحمل والرضاعة.</li>
+          <li>وجود أمراض جهازية أخرى.</li>
+          <li>خصائص الدواء (كأن يكون واسع الطيف).</li>
+        </ol>
+      </div>
+
+      <h4>المختصرات اللاتينية للوصفات الطبية <span class="en-term">(Latin Abbreviations)</span>:</h4>
+      <ul>
+        <li><strong>q.d. / QD <span class="en-term">(quaque die)</span>:</strong> مرة واحدة يومياً (كل 24 ساعة).</li>
+        <li><strong>b.i.d. / BID <span class="en-term">(bis in die)</span>:</strong> مرتان يومياً (كل 12 ساعة).</li>
+        <li><strong>t.i.d. / TID <span class="en-term">(ter in die)</span>:</strong> ثلاث مرات يومياً (كل 8 ساعات).</li>
+        <li><strong>q.i.d. / QID <span class="en-term">(quater in die)</span>:</strong> أربع مرات يومياً (كل 6 ساعات).</li>
+      </ul>
+
+      <h4>مضادات اللويحة ومضادات القلح والعلاج النباتي تفصيلياً:</h4>
+      <ul>
+        <li><strong>مضادات اللويحة الكيميائية (3 آليات):</strong>
+          <ol>
+            <li><em>مضاد للالتصاق <span class="en-term">(Antiadhesive)</span>:</em> يمنع التصاق الجراثيم بالسن مثل Chlorhexidine (CHX) و Amine alcohol.</li>
+            <li><em>مضاد للميكروبات <span class="en-term">(Antimicrobial)</span>:</em> يوقف أو يبطئ التكاثر مثل CHX والصادات.</li>
+            <li><em>إزالة اللويحة المتكونة:</em> بواسطة الإنزيمات (Protease, Lipase, Dextranase) و Amine alcohol.</li>
+          </ol>
+        </li>
+        <li><strong>مضادات القلح <span class="en-term">(Anticalculus agents)</span>:</strong>
+          <ul>
+            <li><em>الجيل الأول (مذيبات القلح الحامضية):</em> مثل حمض ثلاثي كلور الأسيتيك 20% وحمض الكبريتيك 10%. <span style="color:red; font-weight:bold;">أوقف استخدامها لأنها مخرشة للأنسجة وتسبب خسف الكالسيوم (Decalification) من الأسنان.</span></li>
+            <li><em>الجيل الثاني (تثبيط نمو البلورات):</em> فيتامين C (يعزز تدفق اللعاب ويقلل البلورات)، البيروفوسفات (تثبط تحول فوسفات الكالسيوم إلى هيدروكسي أباتيت)، وثنائي الفوسفونات.</li>
+          </ul>
+        </li>
+        <li><strong>العوامل العلاجية النباتية الشاملة <span class="en-term">(Phytotherapy)</span>:</strong>
+          <ul>
+            <li><strong>الألوفيرا <span class="en-term">(Aloe Vera)</span>:</strong> مضاد التهاب قوي، يقلل إنتاج Prostaglandin E2 (PGE2) من حمض الأراكيدونيك. مكون في معاجين الأسنان.</li>
+            <li><strong>البابونج <span class="en-term">(Chamomile)</span>:</strong> يقلل الالتهاب مباشرة، له تأثيرات محدودة مضادة للبكتيريا، يحتوي على الفلافونويدات (تأثير مهدئ)، ويسرع شفاء الجروح.</li>
+            <li><strong>بذور الكمون <span class="en-term">(Cumin seeds)</span>:</strong> مضاد بكتيري، مضاد للويحة، ومضاد ممتاز للفطريات (علاج داء المبيضات Candidiasis).</li>
+            <li><strong>الشاي الأخضر:</strong> مضاد للأكسدة، مضاد بكتيري، ومضاد للتسوس.</li>
+            <li><strong>الكركم <span class="en-term">(Curcumin)</span>:</strong> مضاد للالتهاب، يثبط تكوين الأورام، ومضاد للأكسدة.</li>
+            <li><strong>السواك <span class="en-term">(Salvadora persica)</span>:</strong> يحتوي على 22 مادة معروفة الوظيفة و20 غير معروفة:
+              <ul>
+                <li><em>السينيغرين <span class="en-term">(Sinnigirin)</span>:</em> مضاد حيوي واسع الطيف ومضاد فطري وفيروسي.</li>
+                <li><em>Trimethylamine:</em> يثبط نمو البكتيريا.</li>
+                <li><em>حمض التانيك <span class="en-term">(Tannic acid)</span>:</em> قاتل للبكتيريا.</li>
+                <li><em>السيليكا <span class="en-term">(Silica)</span>:</em> يقلل نمو اللويحة البكتيرية.</li>
+                <li>يحتوي أيضاً على حمض الأسكوربيك، الفلورين، والكبريت.</li>
+                <li><em>دراسة سعودية:</em> تقليل مستويات بكتيريا <em>A.a</em> بشكل كبير بواسطة السواك مقارنة بالفرشاة.</li>
+                <li><em>دراسة سودانية:</em> مستخدمو السواك لديهم تراكم أقل من القلح بشكل ملحوظ مقارنة بمستخدمي الفرشاة.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- اختبار ذاتي -->
+  <div class="quiz-container">
+    <h3>اختبار ذاتي سريع (المرحلة 3 - الأسئلة الشاملة)</h3>
+    
+    <div class="quiz-item">
+      <div class="quiz-q">1. ما هي الجرعة الدقيقة للدوكسيسيكلين (Doxycycline) الموصى بها عند استخدامه بجرعة مخفضة لتثبيط أنزيم الكولاجيناز (Sub-antimicrobial dose) وما مدتها؟</div>
+      <div class="quiz-ans"><strong>الإجابة:</strong> 20 mg مرتان يومياً (b.i.d.) لمدة 3 أشهر.</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">2. لماذا تم إيقاف استخدام الجيل الأول من مضادات القلح (مثل حمض الكبريتيك 10% وحمض ثلاثي كلور الأسيتيك 20%)؟</div>
+      <div class="quiz-ans"><strong>الإجابة:</strong> لأنها مخرشة للأنسجة الرخوة وتسبب خسف الكالسيوم (Decalification) من الأسنان.</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">3. ما هي المادة الفعالة في السواك التي تعمل كمضاد حيوي واسع الطيف ومضاد فطري وفيروسي؟</div>
+      <div class="quiz-ans"><strong>الإجابة:</strong> مادة السينيغرين (Sinnigirin).</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">4. ما الذي يميز المرحلة الرابعة (Stage IV) عن المرحلة الثالثة (Stage III) في تصنيف 2018 لالتهاب النسج حول السنية؟</div>
+      <div class="quiz-ans"><strong>الإجابة:</strong> الحاجة لإعادة تأهيل معقدة للفم بسبب سوء وظيفة المضغ، الرض الإطباقي الثانوي، عيوب شديدة في الحافة السنخية، ضياع العضة الإطباقية، بقاء أقل من 20 سناً (أو فقدان ≥ 5 أسنان)، والهجرة المرضية للأسنان.</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">5. ما هي النسبة الوبائية للخراج حول السني بين مجموع حالات الطوارئ السنية، وما هو الألم المميز للخراج الحاد؟</div>
+      <div class="quiz-ans"><strong>الإجابة:</strong> يمثل 6% إلى 14% من مجموع طوارئ الأسنان (ثالث أكثر الحالات شيوعاً)، ويتميز الألم في الخراج الحاد بأنه مفاجئ عند العض أو ألم نابض عميق.</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

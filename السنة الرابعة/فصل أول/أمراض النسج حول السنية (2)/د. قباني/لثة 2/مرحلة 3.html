@@ -1,1 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لثة 2 - المرحلة 3 (الشاملة)</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --accent-new: #059669;
+            --accent-new-bg: #ecfdf5;
+            --accent-new-border: #a7f3d0;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --prev-stage-bg: #f1f5f9;
+            --prev-stage-border: #cbd5e1;
+            --prev-stage-text: #64748b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.75;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-light);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .badge-stage {
+            background-color: var(--accent-new-bg);
+            color: var(--accent-new);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 1px solid var(--accent-new-border);
+        }
+        .header h1 {
+            color: var(--primary-dark);
+            font-size: 1.85rem;
+            margin: 5px 0;
+        }
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin: 0;
+        }
+        
+        .section-box {
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .section-header {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 1px solid #bae6fd;
+            display: flex;
+            align-items: center;
+        }
+        .section-header .num {
+            background: var(--primary);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 12px;
+            font-size: 0.95rem;
+        }
+        .section-body {
+            padding: 22px;
+        }
 
+        /* Formatting: Previous Stages (Stage 1 & Stage 2) - Lower Hierarchy */
+        .prev-stages-container {
+            background-color: var(--prev-stage-bg);
+            border-right: 3px solid var(--prev-stage-border);
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            color: var(--prev-stage-text);
+            font-size: 0.88rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        .prev-stages-label {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 4px;
+            font-style: normal;
+        }
+
+        /* Stage 3 NEW & COMPREHENSIVE Details (High Hierarchy) */
+        .stage3-details {
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+        .stage3-subheading {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 4px;
+        }
+        
+        .new-badge {
+            background-color: #d1fae5;
+            color: #047857;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-right: 6px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .note-box {
+            background-color: #fefce8;
+            border-right: 4px solid #eab308;
+            padding: 12px 16px;
+            margin: 14px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #713f12;
+        }
+
+        .exception-box {
+            background-color: #fff1f2;
+            border-right: 4px solid #f43f5e;
+            padding: 12px 16px;
+            margin: 14px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #881337;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.92rem;
+        }
+        .custom-table th, .custom-table td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            text-align: right;
+        }
+        .custom-table th {
+            background-color: #f1f5f9;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .custom-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        ul, ol {
+            margin: 8px 0 14px 0;
+            padding-right: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+
+        .quiz-box {
+            background-color: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 35px;
+        }
+        .quiz-title {
+            color: #065f46;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .quiz-q {
+            font-weight: 600;
+            color: #047857;
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+            border-bottom: 1px dashed #6ee7b7;
+            padding-bottom: 8px;
+        }
+        .quiz-q:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="badge-stage">المرحلة 3: الدليل الشامل والمفصل بالكامل</span>
+        <h1>المعالجة الميكانيكية: التقليح وتسوية الجذر (لثة 2)</h1>
+        <p>تغطية شاملة ومكتملة لكل أفكار الشرائح، المقارنات التفصيلية، الاستثناءات، والتطبيقات السريرية</p>
+    </div>
+
+    <!-- 1. مفهوم المعالجة الميكانيكية وأهميتها -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">1</span>
+            مفهوم المعالجة الميكانيكية وأهميتها (Mechanical Therapy Definition & Importance)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                تنظيف سطح السن بالأدوات اليدوية أو الآلية لإزالة اللويحة الجرثومية، القلح، والسموم الوصول لسطح أملس ونظيف. وتتضمن التقليح (Scaling) وتسوية الجذر (Root Planing). تُعتبر المعالجة الميكانيكية الركن الأساسي لمعالجة الأمراض حول السنية، بينما المعالجة الدوائية داعمة، والجراحية تالية لهدف الوصول لسطح الجذر.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">التفاصيل والأهداف الفيزيولوجية الكاملة للمعالجة الميكانيكية:</div>
+                <ul>
+                    <li><strong>التعريف التفصيلي الشامل:</strong> هي تنظيف وتنضير سطح السن الميكانيكي باستخدام الأدوات اليدوية (Hand Instruments) أو الآلية (Power-driven Scalers) للتخلص من اللويحة الجرثومية (Dental Biofilm)، الترسبات القلحية فوق وتحت اللثوية (Calculus)، المواد والسموم الجرثومية الملتصقة (Endotoxins)، والعوامل الموضعية المثبتة والمحتبسة للويحة بهدف الوصول لسطح سني ناعم، صلب، ونظيف مقاول للتجرثم.</li>
+                    <li><strong>العلاقة التكاملية بين خطوات العلاج:</strong>
+                        <ul>
+                            <li><strong>المعالجة الميكانيكية (Mechanical Therapy):</strong> هي **الركن الأساسي المطلق (Primary Foundation)** لأي خطة علاجية حول سنية. بدونها لا يمكن الشفاء إطلاقاً.</li>
+                            <li><strong>المعالجة الدوائية (Pharmacological Therapy):</strong> معالجة **داعمة ومتممة (Supplements)** لا يجوز الاقتصار عليها إطلاقاً في علاج التهاب اللثة أو التهاب النسج حول السنية؛ لأن الصدادات والغرغرات لا تستطيع اختراق كتل القلح واللويحة المتمعدة.</li>
+                            <li><strong>المعالجة الجراحية (Surgical Therapy):</strong> معالجة **تالية وتابعة (Secondary Phase)** تأتي بعد المعالجة الميكانيكية البدئية، وهدفها الرئيسي هو رفع الشريحة الجراحية لكشف وتأمين رؤية بصرية مباشرة لمناطق الجذر غير المرئية لتحقيق تقليح وتسوية جذر ميكانيكية أفضل.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. مراحل المعالجة حول السنية -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">2</span>
+            مراحل المعالجة حول السنية (Phases of Periodontal Therapy)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                المراحل الثلاث المتتالية: المرحلة البدئية (إزالة المسببات وتأمين البيئة الصحية وإعادة التقييم بعد 4-6 أسابيع)، المرحلة التصحيحية (الجراحة والتعويضات والتقويم)، ومرحلة الرعاية الدورية (الصيانة لمنع نكس المرض).
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">التفاصيل المكتملة والمواعيد الدقيقة لمراحل العلاج حول السني:</div>
+                <ol>
+                    <li><strong>1. المرحلة البدئية / المرحلة المتعلقة بالسبب (Initial Phase / Cause-Related Phase):</strong>
+                        <ul>
+                            <li><strong>الأهداف:</strong> تأمين بيئة فموية صحية خالصة، إزالة كافة الترسبات القلحية واللويحة، القضاء على المظاهر الالتهابية، والتخلص من جميع العوامل الموضعية المثبتة للويحة.</li>
+                            <li><strong>الإجراءات:</strong> الركن الأساسي هو التقليح وتسوية الجذر (Scaling & Root Planing)، بالإضافة للسيطرة الميكانيكية الذاتية على اللويحة بتوجيه المريض، وتعديل الترميمات الزائدة.</li>
+                            <li><strong>إعادة التقييم (Re-evaluation):</strong> تُعاد تقييم الحالة سريرياً بدقة بعد فترة زمنية تتراوح بين **4 إلى 6 أسابيع** من نهاية المعالجة الميكانيكية البدئية للتحقق من استجابة النسج وتراجع عمق الجيوب وزوال النزف. <span class="new-badge">توقيت حرج للامتحان</span></li>
+                        </ul>
+                    </li>
+
+                    <li><strong>2. المرحلة التصحيحية (Corrective Phase):</strong>
+                        <ul>
+                            <li>تتضمن رفع الشرائح حول السنية لتأمين معالجة ميكانيكية للجذور تحت الرؤية المباشرة، والتداخلات الجراحية التعويضية، والتصحيحات التقويمية والتركيبات الثابتة والمتحركة بعد استقرار الحالة الصحية للثة.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>3. مرحلة الرعاية الصيانة والدورية (Maintenance Phase / Supportive Periodontal Therapy):</strong>
+                        <ul>
+                            <li>تُعد المعالجة الميكانيكية المتابعة الدورية أساس هذه المرحلة؛ بهدف الوقاية التامة من نكس المرض (Relapse) والحفاظ على النتائج العلاجية المحققة.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. التقليح وتسوية الجذر -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">3</span>
+            التقليح وتسوية الجذر (Scaling & Root Planing)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                التقليح هو تنظيف السن من التوضعات الطرية والقاسية دون تعمد إزالة المادة السنية. تسوية الجذر هي إزالة الملاط الملوث للحصول على سطح جذر أملس وصحي. القلح تحت اللثوي أكثر تمعدناً، وعمق الدخول البدئي ألا يتجاوز 1 ملم.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">المقارنة النسيجية والسريرية التفصيلية والشروط الخاصة للعملية:</div>
+
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>التقليح (Scaling)</th>
+                            <th>تسوية الجذر (Root Planing)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>التعريف والهدف</strong></td>
+                            <td>تنظيف السن وإزالة التوضعات الطرية (لويحة، مادة بيضاء، فضلات طعام) والقاسية (قلح فوق وتحت لثوي).</td>
+                            <td>إزالة الملاط (Cementum) التالف والملوث بالسموم الجرثومية والترسبات المتبقية.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>التعامل مع سطح السن</strong></td>
+                            <td>بدون أي محاولة متعمدة لإزالة المادة السنية السليمة أثناء نزع القلح.</td>
+                            <td>كشط وجرف يتعمد إزالة طبقة رقيقة من الملاط اللين والملوث حتى الوصول للملاط الصلب.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>المظهر والنتيجة النهائية</strong></td>
+                            <td>سطح سن نظيف خالٍ من الترسبات القاسية والطرية.</td>
+                            <td>سطح جذر **أملس (Smooth)، صلب (Hard)، ونظيف** يمنع ويقلل التصاق اللويحة مجدداً.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <ul>
+                    <li><strong>خصائص القلح تحت اللثوي (Subgingival Calculus):</strong> يكون أكثر تمعدناً وصلابة وألصق بأسطح الأسنان الجذور مقارنة بالقلح فوق اللثوي، مما يجعل إزالته تتطلب مهارة وضغطاً جانبيًا أعلى.</li>
+                    <li><div class="exception-box">
+                        <strong>⚠️ أخطاء سريرية شائعة يحذر منها المصدر:</strong><br>
+                        1. لا يجوز إطلاقاً الاقتصار على التقليح فوق اللثوي فقط؛ لأن التفاعلات والعمليات الالتهابية تتمركز وتستمر في البيئة تحت اللثوية.<br>
+                        2. لا يجوز الاقتصار على التقليح من السطح الدهليزي فقط دون تقليح السطوح اللسانية والأنشطة بين السنية.
+                    </div></li>
+                    <li><strong>التسلسل السريري للعمليات:</strong> تبدأ المعالجة الميكانيكية بالتقليح فوق اللثوي مع إزالة أجزاء القلح تحت اللثوي القريبة من الحافة ضمن الجيوب الضحلة. وفي جلسة تالية (بعد تراجع الوذمة والالتهاب وتحسن الرؤية) يتم البدء بعملية تسوية الجذور العميقة.</li>
+                    <li><strong>العمق البدئي الآمن للتقليح:</strong> يجب ألا يتجاوز عمق إدخال الأداة لإجراء التقليح تحت اللثوي في المرة الأولى **1 ملم** خشية إحداث تمزق باللثة والأنسجة الرخوة.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. متطلبات وإجراءات التقليح الجيد -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">4</span>
+            متطلبات وإجراءات التقليح الجيد (Requirements for Effective Scaling)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                الرؤية (الإضاءة والتجفيف بمسدس الهواء)، الاستكشاف بالمسبر، المضمضة بالكلوروهكسيدين دقيقة، ترتيب الأدوات، العمل بحركات حادة، التخدير عند الحاجة، العزل بالقطن والشاش، وتنبيه المريض للنعومة والفراغات والحساسية العاجية.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">الخطوات الإجرائية التفصيلية والفيزيولوجيا المرضية للآثار الجانبية:</div>
+
+                <ol>
+                    <li><strong>1. الرؤية الجيدة والتجفيف (Visibility & Drying):</strong>
+                        <ul>
+                            <li>تأمين إضاءة مباشرة وجيدة لساحة العمل.</li>
+                            <li>استخدام تيار الهواء التجفيفي من مسدس الهواء (Air syringe) لتجفيف السن من اللعاب؛ حيث تتغير خصائص القلح وتظهر الترسبات القلحية باهتة ومتميزة بوضوح حتى بكمياتها الضئيلة.</li>
+                            <li>تطبيق تيار الهواء بداخل الجيب اللثوي لإبعاد الحواف اللثوية الرخوة عن سطح السن لرؤية القلح تحت اللثوي المباشر.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>2. الاستكشاف اللمسي (Exploration):</strong> تحسس وتقصي سطوح السن في المنطقة تحت اللثوية ومفترق الجذور (Furcations) باستخدام مسبر دقيق ومناسب للكشف عن الكتل القلحية غير المرئية.</li>
+
+                    <li><strong>3. المضمضة المطهرة والحد من الرذاذ الجرثومي:</strong> المضمضة بمحلول **الكلوروهكسيدين (Chlorhexidine)** لمدة **دقيقة واحدة** قبل بدء العلاج لتخفيض الحمل الجرثومي في الفم ورذاذ الأجهزة.</li>
+
+                    <li><strong>4. تنظيم وتجهيز الأدوات:</strong> ترتيب الأدوات المعقمة بحيث تكون أدوات التشخيص أقرب ليد الطبيب، تليها أدوات التقليح، ثم أدوات التجريف والتسوية تسهيلاً للعمل واختصاراً للوقت.</li>
+
+                    <li><strong>5. قواعد الأداء والعمل السريري:</strong>
+                        <ul>
+                            <li>العمل بهدوء وتركيز وبحركات قوية وقصيرة أثناء التقليح.</li>
+                            <li>اختيار الأداة المناسبة لكل منطقة وتقليل تبديل الأدوات الشديد لتوفير الوقت والجهد.</li>
+                            <li>الحرص على أن تكون الأدوات **حادة للغاية**؛ لأن الأدوات الكليلة (Dull) تجعل عملية التقليح أصعب، وتطيل الزمن، وتستلزم ضغطاً مفرطاً يسبب انزلاق الأداة وشحذ القلح بدل نزعه.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>6. التخدير والعزل الموضعي:</strong>
+                        <ul>
+                            <li>إجراء تخدير موضع أو ناحي عند الحاجة (مثل حالات فرط الحساسية السنية أو الجيوب العميقة المؤلمة).</li>
+                            <li>إجراء عزل نسيجي باستخدام لفافات قطنية أو شاش معقم من السطح الدهليزي واللساني وقاع الفم لمساعدة الطبيب في التبعيد، التجفيف، ومسح رأس الأداة من الفضلات الدموية والقلحية.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>7. الآثار الجانبية المرافقة وتوعية المريض:</strong> <span class="new-badge">تفاصيل امتحانية هامة</span>
+                        <ul>
+                            <li><strong>الإحساس بفراغات بين الأسنان:</strong> بسبب زوال الكتل القلحية الكبيرة التي كانت تشغل المسافات بين السنية، وينبغي طمأنة المريض بشأنها.</li>
+                            <li><strong>الحساسية السنية العاجية (Dentin Hypersensitivity):</strong>
+                                <div class="note-box">
+                                    <strong>السبب العلمي للحساسية بعد التقليح:</strong><br>
+                                    تحدث الحساسية عند التعرض للهواء والماء البارد كأثر جانبي ناتج عن إزالة القلح الذي كان يغطي الملتقى المينائي الملاطي (CEJ) وتراجع وانكماش اللثة بعد زوال الوذمة الالتهابية.<br>
+                                    • يُذكر نسيجياً أن **10% من الحالات** تشهد انكشافاً مباشراً للعاج بسبب وجود تباعد بنيوي طبيعي بين الميناء والملاط عند منطقة CEJ.
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. وضعية الطبيب والمريض -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">5</span>
+            وضعية الطبيب والمريض (Operator & Patient Ergonomics)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                القواعد الأرجونومية (ارتفاع الكرسي بمستوى الركبة، الظهر مستقيم، مستوى الأسنان بكوع الطبيب). توزيع الساعات للطبيب الأيمن (7، 9، 11، 12) والأعسر (5، 3، 1). وضعية المريض للعلوي (مستلقٍ تماماً، إطباق عمودي) والسفلي (نصف مستلقٍ، إطباق موازٍ للأرض).
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">التفاصيل الشاملة للأوضاع السريرية وساعات العمل:</div>
+
+                <ul>
+                    <li><strong>القواعد الأرجونومية للعمل السريري المريح (Ergonomic Principles):</strong>
+                        <ul>
+                            <li>العمل الجالس هو الخيار الأفضل والمفضل في طب الأسنان الحديث لتخفيف إجهاد الساقين ودعم الظهر.</li>
+                            <li>أن يكون ارتفاع كرسي الطبيب بمستوى الركبة، والظهر مستقيماً ومدعوماً بالكامل بمسند الكرسي.</li>
+                            <li>أن يكون مستوى الأسنان المعالجة **بمستوى كوع الطبيب (Same as operator's elbow level)** تماماً.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>توزيع وضعيات العمل السريري حسب ساعات الساعة (Clock Positions):</strong>
+                        <div class="note-box">
+                            تُحدد الوضعيات بتخيل فم المريض في مركز دائرة الساعة، حيث تمثل رأس المريض تماماً **الساعة 12**:
+                        </div>
+                        <ul>
+                            <li><strong>للطبيب الأيمن (Right-handed Operator):</strong>
+                                <ul>
+                                    <li><strong>الساعة 7 (Right front - أمامية يمنى):</strong> لفحص المريض، فحص الأسنان الأمامية السفلية، خلفية الفك السفلي الأيمن، وأمامية الفك العلوي.</li>
+                                    <li><strong>الساعة 9 (Right - جانبية يمنى):</strong> للسطوح الدهليزي والإطباقية للأسنان الخلفية اليمنى بالفكين العلوي والسفلي.</li>
+                                    <li><strong>الساعة 11 (Right rear - خلفية يمنى):</strong> <span class="new-badge">الوضعية الذهبية</span> **هي الوضعية الأكثر استخداماً وتفضيلاً لكافة الإجراءات الطبية**؛ لأنها تتيح الوصول البصري والمباشر وغير المباشر لمعظم أجزاء الفم (السطوح الحنكية والإطباقية للعلوي والأسنان السفلية).</li>
+                                    <li><strong>الساعة 12 (Direct rear - خلفية مباشرة):</strong> تقع خلف رأس المريض مباشرة، وتستخدم لتسهيل الوصول للسطوح اللسانية للأسنان السفلية.</li>
+                                </ul>
+                            </li>
+                            <li><strong>للطبيب الأعسر (Left-handed Operator):</strong> تكون الساعات المناسبة هي **الساعة 5، الساعة 3، والساعة 1**.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>وضعية المريض وضبط مستوى الإطباق (Patient Positioning):</strong>
+                        <ul>
+                            <li><strong>عند العمل على الأسنان العلوية (Maxillary Arch):</strong> يكون المريض في وضعية المستلقي تماماً (Supine)، ويُضبط مستوى الإطباق للعلوي ليكون **عمودياً على سطح الأرض (Vertical to floor)**.</li>
+                            <li><strong>عند العمل على الأسنان السفلية (Mandibular Arch):</strong> نطلب من المريض إمالة رأسه قليلاً نحو الأسفل باتجاه الصدر، ويكون في وضعية نصف المستلقي (Semi-supine)، بحيث يكون مستوى الإطباق للسفلي **موازياً تقريباً لسطح الأرض (Parallel to floor)**.</li>
+                            <li>يمكن ضبط مسند رأس الكرسي للحصول على دعم للرقبة، وإمالة رأس المريض يساراً أو يميناً لتحقيق أقصى قدر من الرؤية.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. تفعيل الأداة ونقاط الاستناد -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">6</span>
+            تفعيل الأداة ونقاط الاستناد (Instrument Activation & Fulcrum)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                مسكة القلم المعدلة، نقاط الاستناد داخل الفم (تقليدي، معترض، مقابل، إصبع على إصبع) وخارج الفم (راحة اليد للأعلى، راحة اليد للأسفل، مقوى بالسبابة، مقوى بالإبهام). التكييف (1-2 ملم)، التزوي (0° للإدخال، 45°-90° للتقليح)، الضغط الجانبي، وحركات الأداة (استكشافية، تقليح، تسوية جذر).
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">الآليات الحركية والتفاصيل الدقيقة لتفعيل الأدوات:</div>
+
+                <ul>
+                    <li><strong>مسكة الأداة وحس اللمس (Grasp & Tactile Sensitivity):</strong> تُسلك الأداة بمسكة القلم المعدلة (Modified pen grasp). وضع الوسادة الحساسة للمس للإصبع الوسطى على ساق الأداة يعزز الحساسية اللمسية لإدراك التغيرات القلحية الدقيقة.</li>
+
+                    <li><strong>أهمية وتصنيف نقاط الاستناد / الارتكاز (Fulcrum / Finger Rests):</strong>
+                        <ul>
+                            <li><strong>الأهمية:</strong> تثبيت اليد والأداة، تأمين ارتكاز ثابت لمنع انزلاق الأداة وإصابة الأنسجة الرخوة، وتأمين تركيز القوة بأقل مجهود عضلي.</li>
+                            <li><strong>أولاً: نقاط الاستناد داخل الفم (Intraoral Fulcrums):</strong>
+                                <ul>
+                                    <li>1. الاستناد التقليدي (Conventional): تثبيت الأصابع على أسطح الأسنان المجاورة مباشرة لمنطقة العمل.</li>
+                                    <li>2. الاستناد المعترض (Cross-arch): تثبيت الأصابع على أسنان الجهة المقابلة في نفس القوس السني.</li>
+                                    <li>3. الاستناد المقابل (Opposite-arch): تثبيت الأصابع على أسنان القوس المقابل.</li>
+                                    <li>4. الاستناد إصبع على إصبع / الاستناد الإضافي (Finger-on-finger / Supplemental): تثبيت أصابع اليد العاملة على سبابة اليد غير العاملة المرتكزة على السطح الإطباقي.</li>
+                                </ul>
+                            </li>
+                            <li><strong>ثانياً: نقاط الاستناد خارج الفم (Extraoral Fulcrums):</strong> <span class="new-badge">ضرورية للأسنان الخلفية العلوية</span>
+                                <ul>
+                                    <li>1. راحة اليد للأعلى (Palm-up): إسناد ظاهر أصابع اليد العاملة على جلد الجانب الأيمن للفك السفلي → يتيح العمل على **الأسنان الخلفية اليمنى للفك العلوي**.</li>
+                                    <li>2. راحة اليد للأسفل (Palm-down): إسناد باطن أصابع اليد العاملة على جلد الجانب الأيسر للفك السفلي → يتيح العمل على **الأسنان الخلفية اليسرى للفك العلوي**.</li>
+                                    <li>3. المقوى بالسبابة (Reinforced by index): تطبيق ضغط إضافي بسبابة اليد المقابلة غير العاملة على عنق الأداة → يطبق على **السطوح الأنسية والحنكية للأسنان الخلفية اليسرى العلوية**.</li>
+                                    <li>4. المقوى بالإبهام (Reinforced by thumb): تطبيق ضغط إضافي بإبهام اليد المقابلة غير العاملة على قبضة الأداة → يطبق على **السطوح الحنكية للأسنان الخلفية اليمنى العلوية**.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li><strong>عناصر تفعيل الأداة (Instrument Activation):</strong>
+                        <ul>
+                            <li><strong>1. التكييف (Adaptation):</strong> طريقة وضع الرأس العامل على السن، بحيث ينطبق **1 - 2 ملم** من نهاية الرأس العامل مع محيط السن. الحفاظ على التكيف يمنع أذية الأنسجة الرخوة وسطح الجذر ويضمن الفعالية القصوى.</li>
+                            <li><strong>2. التزوي (Angulation):</strong> الزاوية بين وجه الرأس العامل وسطح السن.
+                                <ul>
+                                    <li>زاوية إدخال الأداة للجيب: تكون **قريبة من 0 درجة** لتجاوز الحافة اللثوية والدخول للقعر دون جرح اللثة.</li>
+                                    <li>الزاوية المثالية للتقليح وتسوية الجذر: تتراوح بين **45 درجة و 90 درجة** بحسب كمية القلح. (إذا كانت أقل من 45° تنزلق الأداة وتشحذ القلح بدل نزعه، وإذا كانت أكثر من 90° تجرف الشفرة جدار الأنسجة الرخوة للجيب).</li>
+                                </ul>
+                            </li>
+                            <li><strong>3. الضغط الجانبي (Lateral Pressure):</strong> القوة المطبقة بالحافة القاطعة للأداة على سطح السن، وتعتمد على طبيعة صلابة القلح ونوع العلاج.</li>
+                            <li><strong>4. حركات الأداة (Strokes):</strong> تتم باتجاهات أفقية، عمودية، أو مائلة. وتصنف إلى:
+                                <ul>
+                                    <li>حركة استكشافية (Exploratory stroke): لمسية خفيفة بالمسبر أو الأدوات لتقييم أبعاد الجيب والقلح بمسكة خفيفة.</li>
+                                    <li>حركة التقليح (Scaling stroke): حركة سحب **قصيرة وقوية** لإزالة الكتل القلحية (توضع الأداة ذروياً للكتلة ثم سحب تاجي).</li>
+                                    <li>حركة تسوية الجذر (Root-planing stroke): حركة سحب **طويلة ومتوسطة الشدة إلى خفيفة** لتنعيم وتجريف السطح الملوث.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. أدوات التقليح اليدوية والآلية -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">7</span>
+            أدوات التقليح اليدوية والآلية (Manual & Power Scalers)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                الأدوات اليدوية (المناجل، المجارف، الأزاميل، المبارد)، الآلية (المغناطيسية والكهربائية الضغطية والصوتية)، الترددات، موانع الاستعمال (الأمراض المعدية، الزرعات، الأطفال، السكري، المناعة)، وتقييم النتائج أثناء المعالجة وبعد أسبوعين.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">التصنيف الكامل، التقنيات الشاملة، ومفاضلة تنظيف مفترق الجذور:</div>
+
+                <ul>
+                    <li><strong>1. تقييم نجاح التقليح وتسوية الجذر (Evaluation):</strong>
+                        <ul>
+                            <li><strong>تقييم أولي (أثناء المعالجة):</strong> يتم بتحسس **نعومة السطوح (Surface Smoothness)** بواسطة المسبر الاستكشافي فوراً.</li>
+                            <li><strong>تقييم مؤخر (بعد المعالجة):</strong> يتم بعد فترة لا تقل عن **أسبوعين** بتقييم تراجع المظاهر الالتهابية للثة وخاصة **غياب النزف عند السبر (Absence of BOP)**.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>2. الأدوات اليدوية (Hand Instruments):</strong>
+                        <ul>
+                            <li><strong>المناجل (Sickle Scalers):</strong> أكثر الأدوات استخداماً للتقليح فوق اللثوي (منحن ومستقيم). تتميز بمقطع عرضي **مثلثي**، حافتين قاطعتين، ورأس مدبب حاد. تُستخدم تحت اللثة لعمق **1 ملم فقط** باستخدام الثلث النهائي للشفرة لتجنب تمزق اللثة.</li>
+                            <li><strong>المجارف (Curettes):</strong> تتميز برأس مدور (Toe) ومقطع نصف دائري، وهي الأداة الأساسية للتقليح تحت اللثوي العميق وتسوية الجذر.</li>
+                            <li>الأزاميل (Chisel scalers)، المبارد (File scalers)، المعازق (Hoe scalers).</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>3. أدوات التقليح الآلية الصوتية وفوق الصوتية (Ultrasonic & Sonic Scalers):</strong>
+                        <ul>
+                            <li><strong>أجهزة الأمواج فوق الصوتية (Ultrasonic Scalers):</strong> ترددها من **18,000 إلى 50,000 دورة/ثانية**.
+                                <ul>
+                                    <li>1. المغناطيسية (Magnetostrictive): نمط الاهتزاز **بيضاوي (Elliptical)**، وجميع جوانب الرأس الفعالة.</li>
+                                    <li>2. الكهربائية الضغطية (Piezoelectric): نمط الاهتزاز **خطي (Linear)**، والجانبان الفعالان هما جانبا الرأس فقط.</li>
+                                </ul>
+                            </li>
+                            <li><strong>أجهزة التقليح الصوتية (Sonic Scalers):</strong> تعمل بالهواء المضغوط وترددها أقل من **2,500 إلى 7,000 دورة/ثانية**، مما يوفر طاقة أقل لإزالة القلح مقارنة بفوق الصوتية.</li>
+                            <li><strong>الإرذاذ المائي (Water Spray):</strong> يوجه لقمة الرأس للتبريد، غسل الجيوب، دفع الترسبات القاسية والطرية للخارج، مع إمكانية الإرذاذ بمحاليل مطهرة (مثل الكلوروهكسيدين).</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>4. تفوق الأجهزة الآلية في تنظيف مفترق الجذور (Furcation Debridement):</strong> <span class="new-badge">جزئية دقيقة جداً في الشرائح</span>
+                        <div class="note-box">
+                            <strong>مقارنة أبعاد المداخل بين الأدوات اليدوية والآلية:</strong><br>
+                            • يتراوح عرض مدخل مفترق الجذور في الأرحاء العلوية والسفلية من **0.63 إلى 1.04 ملم**.<br>
+                            • يتراوح عرض شفرة مجرفة غريسي اليدوية (Gracey Curette) من **0.75 إلى 1.10 ملم** (مما يجعل دخولها لمفترق الجذور صعباً أو مستحيلاً أحياناً).<br>
+                            • بالمقابل، يحتوي رأس أداة التقليح الآلي الدقيق البسيط على كرة/رأس بعرض **0.55 ملم** فقط! ولذلك تتفوق الرؤوس الآلية الدقيقة على الأدوات اليدوية في الوصول لمدخل وقاع مفترق الجذور والجيوب العميقة.
+                        </div>
+                    </li>
+
+                    <li><strong>5. الاحتياطات وموانع استخدام أجهزة التقليح الآلي:</strong>
+                        <div class="exception-box">
+                            <strong>⚠️ موانع الاستعمال والاحتياطات الخاصة:</strong><br>
+                            1. الأمراض المعدية بالرذاذ: HIV، التهاب الكبد الفيروسي، والسل النشط.<br>
+                            2. دعامات الغرسات المصنوعة من التيتانيوم: خشية خدش السطح، ويجب استخدام غلاف بلاستيكي أو رؤوس بلاستيكية خاصة.<br>
+                            3. أسنان الأطفال: الاهتزاز والحرارة قد تؤذي نسيج اللب الفتي في الأسنان المؤقتة والدائمة حديثة البزوغ.<br>
+                            4. مرضى تثبيط المناعة (بسبب المرض أو العلاج الكيميائي) ومرضى السكري غير المضبوط.
+                        </div>
+                    </li>
+
+                    <li><strong>6. بروتوكول وطريقة العمل بالأجهزة الآلية:</strong>
+                        <ul>
+                            <li><strong>ضبط الجهاز وتجهيز المريض:</strong> تشغيل الماء أولاً، اختيار الرأس، ضبط القوة، التأكد من عدم وجود موانع، مضمضة الكلوروهكسيدين، وضع نظارات واقية للمريض وواقية صدر.</li>
+                            <li><strong>تقنية العمل:</strong> استخدام ماصة لعاب عالية الفعالية، تطبيق استناد داخل أو خارج الفم، إمساك القبضة بمسكة القلم المعدلة، تطبيق الرأس بضغط خفيف وبحركات أفقية أو مائلة أو عمودية.</li>
+                            <li><strong>توجيه الرأس:</strong> يطبق الرأس بشكل **موازٍ تقريباً لسطح الجذر** لتجنب تخريب سطح الجذر بذروة الرأس، مع الانسجام بين تحدب الرأس وتقعر سطح الجذر.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>7. الخلاصة والمفاضلة بين العلاج اليدوي والآلي:</strong>
+                        <ul>
+                            <li>إزالة اللويحة والقلح وإنقاص عمق الجيوب ومعالجة الأعراض الالتهابية يمكن تحقيقه بالأدوات الآلية أو اليدوية بشكل معادل في العلاج غير الجراحي والجراحي.</li>
+                            <li>تتميز الآلية بفعالية غسل الجيوب والتفوق في الجيوب العميقة ومفترق الجذور، ويفضل الكثير من الأطباء المشاركة بين الأدوات الآلية واليدوية لتحقيق التنظيف الكامل.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- اختبر نفسك شامل للمرحلة 3 -->
+    <div class="quiz-box">
+        <div class="quiz-title">اختبر نفسك (أسئلة المرحلة 3 الشاملة والامتحانية):</div>
+        <div class="quiz-q">1. ما هي المواعيد الدقيقة لإعادة تقييم حالة المريض بعد المرحلة البدئية، ولتقييم غياب النزف عند السبر بعد التقليح؟</div>
+        <div class="quiz-q">2. علل هندسياً وقياسياً تفوق رؤوس أدوات التقليح الآلية الدقيقة على مجارف غريسي اليدوية في تنظيف مفترق الجذور (Furcation) في الأرحاء.</div>
+        <div class="quiz-q">3. قارن بين أجهزة الأمواج فوق الصوتية المغناطيسية (Magnetostrictive) والكهربائية الضغطية (Piezoelectric) من حيث نمط الاهتزاز والجوانب الفعالة للرأس.</div>
+        <div class="quiz-q">4. حدد الاستناد خارج الفم المناسب ونوع التقوية المطلوبة للعمل على السطوح الحنكية للأسنان الخلفية اليمنى العلوية واليسرى العلوية.</div>
+        <div class="quiz-q">5. اذكر أربعة موانع استعمال لاستخدام أجهزة التقليح الآلية فوق الصوتية موضحاً السبب لكل حالة.</div>
+    </div>
+</div>
+
+</body>
+</html>

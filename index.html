@@ -3,79 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Files</title>
+  <title>Repository File Explorer</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { margin-bottom: 16px; }
-    #search { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 1rem; margin-bottom: 16px; border: 1px solid #999; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li { padding: 10px 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; gap: 12px; }
+    h1 { border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
     li:hover { background: #f8f9fa; }
     a { text-decoration: none; color: #0969da; font-weight: 500; }
     a:hover { text-decoration: underline; }
-    .meta { color: #666; font-size: 0.9em; white-space: nowrap; }
+    .meta { color: #666; font-size: 0.9em; }
   </style>
 </head>
 <body>
-  <h1>Files</h1>
-  <input id="search" type="search" placeholder="Filter files..." />
+  <h1 id="title">Project Files</h1>
   <ul id="file-list"><li>Loading files...</li></ul>
 
   <script>
-    const owner = 'YOUR_USERNAME';
-    const repo = 'YOUR_REPO';
+    const owner = 'majdhajhmidi';
+    const repo = 'dental-summaries';
     const branch = 'main'; // Change to 'master' or 'gh-pages' if needed
 
-    const list = document.getElementById('file-list');
-    const search = document.getElementById('search');
-    let htmlFiles = [];
-
-    function toSafeHref(path) {
-      return './' + path.split('/').map(encodeURIComponent).join('/');
-    }
-
-    function render(items) {
-      if (items.length === 0) {
-        list.innerHTML = '<li>No matching HTML files found.</li>';
-        return;
-      }
-
-      list.innerHTML = items.map(file => {
-        const li = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = toSafeHref(file.path);
-        link.textContent = file.path;
-
-        const size = document.createElement('span');
-        size.className = 'meta';
-        size.textContent = `${(file.size / 1024).toFixed(1)} KB`;
-
-        li.append(link, size);
-        return li.outerHTML;
-      }).join('');
-    }
-
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
-      render(htmlFiles.filter(f => f.path.toLowerCase().includes(q)));
-    });
+    document.getElementById('title').textContent = `${repo} / Files`;
 
     async function loadFiles() {
+      const list = document.getElementById('file-list');
       try {
-        const url = `https://github.com{encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(`https://github.com{owner}/${repo}/git/trees/${branch}?recursive=1`);
         const data = await res.json();
 
-        htmlFiles = (data.tree || []).filter(item =>
+        // Filter for HTML files and exclude index.html itself
+        const htmlFiles = data.tree.filter(item =>
           item.type === 'blob' &&
-          item.path.toLowerCase().endsWith('.html') &&
+          item.path.endsWith('.html') &&
           item.path !== 'index.html'
         );
 
-        render(htmlFiles);
+        if (htmlFiles.length === 0) {
+          list.innerHTML = '<li>No HTML files found.</li>';
+          return;
+        }
+
+        list.innerHTML = htmlFiles.map(file => `
+          <li>
+            <a href="./${file.path}">📄 ${file.path}</a>
+            <span class="meta">${(file.size / 1024).toFixed(1)} KB</span>
+          </li>
+        `).join('');
       } catch (err) {
-        list.textContent = `Could not load files: ${err.message}`;
+        list.innerHTML = '<li>Error loading repository files.</li>';
       }
     }
 

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لثة 1 - المرحلة 3 (الشاملة)</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --accent-new: #059669;
+            --accent-new-bg: #ecfdf5;
+            --accent-new-border: #a7f3d0;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --prev-stage-bg: #f1f5f9;
+            --prev-stage-border: #cbd5e1;
+            --prev-stage-text: #64748b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.75;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-light);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .badge-stage {
+            background-color: var(--accent-new-bg);
+            color: var(--accent-new);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 1px solid var(--accent-new-border);
+        }
+        .header h1 {
+            color: var(--primary-dark);
+            font-size: 1.85rem;
+            margin: 5px 0;
+        }
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin: 0;
+        }
+        
+        .section-box {
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .section-header {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 1px solid #bae6fd;
+            display: flex;
+            align-items: center;
+        }
+        .section-header .num {
+            background: var(--primary);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 12px;
+            font-size: 0.95rem;
+        }
+        .section-body {
+            padding: 22px;
+        }
+
+        /* Formatting: Previous Stages (Stage 1 & Stage 2) - Lower Hierarchy */
+        .prev-stages-container {
+            background-color: var(--prev-stage-bg);
+            border-right: 3px solid var(--prev-stage-border);
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            color: var(--prev-stage-text);
+            font-size: 0.88rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        .prev-stages-label {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 4px;
+            font-style: normal;
+        }
+
+        /* Stage 3 NEW & COMPREHENSIVE Details (High Hierarchy) */
+        .stage3-details {
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+        .stage3-subheading {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 4px;
+        }
+        
+        .new-badge {
+            background-color: #d1fae5;
+            color: #047857;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-right: 6px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .note-box {
+            background-color: #fefce8;
+            border-right: 4px solid #eab308;
+            padding: 12px 16px;
+            margin: 14px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #713f12;
+        }
+
+        .exception-box {
+            background-color: #fff1f2;
+            border-right: 4px solid #f43f5e;
+            padding: 12px 16px;
+            margin: 14px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #881337;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.92rem;
+        }
+        .custom-table th, .custom-table td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            text-align: right;
+        }
+        .custom-table th {
+            background-color: #f1f5f9;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .custom-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        ul, ol {
+            margin: 8px 0 14px 0;
+            padding-right: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+
+        .quiz-box {
+            background-color: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 35px;
+        }
+        .quiz-title {
+            color: #065f46;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .quiz-q {
+            font-weight: 600;
+            color: #047857;
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+            border-bottom: 1px dashed #6ee7b7;
+            padding-bottom: 8px;
+        }
+        .quiz-q:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="badge-stage">المرحلة 3: الدليل الشامل والمفصل بالكامل</span>
+        <h1>محاضرة أمراض النسج حول السنية (لثة 1)</h1>
+        <p>تغطية شاملة لكل محتوى الشرائح، الاستثناءات، التظاهرات الجهازية، والجزئيات الدقيقة</p>
+    </div>
+
+    <!-- 1. تصنيف أمراض النسج حول السنية -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">1</span>
+            تصنيف أمراض النسج حول السنية (Classification of Periodontal Diseases)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                تصنيف الورشة العالمية 2017/2018 الموزع على 3 محاور للأسنان الطبيعية (النسج الصحية والأمراض اللثوية، التهاب النسج حول السنية، والحالات الأخرى) بالإضافة لمحور أمراض الزرعات، مع معايير عمق السبر ≤ 3 ملم والنزف ≤ 10%.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">التفريعات الشاملة والدقيقة لتصنيف الورشة العالمية لعام 2017 (2017 World Workshop Classification):</div>
+                
+                <ul>
+                    <li><strong>المحور الأول: النسج حول السنية الصحية والأمراض والحالات اللثوية (Periodontal Health, Gingival Diseases and Conditions):</strong>
+                        <ul>
+                            <li><strong>1. النسج حول السنية واللثوية الصحية (Periodontal Health and Gingival Health):</strong>
+                                <ul>
+                                    <li>لثة سليمة فوق نسج حول سنية سليمة (Intact Periodontium): عمق السبر (Probing Depth) ≤ 3 ملم، النزف عند السبر (BOP) < 10%، لا يوجد فقد ارتباط أو امتصاص عظمي.</li>
+                                    <li>لثة سليمة فوق نسج حول سنية متراجعة (Reduced Periodontium):
+                                        <ul>
+                                            <li>لدى مريض لا يعاني من التهاب نسج حول سنية (مثل الانحسار اللثوي أو تطاول التاج الجراحي): عمق السبر ≤ 3 ملم، BOP < 10%.</li>
+                                            <li>لدى مريض معالج بنجاح من التهاب نسج حول سنية (Successfully Treated Periodontitis Patient): عمق السبر ≤ 3 ملم، BOP < 10%، مع وجود فقد ارتباط شعاعي ونسيجي سابق مستقر. <span class="new-badge">جديد وتفصيلي</span></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><strong>2. التهاب اللثة المحرض باللويحة السنية (Dental Biofilm-Induced Gingivitis):</strong>
+                                <ul>
+                                    <li>التهاب لثة مترافق باللويحة السنية فقط (Associated with dental biofilm alone).</li>
+                                    <li>التهاب لثة متواسط بعوامل خطورة جهازية أو موضعية (Mediated by systemic or local risk factors):
+                                        <ul>
+                                            <li>عوامل جهازية (غدد صماء/استقلاب): البلوغ (Puberty)، الدورة الشهرية (Menstrual cycle)، الحمل (Pregnancy)، وسكري الدم غير المضبوط (Uncontrolled Diabetes).</li>
+                                            <li>عوامل جهازية أخرى: سوء التغذية وعوز فيتامين C (Nutritional deficiency - Vitamin C)، والتدخين (Smoking).</li>
+                                            <li>عوامل موضعية: الحواف الزائدة للترميمات (Overhanging restorations)، الجفاف الفموي (Xerostomia).</li>
+                                            <li>ضخامة لثوية متأثرة بالأدوية (Drug-influenced gingival enlargement).</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><strong>3. أمراض لثوية غير محرضة باللويحة السنية (Non-Biofilm-Induced Gingival Diseases):</strong> <span class="new-badge">شامل لكل حقول الشرائح</span>
+                                <ul>
+                                    <li>إنتانات نوعية (Specific infections): بكتيرية (مثل التدرن أو الزهري)، فيروسية (فيروس الهربس البسيط HSV)، أو فطرية (داء المبيضات Candida).</li>
+                                    <li>اضطرابات مناعية وغدد صماء وبشرية: الحزاز المستوي (Lichen Planus)، شبيه الفتقاع (Pemphigoid)، الفتاع (Pemphigus)، والذئبة الحمامية (Lupus).</li>
+                                    <li>آفات ورمية وتحولات بؤرية (Neoplasms): الآفات قبل السرطانية وسرطان الخلايا الحرشوفية (SCC).</li>
+                                    <li>إصابات رضية (Traumatic lesions): كيميائية، حرارية، أو ميكانيكية (مثل الرض بفرشاة الأسنان).</li>
+                                    <li>تصبغات لثوية (Gingival pigmentation): تصبغات معدنية أو ميلانينية غير التهابية.</li>
+                                    <li>اضطرابات تطورية ولثوية رخوة.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li><strong>المحور الثاني: التهاب النسج حول السنية (Periodontitis):</strong>
+                        <ul>
+                            <li>المرض حول السني التموتي (Necrotizing Periodontal Diseases): يشمل التهاب اللثة التموتي (NG) والتهاب النسج حول السنية التموتي (NP).</li>
+                            <li>التهاب النسج حول السنية الحقيقي (Periodontitis): يدمج الشكلين القديمين (المزمن والعدواني) في تصنيف مرحلي (Stages I-IV) ودرجي (Grades A-C).</li>
+                            <li>المرض حول السني كتظاهر لأمراض جهازية (Periodontitis as a Manifestation of Systemic Diseases).</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>المحور الثالث: حالات حول سنية أخرى (Other Conditions Affecting the Periodontium):</strong>
+                        <ul>
+                            <li>الأمراض الجهازية المؤثرة على أنسجة الدعم السنية.</li>
+                            <li>الخراجات حول السنية والخراجات حول السنية-اللبية (Periodontal Abscesses & Endodontic-Periodontal Lesions).</li>
+                            <li>تشوهات وحالات النسج المخاطية اللثوية (Mucogingival Deformities & Conditions): مثل الانحسار اللثوي وغياب اللثة الملتصقة.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>المحور الرابع: أمراض وحالات النسج حول الزرعات (Peri-Implant Diseases and Conditions):</strong>
+                        <ul>
+                            <li>النسج حول الزرعات الصحية (Peri-implant health).</li>
+                            <li>التهاب المخاطية حول الزرعات (Peri-implant mucositis): يطابق التهاب اللثة وهو آفة عكوسة محصورة بالمخاطية.</li>
+                            <li>التهاب النسج حول الزرعات (Peri-implantitis): يطابق التهاب النسج حول السنية ويترافق بفقدان العظم الداعم حول الزرعة.</li>
+                            <li>سوء النسج الرخوة والقاسية حول الزرعات (Hard and soft tissue deficiencies).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. التهاب اللثة المحرض باللويحة السنية -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">2</span>
+            التهاب اللثة المحرض باللويحة السنية (Dental Biofilm-Induced Gingivitis)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                مرض التهابي عكوس ينتج عن التفاعل بين اللويحة والمضيف، يقتصر على اللثة ولا يتجاوز الملتقى المخاطي-اللثوي ولا يمس الملاط أو الرباط أو العظم.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">التشريح المرضي، التغيرات الجرثومية، والحدود النسيجية الدقيقة:</div>
+                <ul>
+                    <li><strong>المفهوم والديناميكية:</strong> هو العملية المرضية المتمثلة بحدث التهابي داخل الأنسجة اللثوية. سريرياً، يقتصر استخدام المصطلح على الآفة المحرضة باللويحة السنية (Dental Biofilm-Induced Gingivitis).</li>
+                    <li><strong>التبدلات الجرثومية (Microbial Dynamics):</strong>
+                        <ul>
+                            <li>الجراثيم المساهمة في الالتهاب اللثوي هي **نفسها** الجراثيم الموجودة في اللثة السليمة، لكن يحدث تحول في نسبها الكلية (Microbial Shift).</li>
+                            <li>يتميز التحول بدخول وزيادة أعداد **العصيات سلبية الغرام (Gram-negative bacilli)** الهوائية واللاهوائية (المخيرة والمجبرة).</li>
+                            <li>تسلسل الأحداث: مرحلة التصاق وترسب الجزيئات على سطح السن (تمثل لثة صحية أولاً) ← تراكم المستعمرات الجرثومية وتفرز منتجاتها التخريبية ← تحريض الارتكاس الالتهابي للمضيف.</li>
+                        </ul>
+                    </li>
+                    <li><strong>نمط الانتشار النسيجي:</strong> تبدأ الإصابة دائماً في **الحواف اللثوية (Gingival Margins)** والتجافيف الميزابية، ومن ثم تنتشر وتتسع نسيجياً لتشمل باقي أنسجة اللثة الحفافية والمجاوِرة.</li>
+                    <li><strong>الحدود التشريحية الصارمة:</strong> يبقى الالتهاب محصوراً فوق الملتقى المخاطي اللثوي (Mucogingival Junction)، ولا يسبب أي فقدان ارتباط نسيجي (Attachment Loss) أو امتصاص في العظم السنخي طالما أنه في مرحلة التهاب اللثة.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. مراحل التهاب اللثة -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">3</span>
+            مراحل التهاب اللثة (Stages of Gingival Inflammation)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                المراحل الأربع للالتهاب (الآفة البدئية، المبكرة، الصريحة، والمتقدمة) وتوزع الخلايا المناعية السائدة (عدلات ← لمفاويات ← خلايا بلازمية 50% ← خلايا بلازمية 80% مع امتصاص عظمي).
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">التغيرات المجهرية والسريرية والأنزيمية الكاملة عبر مراحل الآفة الأربع:</div>
+
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>المرحلة والآفة</th>
+                            <th>الزمن بالتفصيل</th>
+                            <th>التغيرات المجهرية والنسيجية الشاملة</th>
+                            <th>المظاهر السريرية والإنزيمية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>I. الآفة الأولية / البدئية<br>(Initial Lesion)</strong></td>
+                            <td>2 - 4 أيام (وتشاهد التغيرات بين 2-7 أيام من تراكم اللويحة)</td>
+                            <td>
+                                • تغيرات وعائية حادة: توسع الشعيرات الدموية وازدياد التدفق الدموي.<br>
+                                • التصاق العدلات (Neutrophils) بالجدران الوعائية وهجرتها عبر الأوعية الشعرية بأعداد متزايدة نحو النسيج الضام، الارتباط البشروي، والميزاب.<br>
+                                • تحلل الكولاجين المحيط بالأوعية الدموية.<br>
+                                • تغيرات في الجزء التاجي من بشرة الارتباط.
+                            </td>
+                            <td>
+                                • <strong>التهاب لثة تحت سريري (Subclinical Gingivitis):</strong> لا توجد علامات سريرية ظاهرة للمريض أو الطبيب.<br>
+                                • المظهر الوحيد هو <strong>زيادة تدفق السائل الميزابي اللثوي (GCF)</strong> متوافقاً مع هجرة الكريات البيض.<br>
+                                • تراجع سريع للحالة الطبيعية عند التنظيف أو التطور للمرحلة التالية.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>II. الآفة المبكرة<br>(Early Lesion)</strong></td>
+                            <td>بعد نحو أسبوع من تراكم اللويحة (تتداخل مع البدئية دون فاصل)</td>
+                            <td>
+                                • <strong>الخلايا السائدة: العدلات واللمفاويات (Lymphocytes)</strong> تشكل 5-10% من حجم النسيج الضام.<br>
+                                • مشاهدة أعداد قليلة من الخلايا البلازمية (Plasma cells / B lymphocytes).<br>
+                                • تكاثر وتوسع الشعيرات المجاورة للارتباط البشروي والبشرة الميزابية.<br>
+                                • زيادة سماكة الارتباط البشروي والبشرة الميزابية وتشكّل <strong>نتوءات إصبعية بشروية (Epithelial rete pegs)</strong>.<br>
+                                • ازدياد تخرب وانحلال الكولاجين حول الرشاحة الالتهابية.
+                            </td>
+                            <td>
+                                • ظهور <strong>الحمامي (Erythema)</strong> بوضوح نتيجة تكاثر الشعيرات.<br>
+                                • ظهور <strong>النزف عند السبر (BOP)</strong> سريرياً.<br>
+                                • وصول تدفق السائل اللثوي وهجرة الكريات البيض للذروة بين <strong>اليوم 6 واليوم 12</strong>.<br>
+                                • قابلة للتراجع والشفاء التام بإزالة القلح واللويحة.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>III. الآفة الصريحة<br>(Established Lesion)</strong></td>
+                            <td>2 - 3 أسابيع (14-21 يوماً) من تراكم اللويحة</td>
+                            <td>
+                                • تشخص سريرياً كـ <strong>التهاب لثة مزمن (Chronic Gingivitis)</strong>.<br>
+                                • <strong>الخلايا السائدة: الخلايا البلازمية (Plasma cells) والعدلات</strong> تشغل نحو <strong>50%</strong> من حجم النسيج اللثوي.<br>
+                                • مشاهدة مستعمرات جرثومية داخل الارتباط البشروي والبشرة الميزابية وفي عمق النسيج الضام.<br>
+                                • توسع المسافات بين الخلوية في بشرة الارتباط مع ارتخاء ارتباطها بالسن وامتداد نتوءاتها ذروياً.<br>
+                                • ركودة وعائية وريدية ونقص أكسجة موضعية وانحلال هيموغلوبين الكريات الحمراء الخارجة للنسيج الضام.<br>
+                                • تخرب كولاجيني شديد (علاقة عكسية بين عدد الخلايا الالتهابية وحزم الكولاجين السليمة).
+                            </td>
+                            <td>
+                                • لون اللثة يصبح <strong>أحمر مزرقاً إلى أزرق داكن</strong>.<br>
+                                • تغير قوام وسطح اللثة (رخو إسفنجي، فقدان التنقيط).<br>
+                                • ارتفاع مستويات الإنزيمات مثل <strong>الفوسفاتاز القلوية (Alkaline Phosphatase)</strong>.<br>
+                                • تأخذ نمطين: <strong>1. آفات مستقرة</strong> (تبقى لأشهر أو سنوات دون تقدم)، <strong>2. آفات فعالة</strong> (تتحول تدريجياً لآفات مدمرة).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV. الآفة المتقدمة<br>(Advanced Lesion)</strong></td>
+                            <td>مرحلة تقدم المرض والتحول</td>
+                            <td>
+                                • <strong>الخلايا البلازمية هي السائدة مطلقاً (تتشكل 50 - 80% من النسيج)</strong>.<br>
+                                • ظهور تقرحات واسعة في البشرة الميزابية والجيبية.<br>
+                                • تواجد أعداد كبيرة من الجراثيم في عمق النسيج الضام والعظم السنخي.<br>
+                                • <strong>تناقص طول الارتباط البشروي إلى 1/10 طوله الأصلي</strong> مع فقدان الارتباط في نهايته التاجية.<br>
+                                • تخرب الألياف الكولاجينية ذروياً بالنسبة للارتباط البشروي.
+                            </td>
+                            <td>
+                                • <strong>امتصاص عظمي عند قمة النتوء السنخي (Alveolar Crest Bone Resorption)</strong>.<br>
+                                • هجرة ذروية في الارتباط البشروي وتشكل جيب حقيقي (True Pocket).<br>
+                                • تحول التهاب اللثة رسمياً إلى <strong>التهاب نسج حول سنية (Periodontitis)</strong>.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. تصنيف التهاب اللثة السريري -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">4</span>
+            تصنيف التهاب اللثة السريري (Clinical Classification of Gingivitis)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                التصنيف السريري حسب الشدة (حاد، مزمن، تحت حاد، ناكس)، حسب التوضع (موضع < 30%، معمم > 30%)، وحسب الانتشار (حفافي، حليمي، منتشر).
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">المزايا السريرية التفصيلية وإمكانية المشاركة بين المصطلحات:</div>
+                
+                <ol>
+                    <li><strong>حسب نوع الارتكاس الالتهابي والزمن:</strong>
+                        <ul>
+                            <li><strong>التهاب لثة حاد (Acute Gingivitis):</strong> يتميز بهجمة سريعة مفاجئة وأعراض شديدة خلال زمن قصير (مؤلمة، محمرة، نازفة). يترافق بنزف عفوي عند الاستيقاظ من النوم أو عند التعرض لمحرض بسيط، مع رشاحة غنية بالعدلات، وارتفاع حرارة السائل الميزابي وازدياد تدفقه.</li>
+                            <li><strong>التهاب لثة مزمن (Chronic Gingivitis):</strong> يتميز بطول المدة الزمنية وبطء التقدم وانخفاض شدة الأعراض. تأخذ اللثة اللون الأحمر المزرق أو البنفسجي وتكون غير مؤلمة مع نزف مثار. قد تتطور لضخامة لثوية، وهو مرض متقلب يستمر أو يتراجع ثم ينكس، وقد يتفاقم لهجمة حادة.</li>
+                            <li><strong>التهاب لثة تحت حاد (Sub-acute):</strong> حالة متوسطة الشدة بين الشكلين الحاد والمزمن.</li>
+                            <li><strong>التهاب لثة ناكس (Recurrent Gingivitis):</strong> يظهر بعد زوال الالتهاب بالمعالجة نتيجة تراجع الصحة الفموية والعناية الذاتية لدى المريض.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>حسب توضع الارتكاس الالتهابي (Localization):</strong>
+                        <ul>
+                            <li><strong>التهاب لثة موضع (Localized Gingivitis):</strong> يشمل <strong>أقل من 30% من الأسنان</strong> (أقل من 8 أسنان) أو المواقع المصابة.</li>
+                            <li><strong>التهاب لثة معمم (Generalized Gingivitis):</strong> يشمل <strong>أكثر من 30% من الأسنان</strong> أو المواقع المصابة.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>حسب انتشار الارتكاس الالتهابي (Distribution):</strong>
+                        <ul>
+                            <li><strong>حفافي (Marginal):</strong> يقتصر الالتهاب على اللثة الحفافية فقط.</li>
+                            <li><strong>حليمي (Papillary):</strong> يقتصر الالتهاب على الحليمة بين السنية فقط.</li>
+                            <li><strong>منتشر (Diffuse):</strong> يشمل كافة أجزاء اللثة: الحليمة بين السنية + اللثة الحفافية + اللثة الملتصقة (Attached Gingiva).</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="note-box">
+                    <strong>📌 ملاحظة امتحانية حول المشاركة بين المصطلحات لوصف الحالة السريرية بدقة:</strong><br>
+                    يمكن دمج المصطلحات السابقة لتشكيل تشخيص سريري دقيق جداً، مثل:
+                    <ul>
+                        <li>التهاب لثة حفافي موضع (Localized marginal gingivitis).</li>
+                        <li>التهاب لثة منتشر معمم (Generalized diffuse gingivitis).</li>
+                        <li>التهاب لثة حفافي معمم (Generalized marginal gingivitis).</li>
+                        <li>التهاب لثة منتشر موضع (Localized diffuse gingivitis).</li>
+                        <li>التهاب لثة حليمي موضع (Localized papillary gingivitis).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. المظاهر والعلامات السريرية لالتهاب اللثة -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">5</span>
+            المظاهر والعلامات السريرية لالتهاب اللثة (Clinical Features of Gingivitis)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                تغيرات اللون، الشكل، القوام، النزف عند السبر وآليته، تشكل الجيب الكاذب وغياب العلامات الشعاعية.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">الوصف السريري والفيزيولوجي المرضي التفصيلي المكتمل:</div>
+
+                <ul>
+                    <li><strong>1. تغير لون اللثة (Gingival Color):</strong>
+                        <ul>
+                            <li>الحالة السليمة: لون زهري (Pink).</li>
+                            <li>بدء الالتهاب: تبدأ التغيرات من اللثة بين السنية والحفافية ثم تمتد للملتصقة لتأخذ لوناً **أحمر خفيفاً** بسبب زيادة التوعية الدموية ونقص التقرن.</li>
+                            <li>استمرار الالتهاب: يتحول اللون إلى **أحمر مزرق ثم أزرق داكن** نتيجة الركودة الدموية الوريدية ونقص الأكسجة الموضعية وانحلال الهيموغلوبين.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>2. التلون والتصبغ غير الالتهابي (Non-Inflammatory Discoloration):</strong> <span class="new-badge">جزئية امتحانية خاصة في الشرائح</span>
+                        <div class="note-box">
+                            <strong>التصبغات المعدنية (Metallic Pigmentation):</strong><br>
+                            ينجم عن امتصاص المعادن الثقيلة جهازياً (مثل: **البزموت Bismuth، الزرنيخ Arsenic، الزئبق Mercury، الرصاص Lead، والفضة Silver**) سواء بالاستخدام العلاجي أو التعرض المهني والتلوث البيئي.<br>
+                            • <strong>الآلية:</strong> تحدث التصبغات تحديداً في مناطق التهاب اللثة حيث تزداد النفوذية الوعائية، حيث تترسب **كبريتيدات معدنية (Metallic sulfides)** حول الأوعية الدموية.<br>
+                            • <strong>المظهر السريري:</strong> تسبب المعادن عادة **خطاً أسوداً أو مزرقاً** في اللثة يتبع محيط اللثة الحفافية.
+                        </div>
+                    </li>
+
+                    <li><strong>3. تغير حواف وشكل اللثة (Gingival Contour):</strong>
+                        <ul>
+                            <li>الحالة السليمة: شكل إهليجي يحيط بالسن، الحليمة تملأ الفراغ بين الأسنان، والحافة الحفافية حدية ورقيقة.</li>
+                            <li>الالتهاب: تضعف الوذمة واحتباس السوائل نسيجياً الحواف اللثوية، فيزول التكيف الحاد وتصبح الحواف **مدورة (Rounded)** واللثة بين السنية **كليلة (Blunted)** ومنتفخة.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>4. تغير القوام والتنقيط (Consistency & Stippling):</strong>
+                        <ul>
+                            <li>الحالة السليمة: متماسك ومرن مع تنقيط سطحي (Stippling) يشبّه قشرة البرتقالة.</li>
+                            <li>الالتهاب: تصبح اللثة ذات **قوام رخو إسفنجي (Sponge-like)** سهل الانطباع بالمسبر، مع **نقص وفقدان التنقيط اللثوي** لتصبح ملساء ولامعة.</li>
+                            <li>استثناء نسيجي: قد يزداد توضع ألياف الكولاجين ككرد فعل دفاعي مرافقة للالتهاب المزمن طويل الأمد، فتصبح اللثة متضخمة وأقل احمراراً وذات قوام **ليفي متماسك (جلدية القوام / Hyperkeratosis)** كما في الرض الناتج عن فرشاة الأسنان.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>5. النزف عند السبر (Bleeding on Probing - BOP):</strong>
+                        <ul>
+                            <li>يُعتبر **المؤشر السريري المبكر والأهم** للكشف عن الالتهاب، حيث يسبق تغير اللون والعلامات المورفولوجية.</li>
+                            <li><strong>السبب النسيجي:</strong> ينجم عن توسع الأوعية الدموية مع **رقة وتقرح البشرة الميزابية (Sulcular epithelium)** ووجود ارتشاح التهابي في النسيج الضام.</li>
+                            <li>النزف المزمن هو السبب الأول للنزف المثار بالرض الميكانيكي (التفريش، مضغ الأطعمة القاسية).</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>6. النزف اللثوي المرتبط بالتغيرات الجهازية (Gingival Bleeding with Systemic Changes):</strong> <span class="new-badge">تغطية شاملة لجميع الحالات</span>
+                        <ul>
+                            <li><strong>اضطرابات وعائية:</strong> عوز فيتامين C / داء الاسكوربوط (Scurvy) الذي يضعف متانة جدران الأوعية وتصنيع الكولاجين.</li>
+                            <li><strong>اضطرابات الصفائح الدموية:</strong> الفرفرية بنقص الصفيحات (Thrombocytopenic Purpura).</li>
+                            <li><strong>نقص عوامل التخثر:</strong> نقص البروثرومبين (عوز فيتامين K)، الهيموفيليا / الناعور (Hemophilia)، مرض كريسماس (Christmas disease)، وداء ابيضاض الدم (Leukemia).</li>
+                            <li><strong>الأدوية المسببة للنزف:</strong> مضادات الصفيحات (مثل الأسبرين Aspirin) ومضادات التخثر (مثل الوارفارين Warfarin).</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>7. النتح والحرارة والألم والجيب والعلامات الشعاعية:</strong>
+                        <ul>
+                            <li><strong>النتح اللثوي (Gingival Exudate):</strong> إفرازات ضئيلة جداً في اللثة السليمة، وتتزايد بشكل ملحوظ (تدفق السائل الميزابي) مع الالتهاب.</li>
+                            <li><strong>درجة الحرارة في الجيب (Sulcular Temperature):</strong> تبلغ نحو <strong>34°م</strong> في اللثة السليمة، وترتفع بشكل طفيف مع التهاب اللثة.</li>
+                            <li><strong>الألم (Pain):</strong> الالتهاب المزمن عادة **غير مؤلم** (ما لم يترافق بهجمات حادة)، وقد يشعر المريض ببعض عدم الارتياح عند التفريش.</li>
+                            <li><strong>الأعراض المرافقة الأخرى:</strong> بخر الفم (Halitosis / رائحة كريهة)، طعم سيئ في الفم، وصعوبة في الأكل.</li>
+                            <li><strong>عمق الجيب (Pocket Depth):</strong> يتحول الميزاب نتيجة تورم اللثة لتشكل **جيب كاذب / جيب لثوي (False / Gingival Pocket)** عمقه > 3 ملم **دون وجود هجرة في الارتباط البشروي**.</li>
+                            <li><strong>العلامات الشعاعية (Radiographic Signs):</strong> **لا توجد أي علامات شعاعية مرافقة لالتهاب اللثة إطلاقاً**؛ لأن العظم السنخي سليم تماماً ولم يحدث فيه امتصاص.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. الإنذار والوقاية -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">6</span>
+            الإنذار والوقاية (Prognosis and Prevention)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                الإنذار ممتاز بكونه مرضاً عكوساً (ردوداً)، والوقاية تعتمد على السيطرة على اللويحة والقلح والمتابعة كل 3-6 أشهر.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">تفاصيل خطة العلاج، التغذية، والمتابعة السريرية:</div>
+                
+                <ul>
+                    <li><strong>طبيعة المرض والإنذار (Prognosis):</strong>
+                        <ul>
+                            <li>المرض **عكوس وقابل للتراجع بالكامل (Reversible)**، وتزول التغيرات السريرية والنسيجية بمجرد إزالة اللويحة والقلح.</li>
+                            <li>الإنذار جيد وسريع إذا تم إزالة المسببات وتأمين العناية. بينما يصبح الإنذار **سيئاً** إذا أهمل العلاج، لإمكانية تحوله لضخامة ليفية غير ردودة أو تطوره لالتهاب نسج حول سنية غير ردود.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>إجراءات الوقاية والخطة العلاجية:</strong>
+                        <ol>
+                            <li>السيطرة الدائمة والميكانيكية على اللويحة السنية (Plaque Control).</li>
+                            <li>الإزالة الفعالة للقلح فوق وتحت اللثوي (Scaling).</li>
+                            <li>استخدام المضمضات الفموية الدوائية المطهرة (مثل **كلورهيكسيدين غلوكونات 0.12%**).</li>
+                            <li>ضبط الترميمات والتعويضات السنية الثابتة والمتحركة والأجهزة التقويمية لتكون ملساء ومضبوطة الحواف لمنع تراكم اللويحة.</li>
+                            <li>إجراء التعويضات السنية عند وجود استطباب لها لضمان رصف ملائم للأسنان يساعد على نمو تشريحي وصحي للنسج حول السنية.</li>
+                            <li>عملية **تصنيع اللثة (Gingivoplasty):** تُجرى حراحياً للحليمات اللثوية التي تشوهت وتضخمت وتليفت لإعادتها إلى شكلها الطبيعي لأهداف تجميلية ولتسهيل السيطرة الذاتية على اللويحة.</li>
+                        </ol>
+                    </li>
+
+                    <li><strong>التغذية والمتابعة السريرية:</strong>
+                        <ul>
+                            <li>تقييم تغذية المريض والتوصية بتناول وجبات غنية بالعناصر الغذائية الكافية، مع **تجنب الإكثار من الأطعمة اللاصقة**.</li>
+                            <li><strong>متابعة المريض (Follow-up):</strong> تتم كل **3 إلى 6 أشهر** بحسب مدى تعاون المريض، ومعدل تراكم القلح واللويحة، والاستعداد لنكس الإصابة.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. التهاب اللثة عند الأطفال -->
+    <div class="section-box">
+        <div class="section-header">
+            <span class="num">7</span>
+            التهاب اللثة عند الأطفال (Gingivitis in Children)
+        </div>
+        <div class="section-body">
+            <div class="prev-stages-container">
+                <span class="prev-stages-label">ملخص ما عُرض في المرحلتين 1 و 2:</span>
+                شائع لدى الأطفال والذروة بعمر 10 سنوات، التهاب اللثة البزوغي، وندرة التهاب النسج حول السنية لدى الأطفال.
+            </div>
+
+            <div class="stage3-details">
+                <div class="stage3-subheading">الخصائص الممرضة الكاملة والعوامل المؤهبة لدى الأطفال:</div>
+
+                <ul>
+                    <li><strong>الانتشار والأنماط:</strong> يُعد من أكثر الأمراض الفموية شيوعاً بين الأطفال، ويشاهد في مختلف مراحل الإطباق (اللبني، المختلط، والدائم).</li>
+                    <li><strong>ذروة الانتشار:</strong> ترتفع نسبة الإصابة بشكل واضح بعمر **10 سنوات**؛ بسبب التبدلات الهرمونية واللثوية المرافقة لتبديل الأسنان وبزوغها.</li>
+                    <li><strong>التهاب اللثة البزوغي (Eruptive Gingivitis):</strong>
+                        <ul>
+                            <li>يحدث حول السن الآخذ بالبزوغ.</li>
+                            <li><span class="new-badge">توضيح هام</span> عملية البزوغ بحد ذاتها **ليست السبب المباشر** للالتهاب، بل ينجم الالتهاب عن وجود بنية لثوية سائبة ومحيط تشريحي ملائم لتراكم الترسبات الجرثومية والقلحية وصعوبة تنظيفها.</li>
+                        </ul>
+                    </li>
+                    <li><strong>العوامل المؤهبة الموضعية لدى الأطفال:</strong>
+                        <ul>
+                            <li>العضات العميقة (Deep bites).</li>
+                            <li>تراكب ورصف الأسنان السيئ (Crowding).</li>
+                            <li>التشوهات الأنفية.</li>
+                            <li>عادة **التنفس الفموي (Mouth Breathing):** تسبب جفاف المخاطية واللثة الأمامية مما يقلل التأثير الغسولي لللعاب ويفرز تخريشاً التهابياً متزايداً.</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>خطورة التهاب النسج حول السنية لدى الأطفال:</strong>
+                        <div class="exception-box">
+                            <strong>⚠️ الاستثناء والقاعدة الذهبية:</strong><br>
+                            إن التهاب النسج حول السنية (Periodontitis) **نادراً جداً ما يحدث عند الأطفال**؛ لأن التفاعل الالتهابي يقتصر عادة على اللثة. ولكن عند حدوث تخرب في النسج حول السنية لدى الطفل، فإنه يكون **غير ردود وغير قابل للترميم غالباً**.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- اختبر نفسك شامل للمرحلة 3 -->
+    <div class="quiz-box">
+        <div class="quiz-title">اختبر نفسك (أسئلة المرحلة 3 الشاملة والامتحانية):</div>
+        <div class="quiz-q">1. كيف تُصنف سريرياً مريضاً معالجاً بنجاح من التهاب النسج حول السنية ولديه عمق سبر يساوي 2 ملم ونزف عند السبر بنسبة 6%؟</div>
+        <div class="quiz-q">2. اشرح الفيزيولوجيا المرضية لتشكل التصبغات المعدنية (Metallic Pigmentation) في اللثة، واذكر أربعة معادن ثقيلة مسببة لها.</div>
+        <div class="quiz-q">3. قارن بين التغيرات النسيجية وبشرة الارتباط في كل من: الآفة الصريحة (Established Lesion) والآفة المتقدمة (Advanced Lesion).</div>
+        <div class="quiz-q">4. اذكر أربعة اضطرابات جهازية أو أدوية تؤدي إلى زيادة قابلية النزف اللثوي مع ذكر الآلية لكل منها.</div>
+        <div class="quiz-q">5. علل: لماذا لا يُعتبر بزوغ الأسنان بحد ذاته المسبب المباشر لالتهاب اللثة البزوغي (Eruptive Gingivitis) عند الأطفال؟</div>
+    </div>
+</div>
+
+</body>
+</html>

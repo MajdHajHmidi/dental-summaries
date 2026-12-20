@@ -99,6 +99,7 @@
     const owner = 'majdhajhmidi';
     const repo = 'dental-summaries';
     const branch = 'main';
+    const baseDir = 'contents';
 
     const treeContainer = document.getElementById('tree');
     const search = document.getElementById('search');
@@ -126,7 +127,7 @@
       const root = { folders: new Map(), files: [] };
 
       for (const file of items) {
-        const parts = file.path.split('/');
+        const parts = file.displayPath.split('/');
         const name = parts.pop();
         let current = root;
 
@@ -235,15 +236,15 @@
         const data = await res.json();
 
         htmlFiles = (data.tree || [])
-          .filter(item =>
-            item.type === 'blob' &&
-            item.path.toLowerCase().endsWith('.html') &&
-            item.path !== 'index.html'
-          )
-          .map(item => ({
-            ...item,
-            searchKey: normalizeText(item.path)
-          }));
+        .filter(item =>
+          item.type === 'blob' &&
+          item.path.startsWith(baseDir + '/') &&
+          item.path.toLowerCase().endsWith('.html')
+        )
+        .map(item => {
+          const displayPath = item.path.slice(baseDir.length + 1);
+          return { ...item, displayPath, searchKey: normalizeText(displayPath) };
+        });
 
         applyFilter();
       } catch (err) {

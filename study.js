@@ -675,6 +675,26 @@ body[data-level="1"] .slide-strip{display:none}
       window.scrollTo(0, 0);
     }
     window.addEventListener('hashchange', route);
+    // التنقل بين الأقسام يستبدل سجل المتصفح بدل ما يضيف عليه، فزر الرجوع يطلعك من المحاضرة مباشرة
+    document.addEventListener('click', function (e) {
+      var l = e.target.closest('a[href^="#"]');
+      if (!l) return;
+      var h = l.getAttribute('href').slice(1);
+      if (VIEWS.indexOf(h) < 0) return;
+      e.preventDefault();
+      try { history.replaceState(null, '', '#' + h); } catch (err) { location.hash = h; return; }
+      route();
+    });
+    /* التنقل بين التبويبات بدون إضافة سجل جديد: زر الرجوع يطلعك من المحاضرة مباشرة */
+    document.addEventListener('click', function (e) {
+      var l = e.target.closest('a[href^="#"]');
+      if (!l) return;
+      var v = l.getAttribute('href').slice(1);
+      if (VIEWS.indexOf(v) < 0) return;
+      e.preventDefault();
+      try { history.replaceState(null, '', '#' + v); } catch (err) { location.hash = v; return; }
+      route();
+    });
 
     setLevel(S.level || 1); setRecall(!!S.recall);
     paint(); drawQuick(); drawNums(''); examSetup(); route();

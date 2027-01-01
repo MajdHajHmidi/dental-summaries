@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  var SCRIPT_BASE = (function () { var s = document.currentScript; return s && s.src ? s.src.replace(/[^\/]*$/, '') : '/'; })();
+
   var FONTS = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap';
 
   var CSS = `
@@ -156,6 +158,20 @@ table.clinical-table tr:last-child td{border-bottom:none}
 .warnbox ul{margin:var(--space-sm) 0 0;padding-inline-start:1.4rem}
 .source-footer{text-align:start;padding:var(--space-md) var(--space-lg);color:var(--on-surface-variant);font-size:var(--label-size);border-top:1px solid var(--outline-variant)}
 
+.slide-strip{margin-top:var(--space-md);padding-top:var(--space-md);border-top:1px solid var(--outline-variant)}
+.slides-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--space-sm)}
+.slide-thumb{position:relative;display:block;padding:0;border:1px solid var(--outline-variant);border-radius:var(--rounded);overflow:hidden;background:#fff;cursor:zoom-in}
+.slide-thumb:hover{border-color:var(--primary)}
+.slide-thumb img{display:block;width:100%;height:auto}
+.slide-thumb span{position:absolute;inset-inline-start:6px;bottom:6px;background:var(--primary);color:var(--on-primary);border-radius:var(--rounded-full);font-size:.75rem;font-weight:700;padding:0 8px;line-height:1.7}
+.rich img{cursor:zoom-in}
+body[data-level="1"] .slide-strip{display:none}
+.slide-strip[data-ready="0"]{display:none}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgb(10 20 24 / .93);display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-md);padding:var(--space-md)}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:var(--rounded);background:#fff}
+.lightbox-bar{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;justify-content:center;color:#fff;font-weight:600}
+@media (max-width:640px){.slides-row{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 @media (max-width:640px){
 .page-grid{padding:var(--space-md);gap:var(--space-lg)}
 .view.on{gap:var(--space-lg)}
@@ -170,6 +186,7 @@ table.clinical-table tr:last-child td{border-bottom:none}
   var UI = `
 <nav class="top-nav" id="nav" aria-label="أقسام الصفحة">
   <a class="btn btn-secondary nav-link" href="#study" data-v="study">الدراسة</a>
+  <a class="btn btn-secondary nav-link" href="#slides" data-v="slides">الصور</a>
   <a class="btn btn-secondary nav-link" href="#cards" data-v="cards">البطاقات</a>
   <a class="btn btn-secondary nav-link" href="#numbers" data-v="numbers">الأرقام</a>
   <a class="btn btn-secondary nav-link" href="#exam" data-v="exam">الامتحان</a>
@@ -216,6 +233,16 @@ table.clinical-table tr:last-child td{border-bottom:none}
   <footer class="source-footer" id="foot"></footer>
 </div>
 
+<div class="view" id="v-slides">
+  <section class="quiz-section">
+    <div class="quiz-header">
+      <div><p class="section-kicker">كل الصور المستخرجة من المحاضرة</p><h2 class="section-heading" style="margin-bottom:0">الصور</h2></div>
+      <span class="chip" id="sstat" data-status="info"></span>
+    </div>
+    <div id="slidebox"><p class="hint">جاري التحميل...</p></div>
+  </section>
+</div>
+
 <div class="view" id="v-cards">
   <section class="quiz-section">
     <div class="quiz-header">
@@ -239,6 +266,15 @@ table.clinical-table tr:last-child td{border-bottom:none}
 <div class="view" id="v-exam"><div id="ebox"></div></div>
 
 </main>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <img id="lb-img" alt="">
+  <div class="lightbox-bar">
+    <button type="button" class="btn btn-secondary" id="lb-prev">→ السابقة</button>
+    <span id="lb-cap"></span>
+    <button type="button" class="btn btn-secondary" id="lb-next">التالية ←</button>
+    <button type="button" class="btn btn-primary" id="lb-x">إغلاق</button>
+  </div>
+</div>
 `;
 
   function fail(msg) {
@@ -253,19 +289,30 @@ table.clinical-table tr:last-child td{border-bottom:none}
     var txt = function (e) { return e ? e.textContent.trim() : ''; };
     var htm = function (e) { return e ? e.innerHTML.trim() : ''; };
     var D = {
-      id: 'p' + location.pathname,
+      id: 'p' + location.pathname.replace(/index\.html?$/i, ''),
       title: root.getAttribute('data-title') || txt(root.querySelector('h1')) || document.title || 'محاضرة',
       subtitle: root.getAttribute('data-subtitle') || '',
       sections: [], numbers: [], cards: [], quiz: []
     };
     var warns = [];
 
+    function parseSlides(v) {
+      var out = [];
+      String(v || '').split(/[,،\s]+/).forEach(function (tok) {
+        var m = tok.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+        if (!m) return;
+        var a = +m[1], b = m[2] ? +m[2] : a;
+        if (b < a || b - a > 40) b = a;
+        for (var k = a; k <= b; k++) if (k > 0 && out.indexOf(k) < 0) out.push(k);
+      });
+      return out;
+    }
     root.querySelectorAll('.sec').forEach(function (s, i) {
       var t = s.getAttribute('data-title') || txt(s.querySelector('h2,h3')) || ('محور ' + (i + 1));
       var l1 = s.querySelector('.l1'), l2 = s.querySelector('.l2'), l3 = s.querySelector('.l3');
       if (!l1) warns.push('المحور «' + t + '» ينقصه <code>.l1</code> (الفكرة الأساسية).');
       if (!l2) warns.push('المحور «' + t + '» ينقصه <code>.l2</code> (التفاصيل).');
-      D.sections.push({title: t, en: s.getAttribute('data-en') || '', l1: htm(l1), l2: htm(l2), l3: htm(l3)});
+      D.sections.push({title: t, en: s.getAttribute('data-en') || '', l1: htm(l1), l2: htm(l2), l3: htm(l3), slides: parseSlides(s.getAttribute('data-slides'))});
     });
     root.querySelectorAll('#numbers tr').forEach(function (tr) {
       var c = [].slice.call(tr.querySelectorAll('td')).map(htm);
@@ -307,6 +354,21 @@ table.clinical-table tr:last-child td{border-bottom:none}
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
     var shuf = function (a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (p, q) { return p[0] - q[0]; }).map(function (x) { return x[1]; }); };
     var LET = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+    var PAGE_DIR = new URL('./', location.href).href;
+    var MAN = null;
+    var manPromise = fetch(PAGE_DIR + 'slides.json')
+      .then(function (r) { if (!r.ok) throw new Error('missing'); return r.json(); })
+      .then(function (j) {
+        var items = [];
+        if (j && j.images && j.images.length) items = j.images.map(function (x) { return {file: x.file, page: +x.page}; });
+        else { var n = +(j && j.count) || 0; for (var i = 1; i <= n; i++) items.push({file: i + '.jpg', page: i}); }
+        MAN = {items: items, mode: (j && j.mode) || 'pages'};
+        return MAN;
+      })
+      .catch(function () { return null; });
+    function imgURL(file) { return PAGE_DIR + file; }
+    function thumbItem(it) { return '<button type="button" class="slide-thumb" data-file="' + esc(it.file) + '" data-page="' + it.page + '"><img loading="lazy" src="' + imgURL(it.file) + '" alt="صفحة ' + it.page + '"><span>' + it.page + '</span></button>'; }
+    function itemsOfPages(pages) { var out = []; pages.forEach(function (pg) { MAN.items.forEach(function (it) { if (it.page === pg) out.push(it); }); }); return out; }
 
     var KEY = 'lec:' + D.id;
     var S = {level: 1, done: [], recall: false, quick: {}, cards: {}, tick: 0, best: null};
@@ -349,12 +411,36 @@ table.clinical-table tr:last-child td{border-bottom:none}
         '<div class="core-summary-wrap"><div class="core-summary-label"><span>الفكرة الأساسية والتعريف</span><span class="chip" data-status="info">المستوى ١</span></div>' +
         '<div class="core-summary-text rich">' + s.l1 + '</div>' +
         '<button type="button" class="btn btn-secondary reveal-hint-btn">كشف المحتوى للمراجعة</button></div>' +
-        (tiles ? '<div class="sub-branches stack">' + tiles + '</div>' : '') + '</article>';
+        (tiles ? '<div class="sub-branches stack">' + tiles + '</div>' : '') +
+        (s.slides.length ? '<div class="slide-strip" data-ready="0" data-pages="' + s.slides.join(',') + '"><p class="section-kicker">الصور المرتبطة بهذا المحور</p><div class="slides-row"></div></div>' : '') + '</article>';
     }).join('');
 
     $$('.rich table').forEach(function (t) {
       var w = document.createElement('div'); w.className = 'clinical-table-wrap';
       t.parentNode.insertBefore(w, t); w.appendChild(t); t.classList.add('clinical-table');
+    });
+
+    manPromise.then(function (m) {
+      var first = true;
+      $$('.slide-strip').forEach(function (st) {
+        var row = st.querySelector('.slides-row');
+        if (!m) {
+          if (!first) { st.remove(); return; }
+          first = false;
+          row.innerHTML = '<p class="hint">ما لقيت ملف <bdi dir="ltr">slides.json</bdi> بنفس فولدر هذه الصفحة. شغّل <bdi dir="ltr">slides.py</bdi> على ملف الـ PDF وارفع فولدر المحاضرة كاملا على GitHub.</p>';
+          st.setAttribute('data-ready', '1');
+          return;
+        }
+        var items = itemsOfPages(st.getAttribute('data-pages').split(',').map(Number));
+        if (!items.length) { st.remove(); return; }
+        row.innerHTML = items.map(thumbItem).join('');
+        st.setAttribute('data-ready', '1');
+      });
+      $$('.rich img[data-slide]').forEach(function (im) {
+        var pg = +im.getAttribute('data-slide'), it = m ? itemsOfPages([pg])[0] : null;
+        if (!it) { im.remove(); return; }
+        im.src = imgURL(it.file); im.loading = 'lazy'; if (!im.alt) im.alt = 'صفحة ' + pg;
+      });
     });
 
     function paint() {
@@ -526,13 +612,66 @@ table.clinical-table tr:last-child td{border-bottom:none}
       }
     });
 
+    /* ---------- الصور والشرائح ---------- */
+    var LB = {list: [], i: 0};
+    function lbDraw() {
+      var it = LB.list[LB.i];
+      $('#lb-img').src = it.src; $('#lb-img').alt = it.cap;
+      $('#lb-cap').textContent = it.cap + (LB.list.length > 1 ? '  (' + (LB.i + 1) + ' / ' + LB.list.length + ')' : '');
+      $('#lb-prev').style.display = $('#lb-next').style.display = LB.list.length > 1 ? '' : 'none';
+    }
+    function lbOpen(list, i) { LB.list = list; LB.i = Math.max(0, i); lbDraw(); $('#lb').classList.add('on'); }
+    function lbClose() { $('#lb').classList.remove('on'); }
+    function lbMove(d) { if (!LB.list.length) return; LB.i = (LB.i + d + LB.list.length) % LB.list.length; lbDraw(); }
+    $('#lb-x').onclick = lbClose;
+    $('#lb-prev').onclick = function () { lbMove(-1); };
+    $('#lb-next').onclick = function () { lbMove(1); };
+    $('#lb').addEventListener('click', function (e) { if (e.target.id === 'lb') lbClose(); });
+    document.addEventListener('keydown', function (e) {
+      if (!$('#lb').classList.contains('on')) return;
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowLeft') lbMove(1);
+      else if (e.key === 'ArrowRight') lbMove(-1);
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.slide-thumb');
+      if (t) {
+        var all = [].slice.call(t.parentNode.querySelectorAll('.slide-thumb'));
+        lbOpen(all.map(function (b) { return {src: imgURL(b.getAttribute('data-file')), cap: 'صفحة ' + b.getAttribute('data-page')}; }), all.indexOf(t));
+        return;
+      }
+      var im = e.target.closest('.rich img');
+      if (im) lbOpen([{src: im.src, cap: im.alt || ''}], 0);
+    });
+    document.addEventListener('error', function (e) {
+      var im = e.target;
+      if (!im || im.tagName !== 'IMG') return;
+      var b = im.closest('.slide-thumb'); if (!b) return;
+      var row = b.parentNode; b.remove();
+      if (!row.querySelector('.slide-thumb') && row.id !== 'slidegrid') {
+        row.innerHTML = '<p class="hint">تعذر تحميل الصور. تأكد أنك رفعت فولدر المحاضرة كاملا (الصور + <bdi dir="ltr">slides.json</bdi>) على GitHub.</p>';
+      }
+    }, true);
+    var slidesDrawn = false;
+    function loadSlides() {
+      if (slidesDrawn) return;
+      manPromise.then(function (m) {
+        if (!m) { $('#slidebox').innerHTML = '<p class="hint">ما لقيت ملف <bdi dir="ltr">slides.json</bdi> بنفس فولدر هذه الصفحة. شغّل <bdi dir="ltr">slides.py</bdi> على ملف الـ PDF وارفع فولدر المحاضرة كاملا على GitHub.</p>'; return; }
+        if (!m.items.length) { $('#slidebox').innerHTML = '<p class="hint">ما لقيت صور مدمجة داخل هذا الـ PDF. شغّل <bdi dir="ltr">slides.py</bdi> مع <bdi dir="ltr">--mode pages</bdi> لتحويل الصفحات إلى صور.</p>'; return; }
+        slidesDrawn = true;
+        $('#sstat').textContent = m.items.length + (m.mode === 'pages' ? ' صفحة' : ' صورة');
+        $('#slidebox').innerHTML = '<div class="slides-row" id="slidegrid">' + m.items.map(thumbItem).join('') + '</div>';
+      });
+    }
+
     /* ---------- التنقل ---------- */
-    var VIEWS = ['study', 'cards', 'numbers', 'exam'];
+    var VIEWS = ['study', 'slides', 'cards', 'numbers', 'exam'];
     function route() {
       var h = (location.hash || '#study').slice(1), v = VIEWS.indexOf(h) >= 0 ? h : 'study';
       $$('.view').forEach(function (x) { x.classList.toggle('on', x.id === 'v-' + v); });
       $$('#nav a').forEach(function (a) { if (a.getAttribute('data-v') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       if (v === 'cards') showCard(-1);
+      if (v === 'slides') loadSlides();
       window.scrollTo(0, 0);
     }
     window.addEventListener('hashchange', route);

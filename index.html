@@ -242,7 +242,9 @@
           item.path.toLowerCase().endsWith('.html')
         )
         .map(item => {
-          const displayPath = item.path.slice(baseDir.length + 1);
+          const displayPath = item.path
+            .slice(baseDir.length + 1)
+            .replace(/\/index\.html$/i, '.html');
           return { ...item, displayPath, searchKey: normalizeText(displayPath) };
         });
 

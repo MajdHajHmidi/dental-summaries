@@ -165,7 +165,6 @@ table.clinical-table tr:last-child td{border-bottom:none}
 .slide-thumb img{display:block;width:100%;height:auto}
 .slide-thumb span{position:absolute;inset-inline-start:6px;bottom:6px;background:var(--primary);color:var(--on-primary);border-radius:var(--rounded-full);font-size:.75rem;font-weight:700;padding:0 8px;line-height:1.7}
 .rich img{cursor:zoom-in}
-body[data-level="1"] .slide-strip{display:none}
 .slide-strip[data-ready="0"]{display:none}
 .lightbox{position:fixed;inset:0;z-index:100;background:rgb(10 20 24 / .93);display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-md);padding:var(--space-md)}
 .lightbox.on{display:flex}
@@ -297,9 +296,12 @@ body[data-level="1"] .slide-strip{display:none}
     var warns = [];
 
     function parseSlides(v) {
+      var s = String(v || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
+        .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x06F0; })
+        .replace(/\s*([-–—])\s*/g, '-');
       var out = [];
-      String(v || '').split(/[,،\s]+/).forEach(function (tok) {
-        var m = tok.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+      s.split(/[,،;؛\s]+/).forEach(function (tok) {
+        var m = tok.match(/^[^\d-]*(\d+)(?:-[^\d]*(\d+))?$/);
         if (!m) return;
         var a = +m[1], b = m[2] ? +m[2] : a;
         if (b < a || b - a > 40) b = a;
@@ -312,9 +314,14 @@ body[data-level="1"] .slide-strip{display:none}
       var l1 = s.querySelector('.l1'), l2 = s.querySelector('.l2'), l3 = s.querySelector('.l3');
       if (!l1) warns.push('المحور «' + t + '» ينقصه <code>.l1</code> (الفكرة الأساسية).');
       if (!l2) warns.push('المحور «' + t + '» ينقصه <code>.l2</code> (التفاصيل).');
-      D.sections.push({title: t, en: s.getAttribute('data-en') || '', l1: htm(l1), l2: htm(l2), l3: htm(l3), slides: parseSlides(s.getAttribute('data-slides'))});
+      var rawSl = s.getAttribute('data-slides') || s.getAttribute('data-slide') || s.getAttribute('data-pages') || '';
+      var sl = parseSlides(rawSl);
+      if (rawSl.trim() && !sl.length) warns.push('قيمة <code>data-slides</code> بالمحور «' + t + '» غير مفهومة: «' + rawSl.replace(/</g, '&lt;') + '». المطلوب أرقام مثل <code>3,4,7-9</code>.');
+      D.sections.push({title: t, en: s.getAttribute('data-en') || '', l1: htm(l1), l2: htm(l2), l3: htm(l3), slides: sl});
     });
     root.querySelectorAll('#numbers tr').forEach(function (tr) {
+      var firstTd = tr.querySelector('td');
+      if (firstTd && /^(الموضوع|topic)$/i.test(firstTd.textContent.trim())) return; // صف عناوين كتبه Gemini كصف عادي
       var c = [].slice.call(tr.querySelectorAll('td')).map(htm);
       if (c.length >= 3) D.numbers.push({topic: c[0], value: c[1], meaning: c[2]});
       else if (c.length === 2) D.numbers.push({topic: '', value: c[0], meaning: c[1]});
@@ -327,7 +334,7 @@ body[data-level="1"] .slide-strip{display:none}
       var opts = [].slice.call(z.querySelectorAll('li'));
       var ok = opts.filter(function (li) { return li.classList.contains('correct'); });
       if (opts.length < 2 || ok.length !== 1) { warns.push('السؤال ' + (i + 1) + ' تم تجاهله: لازم خيارات <code>li</code> وخيار واحد بالضبط عليه <code>class="correct"</code>.'); return; }
-      D.quiz.push({topic: z.getAttribute('data-topic') || '', q: htm(z.querySelector('.q')), options: opts.map(htm), answer: opts.indexOf(ok[0]), explain: htm(z.querySelector('.why'))});
+      D.quiz.push({topic: (z.getAttribute('data-topic') || '').replace(/\s+M\d+$/i, ''), q: htm(z.querySelector('.q')), options: opts.map(htm), answer: opts.indexOf(ok[0]), explain: htm(z.querySelector('.why'))});
     });
     if (D.sections.length < 3) warns.push('عدد المحاور (' + D.sections.length + ') قليل، المتوقع من 5 إلى 12.');
     if (!D.numbers.length) warns.push('جدول الأرقام والتصنيفات فارغ أو غير موجود (<code>#numbers</code>).');
@@ -383,9 +390,11 @@ body[data-level="1"] .slide-strip{display:none}
       '<span class="chip">' + D.sections.length + ' محاور</span>';
     $('#lede').textContent = 'اختر مستوى التفصيل من الأزرار، وعلّم كل محور بعد مراجعته. بعدها جرّب البطاقات والامتحان.';
     $('#foot').textContent = 'المصدر العلمي: ' + D.title + (D.subtitle ? ' (' + D.subtitle + ')' : '');
-    if (warns.length) {
+    function showWarns() {
+      if (!warns.length) return;
       $('#warn').innerHTML = '<div class="warnbox"><b>تنبيه: الصفحة ناقصة أو فيها أخطاء بنيوية</b><ul>' + warns.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>';
     }
+    showWarns();
 
     var LV = [['1', '١ — الخريطة'], ['2', '٢ — التفاصيل'], ['3', '٣ — الشامل']];
     $('#levels').innerHTML = LV.map(function (l) { return '<button type="button" class="btn btn-secondary level-btn" data-l="' + l[0] + '" aria-pressed="false">' + l[1] + '</button>'; }).join('');
@@ -421,6 +430,10 @@ body[data-level="1"] .slide-strip{display:none}
     });
 
     manPromise.then(function (m) {
+      if (m && m.items.length && !D.sections.some(function (s) { return s.slides.length; })) {
+        warns.push('وجدت صورا مستخرجة لهذه المحاضرة لكن ما في أي محور فيه <code>data-slides</code>، فما رح تظهر تحت المحاور (تظهر فقط بتبويب الصور). اطلب من نوت بوك إضافتها لكل <code>section</code>، أو أضفها بيدك مثل <code>data-slides="3,4"</code>.');
+        showWarns();
+      }
       var first = true;
       $$('.slide-strip').forEach(function (st) {
         var row = st.querySelector('.slides-row');
@@ -431,8 +444,9 @@ body[data-level="1"] .slide-strip{display:none}
           st.setAttribute('data-ready', '1');
           return;
         }
-        var items = itemsOfPages(st.getAttribute('data-pages').split(',').map(Number));
-        if (!items.length) { st.remove(); return; }
+        var pgs = st.getAttribute('data-pages').split(',').map(Number);
+        var items = itemsOfPages(pgs);
+        if (!items.length) { row.innerHTML = '<p class="hint" style="text-align:start;margin:0">لا توجد صور مدمجة بالصفحات ' + pgs.join('، ') + '.</p>'; st.setAttribute('data-ready', '1'); return; }
         row.innerHTML = items.map(thumbItem).join('');
         st.setAttribute('data-ready', '1');
       });
